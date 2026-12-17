@@ -89,11 +89,35 @@ export function videosHtml(videos) {
   if (!videos || !videos.length) return '';
   return `<section class="sec"><h3>Videos</h3>${vidList(videos)}</section>`;
 }
+// Vollbild: Laptop und Android über den Knopf, iPhone über das ⛶ im YouTube-Player (dort geht es nur so)
+const canFull = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+const isIPhone = () => /iPhone|iPod/.test(navigator.userAgent);
+async function goFull(el) {
+  const req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (!req) return;
+  const nope = () => toast('Vollbild geht hier nicht. Nimm das ⛶ unten rechts im Video.');
+  const slow = setTimeout(() => { if (!document.fullscreenElement && !document.webkitFullscreenElement) nope(); }, 1500);
+  try { await req.call(el, { navigationUI: 'hide' }); } catch { clearTimeout(slow); nope(); return; }
+  clearTimeout(slow);
+  // Handy: im Vollbild quer stellen (Laptops lehnen das ab, das ist egal)
+  try { await screen.orientation?.lock?.('landscape'); } catch { /* geht nicht überall */ }
+}
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) try { screen.orientation?.unlock?.(); } catch { /* egal */ } });
+
 export function handleVideo(e) {
+  const fb = e.target.closest('[data-act="vfull"]');
+  if (fb) { const f = fb.closest('.vid')?.querySelector('.vframe'); if (f) goFull(f); return true; }
   const b = e.target.closest('[data-act="video"]');
   if (!b) return false;
   const id = b.dataset.id.replace(/[^\w-]/g, '');
-  b.parentElement.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" title="YouTube-Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  const box = b.parentElement;
+  // Immer nur ein Video gleichzeitig: ein anderes laufendes wird wieder zum Knopf
+  document.querySelectorAll('.vid.playing').forEach(o => { if (o.dataset.btn) { o.innerHTML = o.dataset.btn; o.classList.remove('playing'); } });
+  box.dataset.btn = box.innerHTML;
+  box.classList.add('playing');
+  const tip = isIPhone() ? 'Vollbild: im Video unten rechts auf ⛶ tippen und das Handy quer drehen.' : canFull() ? '' : 'Vollbild: im Video unten rechts auf ⛶ tippen.';
+  box.innerHTML = `<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&fs=1" title="YouTube-Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div class="vbar">${canFull() && !isIPhone() ? '<button type="button" class="b sm pri" data-act="vfull">⛶ Vollbild</button>' : ''}${tip ? `<span class="muted small">${tip}</span>` : ''}</div>`;
   return true;
 }
 
