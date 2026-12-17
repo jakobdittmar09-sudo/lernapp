@@ -1,7 +1,7 @@
 // Startseite: Weiter lernen, Tagesziel, eigene Fächer mit Fortschritt, was wiederholt werden sollte
 import { subject, course, courses, topicsOf, topic, topicMeta, colorVar, subjEmoji } from '../data.js';
 import { state, save, mastery, wrongKeys, cardState, progressOf, streak, todayCount, goal, lastDays } from '../store.js';
-import { esc, ring, cleanDeep } from '../ui.js';
+import { esc, ring, cleanDeep, toast } from '../ui.js';
 import { api, hasKey } from '../api.js';
 import { nextMilestone } from '../milestone.js';
 import { openUpload } from '../upload.js';
@@ -32,6 +32,16 @@ export async function home(app) {
   else if (s > 0) msg = `Halte deine Serie: ${s} ${s === 1 ? 'Tag' : 'Tage'} am Stück. Heute schon gelernt?`;
   else msg = 'Schön, dass du da bist. Ein paar Minuten reichen schon.';
   let h = `<div class="hero"><h1>Hi ${esc(p.nick)} <span aria-hidden="true">👋</span></h1><p>${msg}</p></div>`;
+
+  // ---------- Kurs gibt es nicht mehr (z. B. Seminarkurs wurde in zwei Kurse geteilt): einmal nachfragen ----------
+  const askCourse = p.subjects.filter(sid => subject(sid) && !course(p.courses[sid]) && courses(sid).length);
+  askCourse.forEach(sid => {
+    const sj = subject(sid), sem = /seminar/i.test(sj.name);
+    h += `<section class="panel askcourse" style="--c:${colorVar(sid)};--cb:color-mix(in srgb,var(--c) 12%,var(--card))">
+      <h2>${subjEmoji(sid)} ${sem ? 'In welchem Seminarkurs bist du?' : `In welchem Kurs bist du in ${esc(sj.name)}?`}</h2>
+      <p class="muted small">${sem ? 'Den Seminarkurs gibt es jetzt zweimal.' : 'Dein bisheriger Kurs wurde aufgeteilt.'} Wähl deinen aus, dann bekommst du das passende Material und die KI kennt euren Stoff.</p>
+      <div class="pick">${courses(sid).map(c => `<button type="button" class="pickb" data-askc="${esc(c.id)}" data-s="${esc(sid)}">${esc(c.name)}</button>`).join('')}</div></section>`;
+  });
 
   // ---------- Weiter lernen ----------
   let cont = null;
@@ -129,6 +139,17 @@ export async function home(app) {
   h += `<p class="row" style="margin-top:26px"><a class="b ghost sm" href="#/start">Fächer oder Kurse ändern</a></p>`;
   app.innerHTML = h;
   app.onclick = e => {
+    const ac = e.target.closest('[data-askc]');
+    if (ac) {
+      const sid = ac.dataset.s, cid = ac.dataset.askc;
+      S.profile.courses[sid] = cid;
+      // Klausuren aus dem alten Kurs gehören jetzt zum gewählten
+      (S.exams || []).forEach(x => { if (x.sid === sid && !course(x.cid)) x.cid = cid; });
+      save();
+      toast(`Gespeichert: ${course(cid)?.name || 'Kurs'}`);
+      home(app);
+      return;
+    }
     if (e.target.closest('[data-act="upload"]')) openUpload({});
     if (e.target.closest('[data-act="lthide"]')) { S.ltHintOff = true; save(); e.target.closest('.lthint')?.remove(); }
     if (e.target.closest('[data-act="insthide"]')) { S.installHintOff = true; save(); e.target.closest('.insthint')?.remove(); }

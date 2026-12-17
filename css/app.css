@@ -492,6 +492,10 @@ body:not(.ai-on) .needs-ai, body:not(.yt-on) .needs-yt, body:not(.srv-on) .needs
 .newslist small{color:var(--mut);font-size:13px}
 .newslist .go{color:var(--mut);font-size:20px}
 .upmode select.in-txt.sm{display:block;margin-top:6px;max-width:100%}
+#csel{max-width:100%}
+.pick.long{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.pickb{min-width:0;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.pickb .lvl{flex:none;white-space:nowrap}
 
 /* ---------- Feinschliff Handy / Laptop ---------- */
 /* Lange Fachwörter (z. B. Substratkettenphosphorylierung) sauber umbrechen statt abschneiden */
@@ -695,3 +699,9 @@ textarea.lt-note{max-width:640px;min-height:84px;resize:vertical;font-family:inh
 .spk.on,[data-speak].on,[data-act="say"].on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
 .fc-say{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0 0}
 [data-act="autosay"][aria-pressed=true]{color:var(--acc);border-color:var(--acc)}
+
+/* ---------- Nachfrage: in welchem Kurs bist du (z. B. Seminarkurs aufgeteilt) ---------- */
+.askcourse{border:2px solid var(--c);margin:16px 0 4px}
+.askcourse h2{font-size:18px;margin:0 0 4px}
+.askcourse .pick{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:10px}
+@media (hover:hover){.askcourse .pickb:hover{border-color:var(--c);background:var(--cb)}}

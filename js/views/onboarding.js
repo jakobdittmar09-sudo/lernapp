@@ -44,8 +44,10 @@ export async function onboarding(app) {
       d.subjects.forEach(sid => {
         const s = subject(sid); if (!s) return;
         const cs = courses(sid);
+        if (d.courses[sid] && !cs.some(c => c.id === d.courses[sid])) delete d.courses[sid]; // Kurs gibt es nicht mehr (z. B. Seminarkurs aufgeteilt): neu wählen
         if (!d.courses[sid] && cs.length === 1) d.courses[sid] = cs[0].id; // nur ein Kurs: gleich auswählen
-        h += `<section class="course-sel" style="--c:${colorVar(sid)}"><h3><span aria-hidden="true">${subjEmoji(sid)}</span> ${esc(s.name)}</h3><div class="pick">${cs.map(c => `<button type="button" class="pickb" data-course="${c.id}" data-s="${sid}" aria-pressed="${d.courses[sid] === c.id}">${esc(c.name)}<span class="lvl ${c.level}">${c.level}</span></button>`).join('')}</div>
+        const long = cs.some(c => c.name.length > 18); // lange Kursnamen: untereinander, damit nichts abgeschnitten wird
+        h += `<section class="course-sel" style="--c:${colorVar(sid)}"><h3><span aria-hidden="true">${subjEmoji(sid)}</span> ${esc(s.name)}</h3><div class="pick${long ? ' long' : ''}">${cs.map(c => `<button type="button" class="pickb" data-course="${c.id}" data-s="${sid}" aria-pressed="${d.courses[sid] === c.id}">${esc(c.name)}<span class="lvl ${c.level}">${c.level}</span></button>`).join('')}</div>
         <form class="row" data-newcourse="${sid}"><input class="in-txt" name="n" maxlength="40" placeholder="Neuer Kurs, z. B. ${esc(s.name)} GK 2" style="max-width:260px" required>
         <select class="in-txt" name="l" style="max-width:90px" aria-label="Niveau"><option>GK</option><option>LK</option></select><button class="b">Kurs anlegen</button></form></section>`;
       });
