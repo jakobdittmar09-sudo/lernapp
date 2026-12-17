@@ -23,7 +23,8 @@ export const QUIZ = [
 // Antwort-Index i gehört zu TYPES[i]. Ergebnis: Punkte je Typ und die 1–2 stärksten Typen.
 export function quizResult(answers) {
   const pts = TYPES.map(() => 0);
-  answers.forEach(i => { if (i >= 0 && i < 4) pts[i]++; });
+  // Pro Frage können mehrere Antworten gewählt sein: jede gewählte zählt einen Punkt
+  answers.forEach(a => [].concat(a ?? []).forEach(i => { if (i >= 0 && i < 4) pts[i]++; }));
   const max = Math.max(...pts);
   const top = TYPES.map((t, i) => ({ id: t.id, n: pts[i] })).filter(x => x.n > 0 && x.n >= max - 1).sort((a, b) => b.n - a.n).slice(0, 2).map(x => x.id);
   return { pts, top };

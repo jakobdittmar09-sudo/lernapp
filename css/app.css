@@ -656,15 +656,24 @@ details.past{margin-top:26px}details.past summary{cursor:pointer;font-weight:700
 /* ---------- Lerntyp ---------- */
 .lt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
 .ltcard{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--card);cursor:pointer;color:var(--ink);font:inherit;position:relative}
-.ltcard:hover{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+@media (hover:hover){.ltcard:hover{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}}
+.ltcard{-webkit-tap-highlight-color:transparent}
 .ltcard[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}
 .ltcard[aria-pressed=true]::after{content:"✓";position:absolute;top:10px;right:12px;color:var(--acc);font-weight:800}
 .lt-emo{font-size:30px;line-height:1;flex:none}
 .lt-b b{display:block;font-size:17px;padding-right:18px}.lt-s{display:block;font-weight:700;color:var(--acc);font-size:14px}.lt-b small{display:block;color:var(--mut);font-size:13.5px;margin-top:3px;line-height:1.4}
 .ltq h3{font-size:19px;margin:6px 0 12px;line-height:1.35}
 .ltq-opts{display:grid;gap:8px}
-.ltq-o{text-align:left;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font:inherit;font-size:16px;font-weight:600;cursor:pointer;color:var(--ink);min-height:48px}
-.ltq-o:hover,.ltq-o:focus-visible{border-color:var(--acc);color:var(--acc)}
+.ltq-o{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font:inherit;font-size:16px;font-weight:600;cursor:pointer;color:var(--ink);min-height:48px;-webkit-tap-highlight-color:transparent}
+.ltq-box{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;border:2px solid var(--line);font-size:15px;font-weight:800;color:#fff}
+/* Gewählt ist nur, was wirklich angetippt wurde (aria-pressed), nicht was gerade unter dem Finger liegt */
+.ltq-o[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.ltq-o[aria-pressed=true] .ltq-box{background:var(--acc);border-color:var(--acc)}
+.ltq-o:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px}
+@media (hover:hover){.ltq-o:hover{border-color:color-mix(in srgb,var(--acc) 60%,var(--line))}}
+.ltq-nav{margin-top:12px}
+.ltq-next{margin-left:auto}
+.ltq-next:disabled{opacity:.45;cursor:not-allowed}
 .ltbar-row{display:grid;grid-template-columns:minmax(140px,auto) 1fr 22px;align-items:center;gap:10px;margin:7px 0;font-size:14.5px}
 .ltbar-row i{height:10px;border-radius:5px;background:var(--soft);position:relative;overflow:hidden}
 .ltbar-row i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--acc);border-radius:5px}

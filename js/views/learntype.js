@@ -8,11 +8,13 @@ export const ltState = (l = state().profile?.learn) => ({ types: [...(l?.types |
 
 export function ltHtml(st) {
   if (st.quiz) {
-    const q = st.quiz, [qt, opts] = QUIZ[q.i];
+    const q = st.quiz, [qt, opts] = QUIZ[q.i], sel = q.ans[q.i] || [], last = q.i === QUIZ.length - 1;
     return `<section class="panel ltq" aria-live="polite"><div class="crumbs">Frage ${q.i + 1} von ${QUIZ.length}</div>
       <div class="steps-ind" aria-hidden="true">${QUIZ.map((_, i) => `<i class="${i <= q.i ? 'on' : ''}"></i>`).join('')}</div>
-      <h3>${esc(qt)}</h3><div class="ltq-opts">${q.ord[q.i].map(j => `<button type="button" class="ltq-o" data-qa="${j}">${esc(opts[j])}</button>`).join('')}</div>
-      <div class="row"><button type="button" class="b sm" data-lt="qback">← Zurück</button><button type="button" class="b sm ghost" data-lt="qcancel">Test abbrechen</button></div></section>`;
+      <h3>${esc(qt)}</h3><p class="muted small" style="margin:-6px 0 10px">Du kannst auch mehrere antippen.</p>
+      <div class="ltq-opts">${q.ord[q.i].map(j => `<button type="button" class="ltq-o" data-qa="${j}" aria-pressed="${sel.includes(j)}"><span class="ltq-box" aria-hidden="true">${sel.includes(j) ? '✓' : ''}</span><span>${esc(opts[j])}</span></button>`).join('')}</div>
+      <div class="row ltq-nav"><button type="button" class="b sm" data-lt="qback">← Zurück</button><button type="button" class="b sm ghost" data-lt="qcancel">Test abbrechen</button>
+        <button type="button" class="b pri ltq-next" data-lt="qnext" ${sel.length ? '' : 'disabled'}>${last ? 'Ergebnis zeigen' : 'Weiter →'}</button></div></section>`;
   }
   let h = '';
   if (st.result) {
@@ -45,11 +47,17 @@ export function ltClick(e, st) {
   if (a === 'quiz') { st.quiz = { i: 0, ans: [], ord: QUIZ.map(() => shuffle([0, 1, 2, 3])) }; return true; }
   if (a === 'qcancel') { st.quiz = null; return true; }
   if (a === 'qback') { if (st.quiz.i === 0) st.quiz = null; else st.quiz.i--; return true; }
-  const qa = e.target.closest('[data-qa]');
-  if (qa && st.quiz) {
-    st.quiz.ans[st.quiz.i] = +qa.dataset.qa;
+  if (a === 'qnext' && st.quiz) {
+    if (!(st.quiz.ans[st.quiz.i] || []).length) return false;
     if (st.quiz.i < QUIZ.length - 1) st.quiz.i++;
     else { st.result = quizResult(st.quiz.ans); if (st.result.top.length) st.types = st.result.top; st.quiz = null; }
+    return true;
+  }
+  // Antwort an- oder abwählen (mehrere pro Frage möglich), weiter geht es erst mit „Weiter“
+  const qa = e.target.closest('[data-qa]');
+  if (qa && st.quiz) {
+    const j = +qa.dataset.qa, cur = st.quiz.ans[st.quiz.i] || [];
+    st.quiz.ans[st.quiz.i] = cur.includes(j) ? cur.filter(x => x !== j) : [...cur, j];
     return true;
   }
   return false;
