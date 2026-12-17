@@ -1,0 +1,111 @@
+// Start der App: Seitenwechsel über die Adresse (#/…), damit es auch auf GitHub Pages läuft.
+import { loadIndex, syncCatalog } from './data.js';
+import { state, streak, todayCount, goal } from './store.js';
+import { renderMath, runCleanup, toast } from './ui.js';
+import { hello, hasKey } from './api.js';
+import { initChat, setChatCtx, refreshChat } from './chat.js';
+import { home } from './views/home.js';
+import { onboarding } from './views/onboarding.js';
+import { subjectView } from './views/subject.js';
+import { topicView } from './views/topic.js';
+import { statsView } from './views/stats.js';
+import { profileView } from './views/profile.js';
+import { gameView } from './games/index.js';
+import { opsView } from './views/operators.js';
+import { sessionView } from './views/session.js';
+import { examView } from './views/exam.js';
+import { learnTypeView } from './views/learntype.js';
+import { celebrateStreak, flushPendingMilestone } from './milestone.js';
+
+const app = document.getElementById('app');
+const routes = [
+  [/^\/?$/, home, 'home'],
+  [/^\/start$/, onboarding, ''],
+  [/^\/fach\/([^/]+)$/, subjectView, 'home'],
+  [/^\/thema\/([^/]+)(?:\/([^/]+))?(?:\/([^/]+))?$/, topicView, 'home'],
+  [/^\/spiel\/([^/]+)\/([^/]+)(?:\/([^/]+))?$/, gameView, 'home'],
+  [/^\/operatoren\/([^/]+)(?:\/([^/]+))?$/, opsView, 'home'],
+  [/^\/session(?:\/([^/]+))?$/, sessionView, 'home'],
+  [/^\/klausur(?:\/([^/]+))?(?:\/([^/]+))?$/, examView, 'home'],
+  [/^\/lerntyp(?:\/([^/]+))?$/, learnTypeView, 'profil'],
+  [/^\/statistik$/, statsView, 'stats'],
+  [/^\/profil$/, profileView, 'profil']
+];
+
+// Serie und Tagesziel oben in der Kopfzeile
+function updateHeader() {
+  const box = document.getElementById('hstats');
+  if (!state().profile) { box.hidden = true; return; }
+  const s = streak(), n = todayCount(), g = goal();
+  box.hidden = false;
+  const st = document.getElementById('hstreak');
+  st.innerHTML = `<span aria-hidden="true">🔥</span> ${s}<span class="hl"> ${s === 1 ? 'Tag' : 'Tage'}</span>`;
+  st.classList.toggle('cold', s === 0);
+  st.setAttribute('aria-label', `Serie: ${s} ${s === 1 ? 'Tag' : 'Tage'} am Stück`);
+  const gl = document.getElementById('hgoal');
+  gl.innerHTML = `<span aria-hidden="true">🎯</span> ${Math.min(n, g)}/${g}`;
+  gl.classList.toggle('done', n >= g);
+  gl.setAttribute('aria-label', `Tagesziel: ${Math.min(n, g)} von ${g} Lernschritten`);
+}
+window.addEventListener('lernapp:progress', updateHeader);
+window.addEventListener('lernapp:goal', () => {
+  const s = streak();
+  // Bei einem Serien-Meilenstein kommt statt der normalen Meldung die kurze Feier (nie beides)
+  if (!celebrateStreak(s)) toast(`🎯 Tagesziel geschafft! 🔥 ${s} ${s === 1 ? 'Tag' : 'Tage'} am Stück`);
+  const gl = document.getElementById('hgoal');
+  gl.classList.remove('pop'); void gl.offsetWidth; gl.classList.add('pop');
+});
+
+// Welche Server-Funktionen gibt es? Als Klassen am <body>, damit Knöpfe dafür nur dann erscheinen.
+async function features() {
+  const h = await hello();
+  document.body.classList.toggle('srv-on', !!h.ok);
+  document.body.classList.toggle('ai-on', !!(h.ok && h.ai));
+  document.body.classList.toggle('yt-on', !!(h.ok && h.youtube));
+  document.body.classList.toggle('key-on', hasKey());
+}
+// Geteilte Themen der Klasse holen; wenn neu, Seite neu zeichnen
+async function sync() {
+  // Nur Übersichtsseiten neu zeichnen, damit niemand mitten in einer Aufgabe oder einem Spiel gestört wird
+  if (await syncCatalog() && /^#?\/?$|^#\/fach\//.test(location.hash)) route();
+}
+window.addEventListener('lernapp:login', () => { features(); sync(); });
+window.addEventListener('lernapp:catalog', () => sync());
+
+let lastPath = '';
+async function route() {
+  const path = decodeURIComponent(location.hash.replace(/^#/, '')) || '/';
+  if (!state().profile && path !== '/start') { location.replace('#/start'); return; }
+  updateHeader();
+  runCleanup();
+  setChatCtx(null);
+  app.onclick = app.oninput = app.onchange = app.onsubmit = app.onkeydown = null;
+  for (const [re, view, nav] of routes) {
+    const m = path.match(re);
+    if (!m) continue;
+    document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    try {
+      await view(app, ...m.slice(1));
+    } catch (err) {
+      console.error(err);
+      app.innerHTML = `<div class="panel"><h3>Das hat nicht geklappt</h3><p class="muted">${String(err.message || err)}</p><a class="b" href="#/">Zur Startseite</a></div>`;
+    }
+    renderMath(app);
+    const samePage = path.split('/').slice(0, 3).join('/') === lastPath.split('/').slice(0, 3).join('/');
+    if (!samePage) { window.scrollTo(0, 0); app.focus({ preventScroll: true }); }
+    lastPath = path;
+    flushPendingMilestone();
+    return;
+  }
+  location.replace('#/');
+}
+
+window.addEventListener('hashchange', () => { route(); refreshChat(); });
+// Höhe der Kopfzeile merken: daran kleben die Reiter beim Scrollen (ohne Spalt, auf jedem Gerät)
+const topBar = document.querySelector('.top');
+if (topBar && window.ResizeObserver) new ResizeObserver(() => document.documentElement.style.setProperty('--toph', topBar.offsetHeight + 'px')).observe(topBar);
+initChat();
+features();
+loadIndex().then(route).then(sync).catch(err => {
+  app.innerHTML = `<div class="panel"><h3>Inhalte konnten nicht geladen werden</h3><p class="muted">${String(err.message || err)}</p></div>`;
+});

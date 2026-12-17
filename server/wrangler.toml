@@ -1,0 +1,31 @@
+# Einstellungen für den Server der Lern-App (Cloudflare Worker)
+name = "lernapp-server"
+main = "src/worker.js"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# KI-Anbieter: "groq" (kostenlos) oder "anthropic" (Claude Haiku, kostet wenige Cent).
+# Umstellen = nur diese Zeile ändern und neu hochladen. Der passende Schlüssel muss als Secret hinterlegt sein.
+AI_PROVIDER = "groq"
+# Modell leer lassen = Standard (Groq: openai/gpt-oss-120b, Claude: claude-haiku-5-5)
+AI_MODEL = ""
+# Von welchen Webseiten die App den Server benutzen darf (GitHub Pages + lokal zum Testen)
+ALLOWED_ORIGINS = "https://jakobdittmar09-sudo.github.io,http://localhost:8123,http://127.0.0.1:8123"
+# Tageslimits, damit die kostenlosen Anfragen für alle reichen
+AI_LIMIT_USER = "80"
+AI_LIMIT_DAY = "900"
+YT_LIMIT_USER = "15"
+YT_LIMIT_DAY = "90"
+
+# Geheim (nicht hier eintragen, sondern mit "wrangler secret put NAME"):
+#   CLASS_PASSWORD   Klassen-Passwort
+#   GROQ_API_KEY     Schlüssel von console.groq.com
+#   ANTHROPIC_API_KEY  nur falls AI_PROVIDER = "anthropic"
+#   YOUTUBE_API_KEY  Schlüssel für die YouTube-Suche (Google Cloud)
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lernapp"
+# Online-Datenbank (angelegt mit: wrangler d1 create lernapp --jurisdiction eu → Daten bleiben in der EU)
+database_id = "580ef38a-7420-4c34-a337-d4e225b4b8cc"

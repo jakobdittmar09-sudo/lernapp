@@ -1,0 +1,75 @@
+// Profil: Spitzname, Fächer, Kurse ändern; Fortschritt sichern oder löschen
+import { subject, course, colorVar, subjEmoji } from '../data.js';
+import { state, exportData, importData, resetAll, setProfile, GOALS, goal } from '../store.js';
+import { esc, toast, ask } from '../ui.js';
+import { ensureKey, hasKey, hello } from '../api.js';
+import { abiLine, abiInfoUrl } from '../abi.js';
+import { learnProfile, typeOf } from '../learn.js';
+
+function learnPanel() {
+  const l = learnProfile(), ts = (l?.types || []).map(typeOf).filter(Boolean);
+  return `<section class="panel"><h3>🧠 Dein Lerntyp</h3>
+    ${ts.length ? `<div class="ltchips">${ts.map(t => `<span class="ltchip">${t.emo} ${esc(t.name)}</span>`).join('')}</div>` : `<p class="muted">${l ? 'Kein Lerntyp ausgewählt.' : 'Noch nicht festgelegt.'} Sag der App, wie du am besten lernst, dann passen sich Erklärungen und KI-Aufgaben an.</p>`}
+    ${l?.note ? `<p class="lt-quote">„${esc(l.note)}“</p>` : ''}
+    <div class="row"><a class="b${ts.length || l?.note ? '' : ' pri'}" href="#/lerntyp">${ts.length || l?.note ? 'Lerntyp ändern' : 'Lerntyp festlegen'}</a></div></section>`;
+}
+
+export async function profileView(app) {
+  const p = state().profile;
+  const h = await hello();
+  const srvLine = !h.ok ? 'Der Server ist gerade nicht erreichbar. Alles Eingebaute funktioniert trotzdem.'
+    : hasKey() ? `✅ Freigeschaltet: KI${h.ai ? '' : ' (noch nicht eingerichtet)'}, Themen der Klasse${h.youtube ? ', Videosuche' : ''} und Bestenliste der Klasse.`
+      : 'Noch nicht freigeschaltet. Mit dem Klassen-Passwort bekommst du die KI, die Themen deiner Klasse und die gemeinsame Bestenliste.';
+  app.innerHTML = `<div class="pagehead"><h1>Profil</h1><p>Spitzname: <b>${esc(p.nick)}</b></p></div>
+  <section class="panel"><h3>🔑 Klasse</h3><p class="muted">${srvLine}</p>
+    ${h.ok ? `<div class="row"><button class="b${hasKey() ? '' : ' pri'}" data-act="key">${hasKey() ? 'Anderes Passwort eingeben' : 'Klassen-Passwort eingeben'}</button></div>` : ''}</section>
+  ${learnPanel()}
+  <section class="panel"><h3>🎯 Tagesziel</h3>
+    <p class="muted">Wie viele Lernschritte willst du pro Tag schaffen? Jede gelöste Aufgabe, jede Karteikarte und jedes Spiel zählt. Wer das Ziel mehrere Tage hintereinander schafft, baut eine Serie auf 🔥.</p>
+    <div class="seg" role="group" aria-label="Tagesziel">${GOALS.map(n => `<button type="button" data-goal="${n}" aria-pressed="${goal() === n}">${n}<span class="sm-hide"> am Tag</span></button>`).join('')}</div></section>
+  <section class="panel"><h3>🎓 Abitur</h3>
+    <p class="muted">${p.abi ? esc(abiLine()) + '. ' : ''}Je näher das Abi rückt, desto mehr Aufgaben im Stil der Abiturprüfung mischt die KI dazu. <a href="${esc(abiInfoUrl())}" target="_blank" rel="noopener">Prüfungsschwerpunkte ${p.abi || ''} (Bildungsserver Berlin-Brandenburg)</a></p>
+    <label class="small">Abi-Jahr <select class="in-txt sm" id="abiy"><option value="">nicht festgelegt</option>${[0, 1, 2, 3].map(i => new Date().getFullYear() + i).map(v => `<option ${v === p.abi ? 'selected' : ''}>${v}</option>`).join('')}</select></label></section>
+  <section class="panel"><h3>Fächer und Kurse</h3>
+    ${p.subjects.map(sid => { const s = subject(sid), c = course(p.courses[sid]); return s ? `<div class="mrow" style="--c:${colorVar(sid)}"><span class="name"><span aria-hidden="true" style="margin-right:8px">${subjEmoji(sid)}</span>${esc(s.name)}</span><span class="muted cname">${esc(c?.name || '–')}</span>${c ? `<span class="lvl ${c.level}">${c.level}</span>` : ''}</div>` : ''; }).join('')}
+    <div class="row"><a class="b pri" href="#/start">Spitzname, Fächer oder Kurse ändern</a></div></section>
+  <section class="panel"><h3>Fortschritt sichern</h3>
+    <p class="muted">Dein Fortschritt liegt nur in diesem Browser. Mit einer Sicherungsdatei kannst du ihn auf ein anderes Gerät mitnehmen.</p>
+    <div class="row"><button class="b" data-act="export">Sicherung herunterladen</button><label class="b">Sicherung laden<input type="file" accept=".json,application/json" id="imp" hidden></label></div></section>
+  <section class="panel"><h3>Alles zurücksetzen</h3><p class="muted">Löscht Profil, Fortschritt, Statistik und Spielergebnisse auf diesem Gerät.</p>
+    <div class="row"><button class="b" data-act="reset" style="color:var(--red);border-color:var(--red)">Alles löschen</button></div></section>`;
+
+  app.onclick = async e => {
+    if (e.target.closest('[data-act="key"]')) {
+      const old = state().key;
+      state().key = null;
+      if (await ensureKey()) { toast('Freigeschaltet!'); profileView(app); } else state().key = old;
+      return;
+    }
+    const gb = e.target.closest('[data-goal]');
+    if (gb) {
+      setProfile({ ...state().profile, goal: +gb.dataset.goal });
+      app.querySelectorAll('[data-goal]').forEach(b => b.setAttribute('aria-pressed', b === gb));
+      window.dispatchEvent(new CustomEvent('lernapp:progress'));
+      toast(`Tagesziel: ${gb.dataset.goal} Lernschritte am Tag`);
+      return;
+    }
+    if (e.target.closest('[data-act="export"]')) {
+      const blob = new Blob([exportData()], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = `lernapp-sicherung-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+    const r = e.target.closest('[data-act="reset"]');
+    if (r) {
+      ask('Profil, Fortschritt, Statistik und Spielergebnisse auf diesem Gerät werden gelöscht. Das lässt sich nicht rückgängig machen.', { title: 'Wirklich alles löschen?', ok: 'Alles löschen', danger: true, emoji: '⚠️' })
+        .then(yes => { if (yes) { resetAll(); location.hash = '#/start'; } });
+    }
+  };
+  app.onchange = async e => {
+    if (e.target.id === 'abiy') { setProfile({ ...state().profile, abi: +e.target.value || null }); toast(e.target.value ? `Abi ${e.target.value} gespeichert.` : 'Abi-Jahr entfernt.'); profileView(app); return; }
+    if (e.target.id !== 'imp' || !e.target.files[0]) return;
+    try { importData(await e.target.files[0].text()); toast('Sicherung geladen.'); location.hash = '#/'; }
+    catch (err) { toast('Diese Datei passt nicht.'); }
+  };
+}

@@ -1,0 +1,371 @@
+{
+  "id": "investitionsrechnung",
+  "title": "Investitionsrechnung",
+  "short": "Statische Verfahren am Fall Athos AG, dazu die Kapitalwertmethode",
+  "parts": [
+    {
+      "id": "daten", "title": "Falldaten Athos AG", "short": "Falldaten", "sub": "zum Nachschlagen", "src": "Arbeitsblatt Nr. 1",
+      "visuals": [
+        { "type": "table", "title": "Absatzprognose (Marktforschung)", "head": ["Jahr", "Absatz (Stück)", "Preis (€/Stück)"], "rows": [[1, "2.400", "235"], [2, "2.800", "235"], [3, "3.600", "245"], [4, "4.400", "245"], [5, "4.800", "255"], [6, "4.800", "255"], [7, "4.800", "265"], [8, "4.400", "265"]] },
+        { "type": "table", "title": "Die drei Angebote", "head": ["", "M1 ADLER A 9000", "M2 BELESSA L 30", "M3 CREXXON 400"], "rows": [["Anschaffungskosten", "750.000 €", "775.000 €", "570.000 €"], ["Kapazität pro Jahr", "5.000", "5.000", "4.200"], ["Leistung", "120 kW", "120 kW", "140 kW"], ["Platzbedarf", "210 qm", "250 qm", "180 qm"], ["Material pro Stück", "1,5 kg", "1,3 kg", "1,4 kg"], ["Fertigungsstunden pro Stück", "1,6", "1,6", "1,8"], ["Maschinenstunden pro Stück", "0,6", "1,1", "1,0"], ["Umweltnote", "gut", "sehr gut", "voll ausreichend"], ["Garantie", "4 Jahre", "3 Jahre", "5 Jahre"], ["Lieferant", "zuverlässig", "sehr zuverlässig", "zuverlässig"]] },
+        { "type": "table", "title": "Betriebskosten (Prognose)", "head": ["Jahr", "Miete (€/qm, Monat)", "Gehälter (€/Monat)", "Material (€/kg)", "Lohn (€/Std.)", "Strom (€/kWh)"], "rows": [[1, "17", "2.700", "75", "25", "0,16"], [2, "17", "2.700", "75", "25", "0,16"], [3, "17", "2.950", "80", "28", "0,16"], [4, "17", "2.950", "80", "28", "0,16"], [5, "19", "2.950", "85", "30", "0,20"], [6, "19", "3.200", "85", "30", "0,20"], [7, "19", "3.200", "90", "32", "0,20"], [8, "19", "3.200", "90", "32", "0,20"]], "note": "Instandhaltung: 3 % der Wiederbeschaffungskosten pro Jahr. Nutzungsdauer 8 Jahre, kalk. Zinssatz 10 %, Preissteigerung Wiederbeschaffung 20 %." },
+        { "type": "table", "collapsed": true, "title": "Lösung der Tabelle Nr. 1.2 Aufgabe 1 (erst selbst rechnen)", "head": ["", "M1", "M2", "M3"], "rows": [["Anschaffungskosten", "750.000", "775.000", "570.000"], ["Wiederbeschaffungskosten", "900.000", "930.000", "684.000"], ["Produktionsmenge (Stück)", "4.000", "4.000", "3.725"], ["Jahreserlös", "1.008.500", "1.008.500", "937.625"], ["<b>Kostenvergleich</b>", "", "", ""], ["Kalk. Abschreibungen", "112.500", "116.250", "85.500"], ["+ Kalk. Zinsen", "37.500", "38.750", "28.500"], ["+ Raumkosten", "45.360", "54.000", "38.880"], ["+ Instandhaltung", "27.000", "27.900", "20.520"], ["+ Gehälter", "35.775", "35.775", "35.775"], ["= Fixe Kosten", "258.135", "272.675", "209.175"], ["Fertigungsmaterial", "501.375", "434.525", "434.700"], ["+ Fertigungslöhne", "187.280", "187.280", "195.570"], ["+ Energiekosten", "52.848", "96.888", "95.200"], ["= Variable Kosten", "741.503", "718.693", "725.470"], ["= Gesamtkosten", "999.638", "991.368", "934.645"], ["Stückkosten", "249,91", "<b>247,84</b>", "250,91"], ["<b>Gewinnvergleich</b>", "", "", ""], ["Gewinn", "8.862", "<b>17.132</b>", "2.980"], ["Stückgewinn", "2,22", "4,28", "0,80"], ["<b>Rentabilität</b>", "", "", ""], ["Gewinn + kalk. Zinsen", "46.362", "55.882", "31.480"], ["Ø gebundenes Kapital", "375.000", "387.500", "285.000"], ["Rentabilität", "12,36 %", "<b>14,42 %</b>", "11,05 %"], ["<b>Amortisation</b>", "", "", ""], ["Gewinn + Abschreibungen", "121.362", "133.382", "88.480"], ["Amortisation", "6,18 J.", "<b>5,81 J.</b>", "6,44 J."]], "note": "Ø-Werte pro Jahr, gerechnet wie im Infotext. Durch Rundung können eure Ergebnisse aus dem Unterricht minimal abweichen." }
+      ]
+    },
+    {
+      "id": "vorb", "title": "Vorbereitung: Durchschnittswerte", "short": "Vorbereitung", "src": "Nr. 1 und 1.1",
+      "merke": [
+        "Statische Verfahren rechnen mit einem <b>Durchschnittsjahr</b>, das für die ganze Nutzungsdauer steht. Deshalb zuerst alle Werte für die 8 Jahre ermitteln und dann den Durchschnitt bilden: Summe : 8.",
+        "<b>Produktionsmenge</b>: Es gibt kein Lager, also wird nur so viel produziert, wie verkauft werden kann. Mehr als die Kapazität geht aber nicht. Produktionsmenge = der <b>kleinere</b> Wert aus Absatz und Kapazität.",
+        "<b>Jahreserlös</b> = Produktionsmenge × Verkaufspreis",
+        "<b>Raumkosten</b> = Miete pro qm und Monat × qm × 12. <b>Gehälter</b> = Gehalt pro Monat × 12. <b>Instandhaltung</b> = 3 % der Wiederbeschaffungskosten.",
+        "<b>Fertigungsmaterial</b> = Menge × kg pro Stück × Preis pro kg",
+        "<b>Fertigungslöhne</b> = Menge × Fertigungsstunden pro Stück × Lohn pro Stunde",
+        "<b>Energiekosten</b> = Menge × Maschinenstunden pro Stück × kW × Strompreis pro kWh",
+        "<b>Fixe Kosten</b> hängen nicht von der Menge ab: kalk. Abschreibungen, kalk. Zinsen, Raumkosten, Instandhaltung, Gehälter. <b>Variable Kosten</b> steigen mit der Menge: Material, Löhne, Energie.",
+        "E:Typischer Fehler: Bei Maschine 3 mit dem Absatz statt mit der Kapazität rechnen. Ab Jahr 4 schafft sie nur 4.200 Stück."
+      ],
+      "visuals": [
+        { "type": "line", "title": "Umsatzprognose Athos AG (Absatz × Preis)", "x": ["J1", "J2", "J3", "J4", "J5", "J6", "J7", "J8"], "series": [{ "name": "Umsatz", "values": [564, 658, 882, 1078, 1224, 1224, 1272, 1166] }], "unit": "Tsd. €", "note": "Erst langsam, dann stark steigend, dann flach, im Jahr 8 sinkend: der typische Produktlebenszyklus." }
+      ],
+      "bsp": { "a": "Produktionsmenge, Erlös und Energiekosten von Maschine 3 im Jahr 6. Absatz 4.800 Stück, Preis 255 €, Kapazität 4.200 Stück, 1 Maschinenstunde pro Stück, 140 kW, Strom 0,20 €/kWh.", "s": ["Produktionsmenge: Der Absatz (4.800) ist größer als die Kapazität, also 4.200 Stück", "Erlös: 4.200 × 255 € = 1.071.000 €", "Energie: 4.200 × 1 Std. × 140 kW × 0,20 €/kWh = 117.600 €"] },
+      "cards": [
+        ["Wie bestimmt man die Produktionsmenge, wenn es kein Lager gibt?", "Der kleinere Wert aus Absatz und Kapazität"],
+        ["Formel Jahreserlös", "Produktionsmenge × Verkaufspreis"],
+        ["Formel Energiekosten", "Menge × Maschinenstunden pro Stück × kW × Strompreis pro kWh"],
+        ["Formel Fertigungslöhne", "Menge × Fertigungsstunden pro Stück × Lohn pro Stunde"],
+        ["Formel Raumkosten pro Jahr", "Miete pro qm und Monat × qm × 12"],
+        ["Welche Kosten sind fix?", "Kalk. Abschreibungen, kalk. Zinsen, Raumkosten, Instandhaltung, Gehälter"],
+        ["Welche Kosten sind variabel?", "Fertigungsmaterial, Fertigungslöhne, Energiekosten"],
+        ["Warum rechnen statische Verfahren mit Durchschnittswerten?", "Sie betrachten ein Durchschnittsjahr, das für die ganze Nutzungsdauer steht."]
+      ],
+      "terms": [["Produktlebenszyklus", "Einführung, Wachstum, Reife, Rückgang eines Produkts"], ["Kapazität", "Höchstens mögliche Produktionsmenge pro Jahr"], ["Fixkosten", "Kosten, die nicht von der Menge abhängen"], ["Instandhaltung", "Bei Athos 3 % der Wiederbeschaffungskosten"]],
+      "tasks": [
+        { "level": 1, "p": "Wie hoch ist die <b>durchschnittliche Produktionsmenge</b> von Maschine 3 (Kapazität 4.200 Stück)?", "d": { "type": "table", "head": ["Jahr", "1", "2", "3", "4", "5", "6", "7", "8"], "rows": [["Absatz", "2.400", "2.800", "3.600", "4.400", "4.800", "4.800", "4.800", "4.400"]] },
+          "h": ["Für jedes Jahr den kleineren Wert aus Absatz und Kapazität nehmen.", "Ab Jahr 4 sind es immer 4.200 Stück."],
+          "s": ["Produktionsmengen: 2.400, 2.800, 3.600, danach fünfmal 4.200", "Summe: 8.800 + 21.000 = 29.800 Stück", "Durchschnitt: 29.800 : 8 = 3.725 Stück"],
+          "c": [{ "q": "Ø Produktionsmenge?", "o": ["3.725 Stück", ["4.000 Stück", "Das ist der durchschnittliche Absatz. Maschine 3 schafft aber nur 4.200 Stück pro Jahr."], ["4.200 Stück", "Das ist die Kapazität. In den ersten drei Jahren wird weniger produziert."], ["29.800 Stück", "Das ist die Summe. Noch durch 8 teilen."]] }] },
+        { "level": 1, "p": "Fix oder variabel? Ordne jede Kostenart zu.", "cats": ["fix", "variabel"], "items": [
+          ["Kalkulatorische Abschreibungen", 0, "Die Abschreibung verteilt den Wert der Anlage gleichmäßig auf die Jahre, egal wie viel produziert wird."],
+          ["Fertigungsmaterial", 1, "Mehr Stück brauchen mehr Material."],
+          ["Raumkosten", 0, "Die Miete fällt an, egal wie viel produziert wird."],
+          ["Energiekosten", 1, "Die Maschine läuft länger, wenn mehr produziert wird."],
+          ["Gehälter", 0, "Gehälter sind feste Monatsbeträge."],
+          ["Fertigungslöhne", 1, "Die Löhne hängen an den Fertigungsstunden, also an der Stückzahl."],
+          ["Kalkulatorische Zinsen", 0, "Sie hängen nur vom gebundenen Kapital ab."],
+          ["Instandhaltung (3 % der WK)", 0, "Ein fester Prozentsatz der Wiederbeschaffungskosten, unabhängig von der Menge."]] },
+        { "level": 1, "p": "Berechne die <b>Raumkosten</b> von Maschine 2 (250 qm) im <b>Jahr 5</b>. Die Miete beträgt dann 19 € pro qm und Monat.",
+          "h": ["Miete pro qm und Monat × qm × 12 Monate"],
+          "s": ["19 € × 250 qm = 4.750 € pro Monat", "4.750 € × 12 = 57.000 € pro Jahr"],
+          "c": [{ "q": "Raumkosten im Jahr 5?", "o": ["57.000 €", ["4.750 €", "Das ist die Miete pro Monat. Noch mal 12 rechnen."], ["51.000 €", "Das wäre die Miete der Jahre 1 bis 4 (17 €). Im Jahr 5 sind es 19 €."], ["54.000 €", "Das ist der Durchschnitt über alle 8 Jahre. Gefragt war Jahr 5."]] }] },
+        { "level": 2, "p": "Berechne die <b>Energiekosten</b> von Maschine 1 im <b>Jahr 1</b>.", "d": "Produktionsmenge 2.400 Stück, 0,6 Maschinenstunden und 1,6 Fertigungsstunden pro Stück, Leistung 120 kW, Strompreis 0,16 €/kWh",
+          "h": ["Für Energie brauchst du die Maschinenstunden, nicht die Fertigungsstunden.", "Menge × Maschinenstunden ergibt die Laufzeit. Laufzeit × kW ergibt die kWh."],
+          "s": ["Laufzeit: 2.400 × 0,6 Std. = 1.440 Maschinenstunden", "Verbrauch: 1.440 Std. × 120 kW = 172.800 kWh", "Kosten: 172.800 kWh × 0,16 € = 27.648 €"],
+          "c": [{ "q": "Energiekosten im Jahr 1?", "o": ["27.648 €", ["73.728 €", "Du hast die Fertigungsstunden (1,6) genommen. Für Energie zählen die Maschinenstunden (0,6)."], ["46.080 €", "Die Maschinenstunden pro Stück fehlen: 2.400 × 0,6 Std."], ["34.560 €", "0,20 € gilt erst ab Jahr 5. Im Jahr 1 kostet die kWh 0,16 €."]] }] },
+        { "level": 2, "p": "Berechne die <b>Fertigungslöhne</b> von Maschine 3 im <b>Jahr 4</b>.", "d": "Absatz 4.400 Stück, Kapazität 4.200 Stück, 1,8 Fertigungsstunden pro Stück, Lohn 28 € pro Stunde",
+          "h": ["Erst die Produktionsmenge: kleinerer Wert aus Absatz und Kapazität."],
+          "s": ["Produktionsmenge: 4.200 Stück (Kapazität)", "Stunden: 4.200 × 1,8 = 7.560 Fertigungsstunden", "Löhne: 7.560 × 28 € = 211.680 €"],
+          "c": [{ "q": "Fertigungslöhne im Jahr 4?", "o": ["211.680 €", ["221.760 €", "Du hast mit dem Absatz (4.400) gerechnet. Maschine 3 schafft nur 4.200 Stück."], ["188.160 €", "Maschine 3 braucht 1,8 Fertigungsstunden pro Stück, nicht 1,6."], ["7.560 €", "Das sind die Stunden. Noch mal den Stundenlohn rechnen."]] }] },
+        { "level": 1, "p": "Die Grafik „Umsatzprognose“ (Nr. 1) zeigt: Der Umsatz steigt erst langsam, dann stark, wird flach und sinkt im Jahr 8. Welchen idealtypischen Verlauf aus dem Marketing gibt sie wieder?",
+          "h": ["Ein Produkt durchläuft Phasen von der Einführung bis zum Rückgang."],
+          "s": ["Produktlebenszyklus: Einführung (Jahr 1 und 2), Wachstum (Jahr 3 und 4), Reife und Sättigung (Jahr 5 bis 7), Rückgang (Jahr 8)"],
+          "c": [{ "q": "Welcher Verlauf?", "o": ["der Produktlebenszyklus", ["das BCG-Portfolio", "Das ist eine Matrix aus Marktwachstum und Marktanteil, kein Verlauf über die Zeit."], ["die Preis-Absatz-Funktion", "Die zeigt, wie die Menge vom Preis abhängt, nicht die Entwicklung über die Jahre."], ["die Fixkostendegression", "Die betrifft Kosten pro Stück, nicht den Umsatz über die Zeit."]] }] }
+      ]
+    },
+    {
+      "id": "kosten", "title": "Kostenvergleichsrechnung", "short": "Kostenvergleich", "src": "Nr. 1.2 und Infotext",
+      "merke": [
+        "Frage: Welche Anlage verursacht die <b>geringsten Kosten</b>?",
+        "F:Kalk. Abschreibungen = <span class='fr'><span>Wiederbeschaffungskosten</span><span>Nutzungsdauer</span></span> = <span class='fr'><span>WK</span><span>n</span></span>",
+        "<b>WK</b> = Anschaffungskosten plus Preissteigerung, bei Athos AK × 1,2. Grund: Nach n Jahren muss eine neue, teurere Anlage gekauft werden. Das Geld dafür muss über die Verkaufspreise reinkommen.",
+        "F:Kalk. Zinsen = <span class='fr'><span>AK</span><span>2</span></span> × i = DGK × i",
+        "Das Kapital fließt über die Umsatzerlöse nach und nach zurück. Im Durchschnitt ist deshalb nur die Hälfte gebunden: <b>durchschnittlich gebundenes Kapital (DGK) = AK : 2</b>.",
+        "Schema: Fixe Kosten (Abschreibungen + Zinsen + Raum + Instandhaltung + Gehälter) + Variable Kosten (Material + Löhne + Energie) = Gesamtkosten. Gesamtkosten : Produktionsmenge = <b>Stückkosten</b>.",
+        "<b>Unterschiedliche Mengen?</b> Dann die Stückkosten vergleichen, nicht die Gesamtkosten. Wer mehr produziert, hat natürlich höhere Gesamtkosten. Dafür verteilen sich die Fixkosten auf mehr Stück (<b>Fixkostendegression</b>).",
+        "E:Typische Fehler: Abschreibung oder Instandhaltung mit AK statt WK rechnen. Zinsen vom vollen AK statt von AK : 2 rechnen."
+      ],
+      "visuals": [
+        { "type": "bar", "title": "Stückkosten im Vergleich", "labels": ["M1 ADLER", "M2 BELESSA", "M3 CREXXON"], "series": [{ "name": "Stückkosten", "values": [249.91, 247.84, 250.91] }], "unit": "€", "note": "Die Unterschiede sind klein, aber M2 ist am günstigsten." }
+      ],
+      "bsp": { "a": "Kostenvergleich für Maschine 1: AK 750.000 €, n = 8 Jahre, i = 10 %, Preissteigerung 20 %, Ø Menge 4.000 Stück.", "s": ["WK = 750.000 € × 1,2 = 900.000 €", "Kalk. Abschreibungen = 900.000 € : 8 = 112.500 €", "Kalk. Zinsen = 750.000 € : 2 × 10 % = 375.000 € × 0,1 = 37.500 €", "Raumkosten Ø: 18 € (Ø Miete) × 210 qm × 12 = 45.360 €. Instandhaltung: 900.000 € × 3 % = 27.000 €. Gehälter Ø: 35.775 €", "Fixe Kosten = 112.500 + 37.500 + 45.360 + 27.000 + 35.775 = 258.135 €", "Variable Kosten Ø = 501.375 (Material) + 187.280 (Löhne) + 52.848 (Energie) = 741.503 €", "Gesamtkosten = 258.135 € + 741.503 € = 999.638 €", "Stückkosten = 999.638 € : 4.000 = 249,91 €"] },
+      "cards": [
+        ["Formel kalkulatorische Abschreibungen", "Wiederbeschaffungskosten : Nutzungsdauer"],
+        ["Formel kalkulatorische Zinsen", "AK : 2 × Zinssatz"],
+        ["Was ist das DGK?", "Durchschnittlich gebundenes Kapital = AK : 2"],
+        ["Warum wird von den WK abgeschrieben?", "Die Ersatzanlage ist teurer. Das Geld dafür muss über die Preise reinkommen."],
+        ["Wann vergleicht man Stückkosten statt Gesamtkosten?", "Wenn die Anlagen unterschiedliche Mengen produzieren"],
+        ["Was ist Fixkostendegression?", "Mehr Menge: Die Fixkosten verteilen sich auf mehr Stück, die Stückkosten sinken."],
+        ["Welche Maschine hat die geringsten Stückkosten?", "Maschine 2 mit 247,84 €"]
+      ],
+      "terms": [["Abschreibung", "Wertverlust der Anlage, verteilt auf die Nutzungsdauer"], ["Wiederbeschaffungskosten", "AK plus Preissteigerung"], ["Stückkosten", "Gesamtkosten geteilt durch die Menge"], ["Fixkostendegression", "Fixkosten verteilen sich auf mehr Stück"]],
+      "tasks": [
+        { "level": 1, "p": "Maschine 2 kostet 775.000 €. Berechne die <b>kalkulatorischen Abschreibungen</b>. Nutzungsdauer 8 Jahre, Preissteigerung Wiederbeschaffung 20 %.",
+          "h": ["Erst die Wiederbeschaffungskosten: AK × 1,2.", "Dann durch die Nutzungsdauer teilen."],
+          "s": ["WK = 775.000 € × 1,2 = 930.000 €", "Kalk. Abschreibungen = 930.000 € : 8 = 116.250 €"],
+          "c": [{ "q": "Kalk. Abschreibungen?", "o": ["116.250 €", ["96.875 €", "Du hast die Anschaffungskosten genommen. Abgeschrieben wird von den Wiederbeschaffungskosten."], ["930.000 €", "Das sind die Wiederbeschaffungskosten. Noch durch 8 teilen."], ["77.500 €", "Du hast durch 10 geteilt. Geteilt wird durch die Nutzungsdauer (8 Jahre)."]] }] },
+        { "level": 1, "p": "Berechne die <b>kalkulatorischen Zinsen</b> von Maschine 3 (AK 570.000 €, kalk. Zinssatz 10 %).",
+          "h": ["Zinsen werden nur auf das durchschnittlich gebundene Kapital gerechnet: AK : 2."],
+          "s": ["DGK = 570.000 € : 2 = 285.000 €", "Kalk. Zinsen = 285.000 € × 10 % = 28.500 €"],
+          "c": [{ "q": "Kalk. Zinsen?", "o": ["28.500 €", ["57.000 €", "Das sind 10 % vom vollen AK. Gebunden ist im Durchschnitt nur die Hälfte."], ["34.200 €", "Du hast die WK halbiert. Die Zinsen werden von den Anschaffungskosten gerechnet."], ["3.562,50 €", "Die Zinsen gelten pro Jahr. Nicht durch die Nutzungsdauer teilen."]] }] },
+        { "level": 2, "p": "Berechne die jährlichen <b>Instandhaltungskosten</b> von Maschine 3: 3 % der Wiederbeschaffungskosten. AK 570.000 €, Preissteigerung 20 %.",
+          "h": ["Erst WK = AK × 1,2, dann 3 % davon."],
+          "s": ["WK = 570.000 € × 1,2 = 684.000 €", "Instandhaltung = 684.000 € × 3 % = 20.520 €"],
+          "c": [{ "q": "Instandhaltung pro Jahr?", "o": ["20.520 €", ["17.100 €", "Das sind 3 % der AK. Laut Tabelle zählen die Wiederbeschaffungskosten."], ["2.565 €", "Die 3 % gelten pro Jahr. Nicht durch 8 teilen."], ["205.200 €", "3 % sind 0,03, nicht 0,3."]] }] },
+        { "level": 2, "p": "Maschine 2 hat Ø fixe Kosten von 272.675 € und Ø variable Kosten von 718.693 € bei einer Ø Produktionsmenge von 4.000 Stück. Berechne die <b>Stückkosten</b>.",
+          "h": ["Erst die Gesamtkosten, dann durch die Menge teilen."],
+          "s": ["Gesamtkosten = 272.675 € + 718.693 € = 991.368 €", "Stückkosten = 991.368 € : 4.000 = 247,84 €"],
+          "c": [{ "q": "Stückkosten?", "o": ["247,84 €", ["179,67 €", "Das sind nur die variablen Stückkosten. Die fixen gehören dazu."], ["68,17 €", "Das sind nur die fixen Kosten pro Stück."], ["991.368 €", "Das sind die Gesamtkosten. Noch durch die Menge teilen."]] }] },
+        { "level": 3, "p": "Nr. 1.2 Aufgabe 2: Interpretiere das Ergebnis der Kostenvergleichsrechnung.", "d": { "type": "table", "head": ["", "Ø Menge", "Gesamtkosten", "Stückkosten"], "rows": [["M1", "4.000", "999.638 €", "249,91 €"], ["M2", "4.000", "991.368 €", "247,84 €"], ["M3", "3.725", "934.645 €", "250,91 €"]] },
+          "h": ["Produzieren alle Maschinen die gleiche Menge?"],
+          "s": ["M3 produziert weniger als M1 und M2, deshalb sind die Gesamtkosten nicht vergleichbar", "Entscheidend sind die Stückkosten: M2 ist mit 247,84 € am günstigsten", "M3 hat zwar die geringsten Gesamtkosten, aber die höchsten Stückkosten"],
+          "c": [{ "q": "Welche Maschine ist nach dem Kostenvergleich am günstigsten?", "o": ["Maschine 2, weil sie die geringsten Stückkosten hat", ["Maschine 3, weil sie die geringsten Gesamtkosten hat", "Maschine 3 produziert weniger (3.725 Stück). Bei unterschiedlichen Mengen sagen die Gesamtkosten wenig aus."], ["Maschine 3, weil sie die niedrigsten Anschaffungskosten hat", "Der Preis allein reicht nicht. Verglichen werden alle Kosten pro Stück."]] },
+            { "q": "Warum sinken die Stückkosten, wenn mehr produziert wird?", "o": ["Die fixen Kosten verteilen sich auf mehr Stück (Fixkostendegression).", ["Die variablen Kosten pro Stück sinken.", "Material, Lohn und Energie pro Stück bleiben gleich. Es sind die Fixkosten, die sich verteilen."], ["Die Gesamtkosten sinken.", "Bei mehr Menge steigen die Gesamtkosten. Nur pro Stück wird es billiger."]] }] }
+      ]
+    },
+    {
+      "id": "krit", "title": "Kostenkritische und gewinnkritische Menge", "short": "Kritische Menge", "src": "Nr. 1.2 Aufgabe 3 und Infotext",
+      "merke": [
+        "<b>Kostenkritische Menge</b>: die Menge, bei der beide Anlagen <b>gleich hohe Gesamtkosten</b> haben.",
+        "Ansatz: K<sub>1</sub> = K<sub>2</sub>, also K<sub>f1</sub> + k<sub>v1</sub> × x = K<sub>f2</sub> + k<sub>v2</sub> × x",
+        "F:x = <span class='fr'><span>K<sub>f2</sub> − K<sub>f1</sub></span><span>k<sub>v1</sub> − k<sub>v2</sub></span></span>",
+        "K<sub>f</sub> = fixe Kosten, k<sub>v</sub> = variable Kosten pro Stück (variable Kosten : Menge)",
+        "<b>Oberhalb</b> der kritischen Menge ist die Anlage mit den <b>höheren Fixkosten</b> günstiger, weil sie niedrigere variable Stückkosten hat. <b>Unterhalb</b> ist die Anlage mit den niedrigeren Fixkosten günstiger.",
+        "<b>Gewinnkritische Menge</b>: Gewinne gleichsetzen, G<sub>1</sub> = G<sub>2</sub>. Also p<sub>1</sub> × x − (K<sub>f1</sub> + k<sub>v1</sub> × x) = p<sub>2</sub> × x − (K<sub>f2</sub> + k<sub>v2</sub> × x). Nötig, wenn die Anlagen unterschiedliche Erlöse bringen.",
+        "Grafisch: Die Kostengeraden starten bei den Fixkosten und schneiden sich bei der kritischen Menge."
+      ],
+      "visuals": [
+        { "type": "plot", "curves": [{ "f": "400+5*x", "c": 1, "label": "Anlage 1: 400.000 € fix, 5 €/Stück" }, { "f": "500+4*x", "c": 2, "label": "Anlage 2: 500.000 € fix, 4 €/Stück" }], "xmin": -5, "xmax": 200, "ymin": -50, "ymax": 1400, "step": 20, "ystep": 200, "pts": [[100, 900, "kritische Menge"]] }
+      ],
+      "bsp": { "a": "Beispiel aus dem Infotext (Grafik oben, x in Tausend Stück, Kosten in Tausend €): Anlage 1 hat 400.000 € Fixkosten und 5 € variable Stückkosten. Anlage 2 hat 500.000 € Fixkosten und 4 € variable Stückkosten.", "s": ["400.000 + 5x = 500.000 + 4x", "5x − 4x = 500.000 − 400.000", "x = 100.000 Stück", "Bei 100.000 Stück kosten beide gleich viel. Darüber ist Anlage 2 (höhere Fixkosten) günstiger."] },
+      "cards": [
+        ["Was ist die kostenkritische Menge?", "Die Menge, bei der zwei Anlagen gleich hohe Gesamtkosten haben"],
+        ["Ansatz kostenkritische Menge", "K_f1 + k_v1 · x = K_f2 + k_v2 · x"],
+        ["Welche Anlage ist oberhalb der kritischen Menge günstiger?", "Die mit den höheren Fixkosten (niedrigere variable Stückkosten)"],
+        ["Was ist die gewinnkritische Menge?", "Die Menge, bei der beide Anlagen gleich viel Gewinn bringen"],
+        ["Wann braucht man die gewinnkritische statt der kostenkritischen Menge?", "Wenn die Anlagen unterschiedliche Erlöse pro Stück bringen"]
+      ],
+      "terms": [["Kritische Menge", "Hier kosten beide Anlagen gleich viel"], ["Variable Stückkosten", "Variable Kosten geteilt durch die Menge"]],
+      "tasks": [
+        { "level": 1, "p": "Anlage A: Fixkosten 60.000 €, variable Stückkosten 12 €. Anlage B: Fixkosten 90.000 €, variable Stückkosten 9 €. Berechne die <b>kostenkritische Menge</b>.",
+          "h": ["Gesamtkosten gleichsetzen: 60.000 + 12x = 90.000 + 9x"],
+          "s": ["60.000 + 12x = 90.000 + 9x", "12x − 9x = 90.000 − 60.000", "3x = 30.000", "x = 10.000 Stück"],
+          "c": [{ "q": "Kostenkritische Menge?", "o": ["10.000 Stück", ["2.500 Stück", "Geteilt wird durch die Differenz der variablen Stückkosten: 12 − 9 = 3, nicht durch 12."], ["50.000 Stück", "Die Fixkosten werden abgezogen, nicht addiert: 90.000 − 60.000."], ["1.428,57 Stück", "Die variablen Stückkosten werden abgezogen, nicht addiert: 12 − 9 = 3."]] },
+            { "q": "Geplant sind 15.000 Stück. Welche Anlage nimmst du?", "o": ["Anlage B, weil sie über der kritischen Menge günstiger ist", ["Anlage A, weil sie niedrigere Fixkosten hat", "Über 10.000 Stück gewinnt die Anlage mit den niedrigeren variablen Stückkosten. A kostet 240.000 €, B nur 225.000 €."], ["Egal, beide kosten gleich viel", "Gleich teuer sind sie nur genau bei 10.000 Stück."]] }] },
+        { "level": 2, "p": "Nr. 1.2 Aufgabe 3: Die beiden Anlagen mit den geringsten Stückkosten sind M1 und M2. Berechne ihre kostenkritische Menge und leite eine Schlussfolgerung ab.", "d": { "type": "table", "head": ["", "Fixkosten", "k<sub>v</sub> (variable Kosten : 4.000)"], "rows": [["M1", "258.135 €", "185,38 €"], ["M2", "272.675 €", "179,67 €"]] },
+          "h": ["x = (272.675 − 258.135) : (185,38 − 179,67)"],
+          "s": ["258.135 + 185,38x = 272.675 + 179,67x", "185,38x − 179,67x = 272.675 − 258.135", "5,71x = 14.540", "x ≈ 2.546 Stück (mit ungerundeten k<sub>v</sub> etwa 2.550)", "Athos plant im Durchschnitt 4.000 Stück, also mehr als die kritische Menge. Damit ist M2 (höhere Fixkosten) günstiger."],
+          "c": [{ "q": "Kostenkritische Menge?", "o": ["≈ 2.546 Stück", ["≈ 1.448 Stück", "Du hast die Gesamtkosten statt der Fixkosten abgezogen."], ["≈ 78 Stück", "Geteilt wird durch die Differenz der k<sub>v</sub> (5,71), nicht durch 185,38."], ["4.000 Stück", "Das ist die geplante Durchschnittsmenge, nicht die kritische Menge."]] },
+            { "q": "Athos plant im Durchschnitt 4.000 Stück. Schlussfolgerung?", "o": ["M2 ist günstiger, weil 4.000 über der kritischen Menge liegt und M2 die höheren Fixkosten hat", ["M1 ist günstiger, weil sie niedrigere Fixkosten hat", "Unterhalb der kritischen Menge wäre das richtig. 4.000 liegt darüber."], ["Beide sind gleich, weil die Stückkosten fast gleich sind", "Gleich sind die Kosten nur genau bei der kritischen Menge."]] }] },
+        { "level": 3, "p": "Anlage A: Stückerlös 10 €, Fixkosten 40.000 €, variable Stückkosten 6 €. Anlage B: Stückerlös 13 €, Fixkosten 70.000 €, variable Stückkosten 7 €. Berechne die <b>gewinnkritische Menge</b>.",
+          "h": ["Gewinne gleichsetzen: 10x − (40.000 + 6x) = 13x − (70.000 + 7x)", "Klammern auflösen: 4x − 40.000 = 6x − 70.000"],
+          "s": ["10x − (40.000 + 6x) = 13x − (70.000 + 7x)", "4x − 40.000 = 6x − 70.000", "30.000 = 2x", "x = 15.000 Stück", "Darüber bringt B mehr Gewinn, darunter A. Achtung: Nach den Kosten allein wäre A immer billiger."],
+          "c": [{ "q": "Gewinnkritische Menge?", "o": ["15.000 Stück", ["30.000 Stück", "So rechnet man die kostenkritische Menge. Hier zählen auch die Erlöse: 4x − 40.000 = 6x − 70.000."], ["7.500 Stück", "Geteilt wird durch 6 − 4 = 2, nicht durch 4."]] },
+            { "q": "Geplant sind 20.000 Stück. Welche Anlage?", "o": ["Anlage B: 50.000 € Gewinn statt 40.000 €", ["Anlage A, weil sie die geringeren Kosten hat", "B hat höhere Erlöse pro Stück. Gewinn A: 40.000 €, B: 50.000 €."], ["Anlage A, weil 20.000 unter der kritischen Menge liegt", "20.000 liegt über 15.000."]] }] },
+        { "level": 1, "p": "Welche Aussage zur kostenkritischen Menge stimmt?",
+          "s": ["Unterhalb der kritischen Menge ist die Anlage mit den niedrigeren Fixkosten günstiger, oberhalb die mit den höheren Fixkosten."],
+          "c": [{ "q": "Welche Aussage stimmt?", "o": ["Unterhalb der kritischen Menge ist die Anlage mit den niedrigeren Fixkosten günstiger.", ["Oberhalb der kritischen Menge ist immer die Anlage mit dem niedrigeren Kaufpreis besser.", "Oberhalb gewinnt die Anlage mit den höheren Fixkosten und niedrigeren variablen Stückkosten."], ["Bei der kritischen Menge haben beide Anlagen die gleichen Fixkosten.", "Gleich sind die Gesamtkosten, nicht die Fixkosten."], ["Die kritische Menge ist die Menge mit den niedrigsten Stückkosten.", "Sie ist der Punkt, an dem beide Anlagen gleich viel kosten."]] }] }
+      ]
+    },
+    {
+      "id": "gewinn", "title": "Gewinnvergleichsrechnung", "short": "Gewinnvergleich", "src": "Nr. 1.2 Aufgabe 4 und Infotext",
+      "merke": [
+        "Frage: Welche Anlage bringt den <b>höchsten Gewinn</b>? Sinnvoll, wenn die Anlagen unterschiedliche Erlöse bringen und die Erlöse realistisch geschätzt werden können.",
+        "F:Gewinn = Ø Jahreserlös − Ø Gesamtkosten (G = E − K)",
+        "<b>Stückgewinn</b> = Gewinn : Produktionsmenge. Gewählt wird die Anlage mit dem höchsten Gewinn.",
+        "Die kalk. Zinsen sind schon als Kosten abgezogen. Ein positiver Gewinn heißt also: Das Kapital verzinst sich besser als mit dem kalk. Zinssatz.",
+        "<b>Kritik</b>: Die Erlöse sind nur Prognosen und unsicher. Es wird nur ein Durchschnittsjahr betrachtet. Der Kapitaleinsatz fehlt: 17.132 € Gewinn sind bei 775.000 € Einsatz wenig, dafür braucht man die Rentabilität. Wann das Geld fließt, spielt keine Rolle."
+      ],
+      "visuals": [
+        { "type": "bar", "title": "Ø Gewinn pro Jahr", "labels": ["M1 ADLER", "M2 BELESSA", "M3 CREXXON"], "series": [{ "name": "Gewinn", "values": [8862, 17132, 2980] }], "unit": "€" }
+      ],
+      "bsp": { "a": "Gewinnvergleich für Maschine 1: Ø Erlös 1.008.500 €, Ø Gesamtkosten 999.638 €, Ø Menge 4.000 Stück.", "s": ["Gewinn = 1.008.500 € − 999.638 € = 8.862 €", "Stückgewinn = 8.862 € : 4.000 = 2,22 €"] },
+      "cards": [
+        ["Formel Gewinn", "Ø Jahreserlös − Ø Gesamtkosten"],
+        ["Formel Stückgewinn", "Gewinn : Produktionsmenge"],
+        ["Was fehlt der Gewinnvergleichsrechnung?", "Der Kapitaleinsatz, deshalb braucht man zusätzlich die Rentabilität"],
+        ["Warum hat M3 einen niedrigeren Erlös?", "Ihre Kapazität reicht ab Jahr 4 nicht für den Absatz."],
+        ["Was bedeutet ein positiver Gewinn nach Abzug der kalk. Zinsen?", "Das Kapital verzinst sich besser als mit dem kalk. Zinssatz."]
+      ],
+      "terms": [["Stückgewinn", "Gewinn geteilt durch die Menge"], ["Erlösprognose", "Geschätzter Umsatz, unsicher"]],
+      "tasks": [
+        { "level": 1, "p": "Maschine 2: Ø Erlös 1.008.500 €, Ø Gesamtkosten 991.368 €, Ø Menge 4.000 Stück. Berechne <b>Gewinn</b> und <b>Stückgewinn</b>.",
+          "s": ["Gewinn = 1.008.500 € − 991.368 € = 17.132 €", "Stückgewinn = 17.132 € : 4.000 = 4,28 €"],
+          "c": [{ "q": "Gewinn?", "o": ["17.132 €", ["8.862 €", "Das ist der Gewinn von Maschine 1."], ["1.999.868 €", "Die Kosten werden abgezogen, nicht addiert."]] }, { "q": "Stückgewinn?", "o": ["4,28 €", ["252,13 €", "Das ist der Erlös pro Stück (1.008.500 : 4.000)."], ["17.132 €", "Das ist der Gesamtgewinn. Noch durch 4.000 teilen."]] }] },
+        { "level": 2, "p": "Maschine 3: Ø Erlös 937.625 €, Ø Gesamtkosten 934.645 €, Ø Menge 3.725 Stück. Berechne den <b>Stückgewinn</b>.",
+          "h": ["Erst den Gewinn, dann durch die Menge von Maschine 3 teilen."],
+          "s": ["Gewinn = 937.625 € − 934.645 € = 2.980 €", "Stückgewinn = 2.980 € : 3.725 = 0,80 €"],
+          "c": [{ "q": "Stückgewinn?", "o": ["0,80 €", ["0,75 €", "Maschine 3 produziert im Durchschnitt 3.725 Stück, nicht 4.000."], ["2.980 €", "Das ist der Gewinn. Noch durch die Menge teilen."], ["251,71 €", "Das ist der Erlös pro Stück."]] }] },
+        { "level": 1, "p": "Warum hat Maschine 3 einen niedrigeren Ø Jahreserlös (937.625 €) als die anderen beiden (1.008.500 €)?",
+          "s": ["Ab Jahr 4 liegt der Absatz über 4.200 Stück. Maschine 3 kann diese Menge nicht herstellen, Athos verschenkt Umsatz."],
+          "c": [{ "q": "Grund?", "o": ["Ihre Kapazität (4.200 Stück) reicht ab Jahr 4 nicht für den Absatz.", ["Sie hat einen niedrigeren Verkaufspreis.", "Der Planverkaufspreis ist für alle Maschinen gleich, er kommt aus der Marktforschung."], ["Sie hat die höchsten Stückkosten.", "Die Kosten beeinflussen den Gewinn, aber nicht den Erlös."]] }] },
+        { "level": 2, "p": "Nr. 1.2 Aufgabe 4: Diskutiere kritisch das Ergebnis der Gewinnvergleichsrechnung. Welche Aussage ist <b>keine</b> berechtigte Kritik?",
+          "s": ["Die Kosten werden sehr wohl berücksichtigt: G = E − K.", "Berechtigte Kritik: unsichere Erlösprognosen, nur ein Durchschnittsjahr, der Kapitaleinsatz fehlt, sehr kleine Gewinne (M3 nur 2.980 €), der Zeitpunkt der Zahlungen spielt keine Rolle."],
+          "c": [{ "q": "Keine berechtigte Kritik ist:", "o": ["Die Gewinnvergleichsrechnung lässt die Kosten außer Acht.", ["Die Erlöse beruhen auf Prognosen der Marktforschung und sind unsicher.", "Das ist berechtigt: Schon kleine Abweichungen beim Absatz können den kleinen Gewinn auffressen."], ["Der Gewinn von 17.132 € ist im Verhältnis zum Kapitaleinsatz von 775.000 € sehr klein.", "Das ist berechtigt: Der Kapitaleinsatz fehlt, deshalb braucht man zusätzlich die Rentabilität."], ["Es wird nur ein Durchschnittsjahr betrachtet.", "Das ist berechtigt: Unterschiede zwischen den 8 Jahren gehen verloren."]] }] }
+      ]
+    },
+    {
+      "id": "rent", "title": "Rentabilitätsvergleichsrechnung", "short": "Rentabilität", "src": "Nr. 1.2 Aufgabe 5 und Infotext",
+      "merke": [
+        "Frage: Wie gut <b>verzinst</b> sich das eingesetzte Kapital? Damit kann man Investitionen mit unterschiedlichem Kapitaleinsatz vergleichen („Äpfel mit Birnen“).",
+        "F:Rentabilität = <span class='fr'><span>(Gewinn + kalk. Zinsen) × 100</span><span>Anschaffungskosten : 2</span></span>",
+        "<b>Gewinn + kalk. Zinsen</b> („Gewinn vor Zinsen“): Die Zinsen wurden als Kosten abgezogen, gehören aber zur Verzinsung des Kapitals. Deshalb kommen sie wieder dazu.",
+        "<b>Nenner</b>: durchschnittlich gebundenes Kapital = AK : 2, weil das Kapital über die Erlöse nach und nach zurückfließt.",
+        "Gewählt wird die Anlage mit der höchsten Rentabilität. Sie sollte über dem kalk. Zinssatz und über der Verzinsung einer sicheren Geldanlage liegen.",
+        "E:Typische Fehler: Die Zinsen nicht dazurechnen. Durch das volle AK teilen."
+      ],
+      "visuals": [
+        { "type": "bar", "title": "Rentabilität im Vergleich", "labels": ["M1 ADLER", "M2 BELESSA", "M3 CREXXON"], "series": [{ "name": "Rentabilität", "values": [12.36, 14.42, 11.05] }], "unit": "%", "note": "Alle liegen über dem kalk. Zinssatz von 10 %." }
+      ],
+      "bsp": { "a": "Rentabilität von Maschine 1: Gewinn 8.862 €, kalk. Zinsen 37.500 €, AK 750.000 €.", "s": ["Gewinn vor Zinsen = 8.862 € + 37.500 € = 46.362 €", "Ø gebundenes Kapital = 750.000 € : 2 = 375.000 €", "Rentabilität = 46.362 × 100 : 375.000 = 12,36 %"] },
+      "cards": [
+        ["Formel Rentabilität", "(Gewinn + kalk. Zinsen) × 100 : (AK : 2)"],
+        ["Warum addiert man die kalk. Zinsen zum Gewinn?", "Sie wurden als Kosten abgezogen, gehören aber zur Verzinsung des Kapitals."],
+        ["Was steht im Nenner der Rentabilität?", "Das durchschnittlich gebundene Kapital, AK : 2"],
+        ["Welche Maschine hat die höchste Rentabilität?", "M2 mit 14,42 %"],
+        ["Womit vergleicht man die Rentabilität?", "Mit dem kalk. Zinssatz und sicheren Geldanlagen"]
+      ],
+      "terms": [["Rentabilität", "Verzinsung des eingesetzten Kapitals"], ["Kapitaleinsatz", "Geld, das in die Anlage gesteckt wird"]],
+      "tasks": [
+        { "level": 1, "p": "Maschine 2: Gewinn 17.132 €, kalk. Zinsen 38.750 €, AK 775.000 €. Berechne die <b>Rentabilität</b>.",
+          "h": ["Zähler: Gewinn + Zinsen. Nenner: AK : 2."],
+          "s": ["17.132 € + 38.750 € = 55.882 €", "775.000 € : 2 = 387.500 €", "55.882 × 100 : 387.500 = 14,42 %"],
+          "c": [{ "q": "Rentabilität?", "o": ["14,42 %", ["4,42 %", "Die kalk. Zinsen fehlen im Zähler."], ["7,21 %", "Du hast durch das volle AK geteilt. Gebunden ist im Durchschnitt nur die Hälfte."], ["2,21 %", "Gewinn : AK. Die Zinsen fehlen, und der Nenner ist AK : 2."]] }] },
+        { "level": 2, "p": "Neues Beispiel: Eine Anlage kostet 200.000 € und bringt im Durchschnitt 6.000 € Gewinn pro Jahr. Kalk. Zinssatz 8 %. Berechne kalk. Zinsen und Rentabilität.",
+          "h": ["Kalk. Zinsen = AK : 2 × i", "Rentabilität = (Gewinn + Zinsen) × 100 : (AK : 2)"],
+          "s": ["Kalk. Zinsen = 200.000 € : 2 × 8 % = 8.000 €", "Gewinn vor Zinsen = 6.000 € + 8.000 € = 14.000 €", "Rentabilität = 14.000 × 100 : 100.000 = 14 %"],
+          "c": [{ "q": "Kalk. Zinsen?", "o": ["8.000 €", ["16.000 €", "Das sind 8 % vom vollen AK. Es zählt nur AK : 2."], ["480 €", "Die Zinsen werden vom Kapital berechnet, nicht vom Gewinn."]] }, { "q": "Rentabilität?", "o": ["14 %", ["6 %", "Die Zinsen fehlen: (6.000 + 8.000) × 100 : 100.000."], ["7 %", "Durch AK : 2 teilen, nicht durch 200.000 €."]] }] },
+        { "level": 2, "p": "Nr. 1.2 Aufgabe 5: Maschine 2 hat eine Rentabilität von 14,42 %. Wie ist das im Vergleich zu bekannten Geldanlagen (z. B. Tagesgeld, Sparbuch) zu bewerten?",
+          "s": ["Sichere Geldanlagen bringen nur wenige Prozent Zinsen. Die Investition verzinst das Kapital deutlich besser.", "Dafür ist sie riskanter: Die Erlöse sind nur Prognosen. Der hohe Abstand spricht trotzdem für die Investition."],
+          "c": [{ "q": "Bewertung?", "o": ["Das Kapital verzinst sich viel besser als bei einer sicheren Geldanlage. Dafür trägt Athos ein höheres Risiko.", ["Eine Geldanlage ist besser, weil sie kein Risiko hat.", "Sichere Anlagen bringen deutlich weniger als 14,42 %. Das Risiko muss man abwägen, aber der Abstand ist groß."], ["14,42 % heißt, dass Athos 14,42 % des Umsatzes als Gewinn behält.", "Die Rentabilität bezieht sich auf das eingesetzte Kapital, nicht auf den Umsatz."]] }] },
+        { "level": 3, "p": "Alle drei Maschinen haben eine Rentabilität über 10 % (M1 12,36 %, M2 14,42 %, M3 11,05 %). Warum?",
+          "s": ["Die 10 % kalk. Zinsen sind schon als Kosten abgezogen. Bleibt danach noch Gewinn übrig, verzinst sich das Kapital mit mehr als 10 %."],
+          "c": [{ "q": "Grund?", "o": ["Ihr Gewinn ist positiv, obwohl die 10 % kalk. Zinsen schon als Kosten abgezogen sind.", ["Die Rentabilität kann nie unter dem kalk. Zinssatz liegen.", "Doch: Bei negativem Gewinn läge sie unter 10 %."], ["Weil die Anlagen 8 Jahre genutzt werden.", "Die Nutzungsdauer erklärt nicht, warum die Verzinsung über 10 % liegt."]] }] }
+      ]
+    },
+    {
+      "id": "amort", "title": "Amortisationsrechnung", "short": "Amortisation", "src": "Nr. 1.2 Aufgabe 6 und Infotext",
+      "merke": [
+        "Frage: Nach wie vielen Jahren ist das eingesetzte Kapital (AK) wieder <b>zurückgeflossen</b>? Je früher, desto besser für die Liquidität und desto geringer das Risiko.",
+        "F:Amortisationsdauer = <span class='fr'><span>Anschaffungskosten</span><span>Gewinn + kalk. Abschreibungen</span></span>",
+        "<b>Gewinn + Abschreibungen = Ø Rückfluss (Cashflow)</b>. Abschreibungen sind Kosten, für die kein Geld abfließt. Sie werden über die Verkaufspreise verdient und fließen zurück.",
+        "<b>Durchschnittsrechnung</b>: AK durch den Ø Rückfluss teilen (Formel oben). <b>Kumulationsrechnung</b> (Totalrechnung): Rückflüsse Jahr für Jahr addieren, bis die Summe die AK erreicht.",
+        "Die Amortisationsdauer muss kürzer als die Nutzungsdauer sein. Gewählt wird die kürzeste.",
+        "Sonderstellung: Sie rechnet mit Zahlungsströmen (Rückflüssen), die anderen statischen Verfahren nur mit Kosten und Erlösen. Über die Rentabilität sagt sie nichts."
+      ],
+      "visuals": [
+        { "type": "bar", "title": "Amortisationsdauer (Nutzungsdauer 8 Jahre)", "labels": ["M1 ADLER", "M2 BELESSA", "M3 CREXXON"], "series": [{ "name": "Amortisationsdauer", "values": [6.18, 5.81, 6.44] }], "unit": "Jahre", "note": "Kürzer ist besser. Alle drei liegen unter der Nutzungsdauer." }
+      ],
+      "bsp": { "a": "Maschine 1: AK 750.000 €, Gewinn 8.862 €, kalk. Abschreibungen 112.500 €.", "s": ["Ø Rückfluss = 8.862 € + 112.500 € = 121.362 €", "Amortisationsdauer = 750.000 € : 121.362 € = 6,18 Jahre"] },
+      "cards": [
+        ["Formel Amortisationsdauer", "AK : (Gewinn + kalk. Abschreibungen)"],
+        ["Was ist der Rückfluss (Cashflow)?", "Gewinn + Abschreibungen"],
+        ["Warum zählen Abschreibungen zum Rückfluss?", "Sie sind Kosten ohne Geldabfluss, das Geld kommt über die Preise rein."],
+        ["Was ist die Kumulationsrechnung?", "Rückflüsse Jahr für Jahr addieren, bis die AK erreicht sind"],
+        ["Welche Maschine amortisiert sich am schnellsten?", "M2 nach 5,81 Jahren"],
+        ["Was sagt die Amortisation nicht aus?", "Nichts über die Rentabilität"]
+      ],
+      "terms": [["Amortisation", "Zeit, bis das Kapital zurückgeflossen ist"], ["Cashflow", "Rückfluss: Gewinn plus Abschreibungen"], ["Liquidität", "Fähigkeit, Zahlungen zu leisten"]],
+      "tasks": [
+        { "level": 1, "p": "Maschine 2: AK 775.000 €, Gewinn 17.132 €, kalk. Abschreibungen 116.250 €. Berechne die <b>Amortisationsdauer</b>.",
+          "s": ["Rückfluss = 17.132 € + 116.250 € = 133.382 €", "775.000 € : 133.382 € = 5,81 Jahre"],
+          "c": [{ "q": "Amortisationsdauer?", "o": ["5,81 Jahre", ["45,24 Jahre", "Die Abschreibungen fehlen. Rückfluss = Gewinn + Abschreibungen."], ["6,67 Jahre", "Der Gewinn fehlt. Rückfluss = Gewinn + Abschreibungen."], ["6,97 Jahre", "Du hast die WK genommen. Zurückfließen müssen die Anschaffungskosten."]] }] },
+        { "level": 1, "p": "Maschine 3: AK 570.000 €, Gewinn 2.980 €, kalk. Abschreibungen 85.500 €. Berechne die <b>Amortisationsdauer</b>.",
+          "s": ["Rückfluss = 2.980 € + 85.500 € = 88.480 €", "570.000 € : 88.480 € = 6,44 Jahre"],
+          "c": [{ "q": "Amortisationsdauer?", "o": ["6,44 Jahre", ["6,67 Jahre", "Der Gewinn fehlt im Rückfluss."], ["7,73 Jahre", "Zurückfließen müssen die Anschaffungskosten (570.000 €), nicht die WK."], ["191,28 Jahre", "Die Abschreibungen gehören zum Rückfluss dazu."]] }] },
+        { "level": 2, "p": "Kumulationsrechnung: Eine Anlage kostet 300.000 €. In welchem Jahr hat sie sich amortisiert?", "d": { "type": "table", "head": ["Jahr", "1", "2", "3", "4", "5"], "rows": [["Rückfluss", "60.000 €", "80.000 €", "90.000 €", "100.000 €", "100.000 €"]] },
+          "h": ["Rückflüsse nacheinander addieren, bis 300.000 € erreicht sind."],
+          "s": ["Jahr 1: 60.000 €", "Jahr 2: 60.000 + 80.000 = 140.000 €", "Jahr 3: 140.000 + 90.000 = 230.000 €", "Jahr 4: 230.000 + 100.000 = 330.000 €, jetzt über 300.000 €", "Die Anlage amortisiert sich im 4. Jahr."],
+          "c": [{ "q": "Amortisiert im …", "o": ["4. Jahr", ["3. Jahr", "Nach 3 Jahren sind erst 230.000 € zurück."], ["5. Jahr", "Schon nach 4 Jahren sind 330.000 € zurück."]] }] },
+        { "level": 3, "p": "Nr. 1.2 Aufgabe 6: M2 amortisiert sich nach 5,81 Jahren, M1 nach 6,18 und M3 nach 6,44 Jahren. Die Nutzungsdauer ist 8 Jahre. Welche Deutung stimmt?",
+          "s": ["Alle drei amortisieren sich innerhalb der Nutzungsdauer.", "M2 bringt das Kapital am schnellsten zurück: geringstes Risiko, beste Liquidität. Danach bringt sie noch gut 2 Jahre Rückflüsse."],
+          "c": [{ "q": "Deutung?", "o": ["M2 bringt das Kapital am schnellsten zurück und hat damit das geringste Risiko. Danach liefert sie noch gut 2 Jahre Rückflüsse.", ["M2 macht erst ab dem 6. Jahr Gewinn.", "Gewinn macht sie im Durchschnitt jedes Jahr. Nach 5,81 Jahren ist das eingesetzte Kapital zurück."], ["Die kürzeste Amortisation bedeutet automatisch die höchste Rentabilität.", "Hier passt es zufällig, aber die Amortisation sagt nichts über die Rentabilität."], ["Alle drei lohnen sich nicht, weil sie länger als 5 Jahre brauchen.", "Entscheidend ist der Vergleich mit der Nutzungsdauer (8 Jahre). Alle liegen darunter."]] }] },
+        { "level": 2, "p": "Warum rechnet man beim Rückfluss mit <b>Gewinn + Abschreibungen</b>?",
+          "s": ["Abschreibungen sind Kosten ohne Geldabfluss. Über die Verkaufspreise fließt das Geld trotzdem zurück, deshalb gehören sie zum Rückfluss."],
+          "c": [{ "q": "Grund?", "o": ["Abschreibungen sind Kosten, für die kein Geld abfließt. Das Geld kommt über die Verkaufspreise trotzdem rein.", ["Abschreibungen sind ein zusätzlicher Erlös.", "Abschreibungen sind Kosten, kein Erlös. Sie mindern aber nicht die Kasse."], ["Sonst würde man die Zinsen doppelt zählen.", "Mit den Zinsen hat das nichts zu tun."]] }] }
+      ]
+    },
+    {
+      "id": "gesamt", "title": "Entscheidung und Grenzen", "short": "Entscheidung", "src": "alle Verfahren zusammen",
+      "merke": [
+        { "type": "table", "head": ["", "M1", "M2", "M3"], "rows": [["Stückkosten", "249,91 €", "<b>247,84 €</b>", "250,91 €"], ["Gewinn", "8.862 €", "<b>17.132 €</b>", "2.980 €"], ["Rentabilität", "12,36 %", "<b>14,42 %</b>", "11,05 %"], ["Amortisation", "6,18 J.", "<b>5,81 J.</b>", "6,44 J."]] },
+        "<b>Maschine 2</b> schneidet bei allen vier Verfahren am besten ab.",
+        "Aus den Angeboten: M2 hat die Umweltnote „sehr gut“ und einen sehr zuverlässigen Lieferanten, aber nur 3 Jahre Garantie und den größten Platzbedarf (250 qm). M3 hat zu wenig Kapazität und bei der Umwelt nur „voll ausreichend“, obwohl Athos sich mit umweltfreundlicher Herstellung positioniert.",
+        "<b>Grenzen der statischen Verfahren</b>: nur ein Durchschnittsjahr, der Zeitpunkt der Zahlungen spielt keine Rolle (1 € heute zählt wie 1 € in 8 Jahren), die Prognosen sind unsicher. Vorteil: einfach und schnell, deshalb „Praktikerverfahren“."
+      ],
+      "visuals": [
+        { "type": "mindmap", "title": "Die vier statischen Verfahren", "center": "Statische Investitionsrechnung", "branches": [["Kostenvergleich", ["Welche Anlage ist am billigsten?", "Stückkosten vergleichen"]], ["Gewinnvergleich", ["Welche bringt am meisten Gewinn?", "G = E − K"]], ["Rentabilität", ["Wie gut verzinst sich das Kapital?", "(G + Zinsen) : (AK : 2)"]], ["Amortisation", ["Wann ist das Geld zurück?", "AK : (G + Abschreibungen)"]]] }
+      ],
+      "cards": [
+        ["Welche Maschine sollte Athos kaufen?", "Maschine 2, sie ist bei allen vier Verfahren am besten."],
+        ["Größter Nachteil statischer Verfahren", "Der Zeitpunkt der Zahlungen spielt keine Rolle."],
+        ["Warum heißen statische Verfahren „Praktikerverfahren“?", "Sie sind einfach und schnell."],
+        ["Warum kommt M3 kaum infrage?", "Zu wenig Kapazität und schlechteste Umweltnote"]
+      ],
+      "terms": [["Praktikerverfahren", "Andere Bezeichnung für statische Verfahren"], ["Durchschnittsjahr", "Grundlage aller statischen Verfahren"]],
+      "tasks": [
+        { "level": 1, "p": "Welches Verfahren beantwortet welche Frage?", "cats": ["Kosten", "Gewinn", "Rentabilität", "Amortisation"], "items": [
+          ["Welche Anlage ist pro Stück am billigsten?", 0, "Das ist die Kostenvergleichsrechnung."],
+          ["Welche Anlage bringt den größten Überschuss der Erlöse über die Kosten?", 1, "Das ist die Gewinnvergleichsrechnung."],
+          ["Wie gut verzinst sich das eingesetzte Kapital?", 2, "Das ist die Rentabilitätsvergleichsrechnung."],
+          ["Wann ist das eingesetzte Geld wieder da?", 3, "Das ist die Amortisationsrechnung."]] },
+        { "level": 1, "p": "Welche Maschine sollte Athos nach allen vier Verfahren kaufen?",
+          "s": ["M2 hat die geringsten Stückkosten, den höchsten Gewinn, die höchste Rentabilität und die kürzeste Amortisation."],
+          "c": [{ "q": "Welche Maschine?", "o": ["Maschine 2 (BELESSA L 30), sie ist überall am besten", ["Maschine 3, weil sie im Einkauf am billigsten ist", "Sie hat die höchsten Stückkosten, den geringsten Gewinn, die niedrigste Rentabilität und die längste Amortisation."], ["Maschine 1, weil sie 4 Jahre Garantie hat", "Die Garantie ist ein Pluspunkt, aber rechnerisch ist M1 bei allen Verfahren schlechter als M2."]] }] },
+        { "level": 2, "p": "Warum kommt Maschine 3 trotz des niedrigsten Preises kaum infrage?",
+          "s": ["Die Kapazität von 4.200 Stück reicht ab Jahr 4 nicht, Athos verliert Umsatz.", "Die Umweltnote „voll ausreichend“ passt nicht zur Positionierung mit umweltfreundlicher Herstellung."],
+          "c": [{ "q": "Grund?", "o": ["Ihre Kapazität reicht für den erwarteten Absatz nicht, und sie hat die schlechteste Umweltnote.", ["Ihr Lieferant gilt als unzuverlässig.", "Laut Einkauf gilt der Lieferant als zuverlässig."], ["Sie hat den größten Platzbedarf.", "Sie braucht mit 180 qm am wenigsten Platz."]] }] },
+        { "level": 2, "p": "Was berücksichtigen die statischen Verfahren <b>nicht</b>?",
+          "s": ["Sie rechnen mit einem Durchschnittsjahr. Ob Geld im Jahr 1 oder im Jahr 8 fließt, ist egal. Genau das ändern die dynamischen Verfahren."],
+          "c": [{ "q": "Nicht berücksichtigt wird:", "o": ["wann die Zahlungen anfallen", ["die fixen Kosten", "Die stehen im Kostenvergleich."], ["die kalkulatorischen Zinsen", "Die werden als Kosten erfasst."], ["die Erlöse", "Die stehen im Gewinnvergleich."]] }] }
+      ]
+    },
+    {
+      "id": "dyn", "title": "Dynamische Investitionsrechnung (kurz)", "short": "Dynamisch", "src": "Kapitalwertmethode",
+      "warn": "Dieser Abschnitt stammt nicht aus den Arbeitsblättern, sondern ist Standardstoff zur Kapitalwertmethode. Wenn ihr im Unterricht anders gerechnet habt, gilt das aus dem Unterricht.",
+      "merke": [
+        "Dynamische Verfahren beachten, <b>wann</b> Geld fließt: 1 € heute ist mehr wert als 1 € in drei Jahren, weil man ihn bis dahin verzinsen kann. Außerdem rechnen sie Jahr für Jahr über die ganze Nutzungsdauer, nicht mit einem Durchschnittsjahr.",
+        "<b>Aufzinsen</b>: Wert in n Jahren = Betrag heute × (1 + i)<sup>n</sup>",
+        "F:Abzinsen (Barwert): Wert heute = <span class='fr'><span>Betrag in n Jahren</span><span>(1 + i)<sup>n</sup></span></span>",
+        "<b>Kapitalwertmethode</b>: Alle Rückflüsse (Einzahlungen − Auszahlungen eines Jahres) auf heute abzinsen und addieren. Dann die Anschaffungsauszahlung abziehen. Das Ergebnis ist der Kapitalwert C<sub>0</sub>.",
+        "C<sub>0</sub> &gt; 0: lohnt sich, das Kapital verzinst sich besser als mit dem Kalkulationszinssatz. C<sub>0</sub> = 0: genau der Kalkulationszinssatz. C<sub>0</sub> &lt; 0: lohnt sich nicht.",
+        "Beim Vergleich mehrerer Anlagen gewinnt die mit dem höchsten Kapitalwert."
+      ],
+      "visuals": [
+        { "type": "flow", "title": "So rechnest du den Kapitalwert", "steps": [["Rückflüsse", "pro Jahr: Einzahlungen − Auszahlungen"], ["Abzinsen", "Jahr n: durch 1,1ⁿ teilen (bei 10 %)"], ["Addieren", "Summe der Barwerte"], ["Minus Anschaffung", "ergibt C₀"], ["Entscheiden", "C₀ > 0: lohnt sich"]] },
+        { "type": "table", "title": "Beispiel als Tabelle", "head": ["Jahr", "Rückfluss", "Teilen durch", "Barwert"], "rows": [["1", "33.000 €", "1,1", "30.000 €"], ["2", "30.250 €", "1,21", "25.000 €"], ["Summe", "", "", "55.000 €"], ["− Anschaffung", "", "", "50.000 €"], ["Kapitalwert", "", "", "<b>5.000 €</b>"]] }
+      ],
+      "bsp": { "a": "Eine Anlage kostet 50.000 €. Rückflüsse: 33.000 € im Jahr 1 und 30.250 € im Jahr 2. Kalkulationszinssatz 10 %.", "s": ["Jahr 1: 33.000 € : 1,1 = 30.000 €", "Jahr 2: 30.250 € : 1,1² = 30.250 € : 1,21 = 25.000 €", "Summe der Barwerte = 55.000 €", "Kapitalwert = 55.000 € − 50.000 € = 5.000 €. Das ist größer als 0, die Investition lohnt sich."] },
+      "cards": [
+        ["Was ist der Barwert?", "Der heutige Wert einer zukünftigen Zahlung (abgezinst)"],
+        ["Formel Abzinsen", "Betrag : (1 + i)ⁿ"],
+        ["Was bedeutet C₀ > 0?", "Die Investition lohnt sich, Verzinsung über dem Kalkulationszinssatz."],
+        ["Was bedeutet C₀ < 0?", "Die Investition lohnt sich nicht."],
+        ["Hauptunterschied statisch – dynamisch", "Dynamisch beachtet, wann Zahlungen anfallen, und rechnet jedes Jahr einzeln."]
+      ],
+      "terms": [["Kapitalwert", "Summe der Barwerte minus Anschaffung"], ["Abzinsen", "Zukünftigen Betrag auf heute umrechnen"], ["Barwert", "Heutiger Wert einer späteren Zahlung"]],
+      "groups": [
+        { "title": "Statisch oder dynamisch?", "cats": ["statisch", "dynamisch"], "items": [["Kostenvergleichsrechnung", 0], ["Kapitalwertmethode", 1], ["Rentabilitätsvergleich", 0], ["Rechnet mit einem Durchschnittsjahr", 0], ["Zinst Rückflüsse ab", 1], ["Amortisationsrechnung (Durchschnitt)", 0], ["Beachtet den Zeitpunkt der Zahlungen", 1], ["Rechnet jedes Jahr einzeln", 1]] }
+      ],
+      "tasks": [
+        { "level": 1, "p": "Du bekommst in 1 Jahr 11.000 €. Wie viel ist das heute wert (Barwert) bei 10 % Zinsen?",
+          "s": ["11.000 € : 1,1 = 10.000 €"],
+          "c": [{ "q": "Barwert?", "o": ["10.000 €", ["12.100 €", "Das ist aufgezinst. Für den Wert heute wird abgezinst: 11.000 : 1,1."], ["9.900 €", "Abzinsen heißt durch 1,1 teilen, nicht 10 % abziehen."], ["11.000 €", "Geld in der Zukunft ist heute weniger wert."]] }] },
+        { "level": 2, "p": "Wie hoch ist der Barwert von 24.200 €, die in <b>2 Jahren</b> fließen, bei 10 %?",
+          "h": ["Zweimal abzinsen: durch 1,1² = 1,21 teilen."],
+          "s": ["1,1² = 1,21", "24.200 € : 1,21 = 20.000 €"],
+          "c": [{ "q": "Barwert?", "o": ["20.000 €", ["22.000 €", "Du hast nur ein Jahr abgezinst."], ["19.360 €", "Abzinsen heißt teilen, nicht 20 % abziehen."], ["29.282 €", "Das ist aufgezinst."]] }] },
+        { "level": 3, "p": "Eine Anlage kostet 100.000 €. Kalkulationszinssatz 10 %. Berechne den <b>Kapitalwert</b>.", "d": { "type": "table", "head": ["Jahr", "1", "2", "3"], "rows": [["Rückfluss", "44.000 €", "48.400 €", "39.930 €"]] },
+          "h": ["Teile durch 1,1, dann durch 1,21, dann durch 1,331."],
+          "s": ["Jahr 1: 44.000 € : 1,1 = 40.000 €", "Jahr 2: 48.400 € : 1,21 = 40.000 €", "Jahr 3: 39.930 € : 1,331 = 30.000 €", "Summe = 110.000 €", "Kapitalwert = 110.000 € − 100.000 € = 10.000 €"],
+          "c": [{ "q": "Kapitalwert?", "o": ["10.000 €", ["32.330 €", "Du hast nicht abgezinst. Rückflüsse in der Zukunft sind heute weniger wert."], ["110.000 €", "Das ist die Summe der Barwerte. Noch die Anschaffung abziehen."], ["−10.000 €", "Die Barwerte (110.000 €) sind größer als die Anschaffung."]] },
+            { "q": "Was bedeutet das?", "o": ["Die Investition lohnt sich, sie verzinst sich mit mehr als 10 %.", ["Die Investition bringt jedes Jahr 10.000 € Gewinn.", "Der Kapitalwert gilt für die ganze Nutzungsdauer zusammen, bezogen auf heute."], ["Sie lohnt sich nicht, weil 10.000 € weniger als 100.000 € sind.", "Entscheidend ist das Vorzeichen: Ein positiver Kapitalwert heißt, es lohnt sich."]] }] },
+        { "level": 2, "p": "Eine Investition hat einen Kapitalwert von −3.000 €. Was heißt das?",
+          "s": ["Negativer Kapitalwert: Die abgezinsten Rückflüsse reichen nicht, um die Anschaffung zu decken. Die Verzinsung liegt unter dem Kalkulationszinssatz."],
+          "c": [{ "q": "Bedeutung?", "o": ["Sie lohnt sich nicht, das Kapital verzinst sich schlechter als mit dem Kalkulationszinssatz.", ["Sie macht jedes Jahr 3.000 € Verlust.", "Der Kapitalwert gilt für alle Jahre zusammen, abgezinst auf heute."], ["Sie lohnt sich trotzdem, wenn die Rückflüsse ohne Abzinsen größer als die Anschaffung sind.", "Ohne Abzinsen kann die Summe größer sein. Abgezinst reicht es aber nicht."]] }] },
+        { "level": 1, "p": "Was ist der wichtigste Unterschied zwischen statischer und dynamischer Investitionsrechnung?",
+          "s": ["Statisch: ein Durchschnittsjahr, Zeitpunkt egal. Dynamisch: jedes Jahr einzeln, Zahlungen werden abgezinst."],
+          "c": [{ "q": "Unterschied?", "o": ["Die dynamische Rechnung berücksichtigt, wann die Zahlungen anfallen, und rechnet über alle Jahre.", ["Die dynamische Rechnung lässt die Kosten weg.", "Auch sie berücksichtigt Auszahlungen, nur Jahr für Jahr und abgezinst."], ["Die statische Rechnung ist genauer, weil sie mit Durchschnittswerten rechnet.", "Gerade die Durchschnittswerte machen sie ungenauer. Dafür ist sie einfacher."]] }] }
+      ]
+    }
+  ]
+}

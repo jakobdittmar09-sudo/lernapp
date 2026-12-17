@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Lern-App</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23534AB7'/%3E%3Cpath d='M9 22V10h4v9h7v3z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="css/app.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Zum Inhalt</a>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="#/"><span class="logo" aria-hidden="true">L</span>Lern-App</a>
+    <div class="hstats" id="hstats" hidden>
+      <a class="hchip streak" href="#/statistik" id="hstreak" title="Tage am Stück mit geschafftem Tagesziel"></a>
+      <a class="hchip goal" href="#/statistik" id="hgoal" title="Tagesziel"></a>
+    </div>
+    <nav class="mainnav" aria-label="Hauptmenü">
+      <a href="#/" data-nav="home"><span class="ni" aria-hidden="true">🏠</span>Start</a>
+      <a href="#/statistik" data-nav="stats"><span class="ni" aria-hidden="true">📊</span>Statistik</a>
+      <button type="button" class="navai needs-ai" id="navai"><span class="ni" aria-hidden="true">🤖</span>KI fragen</button>
+      <a href="#/profil" data-nav="profil"><span class="ni" aria-hidden="true">👤</span>Profil</a>
+    </nav>
+  </div>
+</header>
+<main id="app" tabindex="-1"><p class="loading">Lade …</p></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

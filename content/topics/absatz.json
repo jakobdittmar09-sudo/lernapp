@@ -1,0 +1,343 @@
+{
+  "id": "absatz",
+  "title": "Absatz und Marketing-Mix",
+  "short": "Absatzplanung, Situationsanalyse und die vier Marketing-Instrumente",
+  "parts": [
+    {
+      "id": "grund", "title": "Grundlagen: Absatz und Marketing", "short": "Grundlagen", "src": "Infotexte und Kompaktwissen",
+      "merke": [
+        "<b>Absatz</b> = Verwertung der hergestellten Leistungen am Markt. Er ist die letzte Phase des Leistungsprozesses (Beschaffung → Produktion → Absatz) und schließt den Wertkreislauf, weil Geld zurückfließt. Absatz besteht aus <b>Vertrieb</b> (Weg zum Kunden) und <b>Verkauf</b> (Kaufvertrag).",
+        "F:Umsatz = Absatzmenge × Preis",
+        "F:Erlös = Umsatz − Erlösschmälerungen (Rabatte, Skonti, Boni)",
+        "F:Gewinn = Erlöse − Kosten",
+        "<b>Verkäufermarkt</b>: Nachfrage größer als Angebot, der Anbieter hat die Macht. <b>Käufermarkt</b>: Angebot größer als Nachfrage (gesättigte Märkte), der Käufer hat die Macht. Deshalb ist Marketing entstanden.",
+        "<b>Marketing nach Meffert</b>: Planung, Koordination und Kontrolle aller auf die aktuellen und potentiellen Märkte ausgerichteten Unternehmensaktivitäten. Durch dauerhafte Befriedigung der Kundenbedürfnisse sollen die Unternehmensziele verwirklicht werden.",
+        "E:Typischer Fehler: Umsatz und Erlös gleichsetzen. Beim Erlös werden Rabatte und Skonti abgezogen."
+      ],
+      "visuals": [
+        { "type": "flow", "title": "Der betriebliche Leistungsprozess", "steps": [["Beschaffung", "Material, Maschinen, Personal"], ["Produktion", "Leistungen herstellen"], ["Absatz", "Vertrieb + Verkauf"], ["Geld fließt zurück", "Wertkreislauf geschlossen"]] },
+        { "type": "table", "title": "Absatz und Marketing im Vergleich", "num": false, "head": ["", "Absatz", "Marketing"], "rows": [["Wann nötig?", "auf Käufer- und Verkäufermärkten", "entstanden durch Käufermärkte"], ["Ziel", "Leistungen verwerten, Geld zurückholen", "Präferenzen für das eigene Angebot schaffen"], ["Umfang", "Vertrieb + Verkauf", "ganzes Unternehmen am Markt ausrichten"]] }
+      ],
+      "bsp": { "a": "Ein Unternehmen verkauft 1.500 Stück zu 60 €. Es gewährt 3.000 € Rabatte und Skonti. Die Kosten betragen 70.000 €.", "s": ["Umsatz = 1.500 × 60 € = 90.000 €", "Erlös = 90.000 € − 3.000 € = 87.000 €", "Gewinn = 87.000 € − 70.000 € = 17.000 €"] },
+      "cards": [
+        ["Absatz", "Verwertung der hergestellten Leistungen am Markt. Letzte Phase des Leistungsprozesses (Beschaffung, Produktion, Absatz). Schließt den Wertkreislauf, weil Geld zurückfließt. Besteht aus Vertrieb und Verkauf."],
+        ["Vertrieb", "Alle Tätigkeiten, damit das Produkt zum Kunden gelangt: Absatzwege, Organisation, Logistik"],
+        ["Verkauf", "Der Geschäftsabschluss: Kaufvertrag, Ware gegen Geld"],
+        ["Umsatz", "Absatzmenge × Preis"],
+        ["Erlös", "Umsatz minus Erlösschmälerungen (Rabatte, Skonti, Boni)"],
+        ["Gewinn", "Erlöse − Kosten"],
+        ["Verkäufermarkt", "Nachfrage größer als Angebot. Der Anbieter hat die Macht."],
+        ["Käufermarkt", "Angebot größer als Nachfrage (gesättigt). Der Käufer hat die Macht, deshalb braucht man Marketing."],
+        ["Marketing nach Meffert", "Planung, Koordination und Kontrolle aller marktgerichteten Unternehmensaktivitäten. Durch dauerhafte Befriedigung der Kundenbedürfnisse sollen die Unternehmensziele erreicht werden."],
+        ["Absatz vs. Marketing", "Absatz: immer nötig, Vertrieb + Verkauf, schließt den Wertkreislauf.<br>Marketing: entstanden durch Käufermärkte, schafft Präferenzen, richtet das ganze Unternehmen am Kunden aus."],
+        ["Was ist laut Wöhe im Marketing besonders wichtig?", "Die Marktforschung und die absatzpolitischen Instrumente"]
+      ],
+      "terms": [["Absatz", "Verwertung der Leistungen am Markt"], ["Vertrieb", "Weg des Produkts zum Kunden"], ["Umsatz", "Menge mal Preis"], ["Erlös", "Umsatz minus Rabatte und Skonti"], ["Käufermarkt", "Angebot größer als Nachfrage"], ["Marketing", "Ganzes Unternehmen am Kunden ausrichten"]],
+      "tasks": [
+        { "level": 1, "c": [{ "q": "Welche Beschreibung passt genau zum Erlös?", "o": ["Umsatz abzüglich Erlösschmälerungen wie Rabatte und Skonti", ["Absatzmenge mal Preis", "Das ist der Umsatz. Beim Erlös werden noch Rabatte und Skonti abgezogen."], ["Erlöse minus Kosten", "Das ist der Gewinn."], ["Die Anzahl der verkauften Stücke", "Das ist der mengenmäßige Absatz, kein Geldbetrag."]] }] },
+        { "level": 1, "p": "Ordne jedem Begriff die passende Beschreibung zu.", "pairs": [["Absatz", "Verwertung der Leistungen am Markt, letzte Phase des Leistungsprozesses"], ["Vertrieb", "Alle Tätigkeiten, damit das Produkt zum Kunden gelangt"], ["Verkauf", "Abschluss des Kaufvertrags, Ware gegen Geld"], ["Umsatz", "Absatzmenge × Preis"], ["Gewinn", "Erlöse − Kosten"]] },
+        { "level": 1, "p": "Ein Unternehmen verkauft 2.000 Stück zu 40 €. Es gewährt 4.000 € Rabatt, die Kosten betragen 60.000 €. Wie hoch ist der <b>Gewinn</b>?",
+          "h": ["Erst den Umsatz, dann den Erlös, dann den Gewinn."],
+          "s": ["Umsatz = 2.000 × 40 € = 80.000 €", "Erlös = 80.000 € − 4.000 € = 76.000 €", "Gewinn = 76.000 € − 60.000 € = 16.000 €"],
+          "c": [{ "q": "Gewinn?", "o": ["16.000 €", ["20.000 €", "Der Rabatt fehlt. Er wird vom Umsatz abgezogen."], ["76.000 €", "Das ist der Erlös. Die Kosten fehlen noch."], ["24.000 €", "Der Rabatt wird abgezogen, nicht addiert."]] }] },
+        { "level": 1, "c": [{ "q": "Warum ist Marketing entstanden?", "o": ["Weil Märkte gesättigt waren und zu Käufermärkten wurden", ["Weil die Nachfrage größer war als das Angebot", "Das ist ein Verkäufermarkt. Dort verkauft sich fast alles von selbst, Marketing ist kaum nötig."], ["Weil der Absatz den Wertkreislauf nicht mehr schließen konnte", "Der Absatz schließt den Wertkreislauf immer. Marketing kam wegen der gesättigten Märkte dazu."], ["Weil Unternehmen keine Marktforschung mehr brauchten", "Im Gegenteil: Marktforschung ist laut Wöhe ein Kern des Marketings."]] }] },
+        { "level": 2, "c": [{ "q": "Welche Aussage trifft auf den Absatz zu, aber nicht speziell auf das Marketing?", "o": ["Er wird auf Käufer- und Verkäufermärkten benötigt", ["Er will Präferenzen für das eigene Angebot schaffen", "Das ist das Ziel des Marketings."], ["Er ist durch gesättigte Märkte entstanden", "Durch gesättigte Märkte ist das Marketing entstanden."], ["Er richtet alle Unternehmensaktivitäten am Kunden aus", "Das macht das Marketing. Der Absatz ist der Verkaufsteil."]] }] },
+        { "level": 1, "c": [{ "q": "Was beschreibt einen Verkäufermarkt?", "o": ["Nachfrage größer als Angebot, der Anbieter hat die Macht", ["Angebot größer als Nachfrage, der Käufer hat die Macht", "Das ist der Käufermarkt."], ["Angebot und Nachfrage sind genau gleich", "Das wäre ein Gleichgewicht. Beim Verkäufermarkt ist die Nachfrage größer."], ["Ein Markt, auf dem nur Händler verkaufen", "Der Name sagt, wer die Marktmacht hat. Mit Händlern hat das nichts zu tun."]] }] },
+        { "level": 2, "p": "Gib die Marketing-Definition nach Meffert sinngemäß wieder.",
+          "kw": [["Planung", ["planung", "plan"]], ["Koordination", ["koordin"]], ["Kontrolle", ["kontroll"]], ["aktuelle und potentielle Märkte", ["markt", "maerkt"]], ["Kundenbedürfnisse dauerhaft befriedigen", ["beduerfnis", "kundenwunsch", "kundenwuensch"]], ["Unternehmensziele", ["unternehmensziel", "ziele"]]],
+          "s": ["„Marketing bedeutet Planung, Koordination und Kontrolle aller auf die aktuellen und potentiellen Märkte ausgerichteten Unternehmensaktivitäten. Durch eine dauerhafte Befriedigung der Kundenbedürfnisse sollen die Unternehmensziele verwirklicht werden.“ (Meffert, 2000)"] },
+        { "level": 2, "afb": "AFB I", "p": "Stellen Sie den Unterschied zwischen Absatz und Marketing dar.",
+          "s": ["Absatz erklären: Verwertung der Leistungen am Markt, letzte Phase des Leistungsprozesses, schließt den Wertkreislauf, Vertrieb + Verkauf", "Absatz ist auf Käufer- und Verkäufermärkten nötig, also allgemeingültig", "Marketing entstand durch gesättigte Märkte bzw. Käufermärkte (Angebot größer als Nachfrage)", "Ziel des Marketings: Präferenzen für das eigene Angebot schaffen", "Meffert-Definition sinngemäß einbauen", "Fazit: Marketing ist umfassender und richtet das ganze Unternehmen am Markt aus, Absatz ist der Verkaufsteil", "Form: Fließtext, so ausführlich wie möglich"] }
+      ]
+    },
+    {
+      "id": "plan", "title": "Absatzplanung", "short": "Absatzplanung", "src": "Infotexte",
+      "merke": [
+        "Ablauf: Marktforschung liefert <b>Daten</b> → absatzpolitische Instrumente → kombiniert zum <b>Marketing-Mix</b> → geplante Aktivitäten → <b>Absatzplan</b>.",
+        "Der Absatzplan legt <b>Mengen, Preise und Programm</b> fest.",
+        "Drei Phasen: <b>Vorbereitung</b> (Situationsanalyse, Entwicklungsprognosen, Absatzziele), <b>Durchführung</b> (Handlungsalternativen bestimmen und bewerten, über Instrumente entscheiden, Maßnahmen durchführen), <b>Kontrolle</b> (Kontrolle und Evaluation).",
+        "Informationen: <b>intern</b> (Rechnungswesen, Zielsystem, Absatz- und Produktionsbereich) und <b>extern</b>: Marktteilnehmer (Konsumenten, Konkurrenten, Absatzmittler), Wirkung der Instrumente, Rahmenbedingungen.",
+        "<b>Rahmenbedingungen</b>: ökonomisch, politisch, rechtlich, technisch, kulturell.",
+        "E:Typischer Fehler: Konkurrenten zu den Rahmenbedingungen zählen. Sie sind Marktteilnehmer."
+      ],
+      "visuals": [
+        { "type": "flow", "title": "Von der Marktforschung zum Absatzplan", "steps": [["Marktforschung", "liefert Daten"], ["Instrumente", "Produkt, Preis, Distribution, Kommunikation"], ["Marketing-Mix", "Instrumente kombinieren"], ["Aktivitäten", "geplante Maßnahmen"], ["Absatzplan", "Mengen, Preise, Programm"]] },
+        { "type": "table", "title": "Die drei Phasen der Absatzplanung", "num": false, "head": ["Vorbereitung", "Durchführung", "Kontrolle"], "rows": [["Situationsanalyse", "Handlungsalternativen bestimmen", "Kontrolle der Maßnahmen"], ["Entwicklungsprognosen", "Handlungsalternativen bewerten", "Evaluation: Ziele erreicht?"], ["Absatzziele festlegen", "Über Instrumenteneinsatz entscheiden", "Ergebnisse für nächste Planung"], ["", "Maßnahmen durchführen", ""]] }
+      ],
+      "cards": [
+        ["Teilbereiche der Absatzplanung (Ablauf)", "Marktforschung → Daten → absatzpolitische Instrumente → Marketing-Mix → geplante Aktivitäten → Absatzplan"],
+        ["Was legt der Absatzplan fest?", "Mengen, Preise und Programm"],
+        ["Phase 1: Vorbereitung", "Situationsanalyse, Entwicklungsprognosen, Absatzziele festlegen"],
+        ["Phase 2: Durchführung", "Handlungsalternativen bestimmen und bewerten, über den Instrumenteneinsatz entscheiden, Maßnahmen durchführen"],
+        ["Phase 3: Kontrolle", "Kontrolle und Evaluation: Wurden die Ziele erreicht?"],
+        ["Unternehmensinterne Informationen", "Rechnungswesen, Zielsystem, Absatzbereich, Produktionsbereich"],
+        ["Marktinformationen", "Marktteilnehmer (Konsumenten, Konkurrenten, Absatzmittler) und Wirkung der Instrumente"],
+        ["Rahmenbedingungen", "ökonomisch, politisch, rechtlich, technisch, kulturell"]
+      ],
+      "terms": [["Absatzplan", "Legt Mengen, Preise und Programm fest"], ["Evaluation", "Prüfen, ob die Ziele erreicht wurden"], ["Absatzmittler", "Der Handel zwischen Hersteller und Kunde"], ["Marktforschung", "Liefert die Daten für die Planung"]],
+      "tasks": [
+        { "level": 1, "p": "Bring die Teilbereiche der Absatzplanung in die richtige Reihenfolge.", "order": { "items": ["Marktforschung", "Daten", "Absatzpolitische Instrumente", "Marketing-Mix", "Geplante Aktivitäten", "Absatzplan"] }, "h": ["Am Anfang stehen die Informationen, am Ende das fertige Dokument."] },
+        { "level": 1, "p": "Welche drei Größen legt der Absatzplan fest?", "kw": [["Mengen", ["menge"]], ["Preise", ["preis"]], ["Programm", ["programm"]]], "s": ["Der Absatzplan legt Mengen, Preise und das Programm fest."] },
+        { "level": 2, "p": "Zu welcher Phase der Absatzplanung gehört der Schritt?", "pairs": [["Festlegung von Absatzzielen", "Vorbereitung"], ["Bewertung der Handlungsalternativen", "Durchführung"], ["Erstellung von Entwicklungsprognosen", "Vorbereitung"], ["Evaluation der Maßnahmen", "Kontrolle"], ["Entscheidung über Instrumenteneinsatz", "Durchführung"], ["Situationsanalyse", "Vorbereitung"]] },
+        { "level": 2, "p": "Bring die Schritte der Absatzplanung in die richtige Reihenfolge.", "order": { "items": ["Situationsanalyse", "Erstellung von Entwicklungsprognosen", "Festlegung von Absatzzielen", "Bestimmung der Handlungsalternativen", "Bewertung der Handlungsalternativen", "Entscheidung über Instrumenteneinsatz", "Durchführung der Maßnahmen", "Kontrolle und Evaluation"] }, "h": ["Erst die Lage kennen, dann Ziele setzen, dann Wege suchen und entscheiden."] },
+        { "level": 2, "p": "Ordne die Information der richtigen Kategorie zu.", "pairs": [["Rechnungswesen", "Unternehmensintern"], ["Zielsystem", "Unternehmensintern"], ["Konkurrenten", "Marktteilnehmer"], ["Absatzmittler (Handel)", "Marktteilnehmer"], ["Wirkung der Preispolitik", "Wirkung der Instrumente"], ["Neues Gesetz zum Verbraucherschutz", "Rahmenbedingung"], ["Technologischer Fortschritt", "Rahmenbedingung"]] },
+        { "level": 1, "c": [{ "q": "Welcher Punkt gehört NICHT zu den Rahmenbedingungen?", "o": ["Konkurrenten", ["kulturelle", "Kulturelle Rahmenbedingungen gehören dazu. Konkurrenten sind Marktteilnehmer."], ["technische", "Technische Rahmenbedingungen gehören dazu. Konkurrenten sind Marktteilnehmer."], ["ökonomische", "Ökonomische Rahmenbedingungen gehören dazu. Konkurrenten sind Marktteilnehmer."]] }] },
+        { "level": 2, "p": "Nenne die fünf Arten von Rahmenbedingungen.", "kw": [["ökonomisch", ["oekonom", "wirtschaft"]], ["politisch", ["politisch"]], ["rechtlich", ["recht"]], ["technisch", ["techn"]], ["kulturell", ["kultur"]]], "s": ["Ökonomische, politische, rechtliche, technische und kulturelle Rahmenbedingungen."] },
+        { "level": 3, "afb": "AFB II", "sit": "Die Velo Nord GmbH, ein mittelständischer Fahrradhersteller, möchte im nächsten Jahr ein neues E-Bike für Pendler auf den Markt bringen.", "p": "Erläutern Sie, wie die Velo Nord GmbH bei der Absatzplanung vorgehen sollte.",
+          "s": ["Vorbereitung: Situationsanalyse (z. B. SWOT, Lage am E-Bike-Markt), Entwicklungsprognosen (wächst die Nachfrage von Pendlern?), Absatzziele festlegen (Menge, Marktanteil)", "Informationsbedarf: intern (Produktionskapazität, Kosten, Zielsystem), extern (Konsumenten, Konkurrenten, Handel, Wirkung der Instrumente, Rahmenbedingungen wie Vorgaben für E-Bikes)", "Durchführung: Handlungsalternativen bestimmen (z. B. Preisstrategie, Vertriebsweg), bewerten, über den Marketing-Mix entscheiden, Maßnahmen umsetzen", "Absatzplan mit Mengen, Preisen, Programm", "Kontrolle: Zielerreichung prüfen und für die nächste Planung nutzen", "Immer konkret auf das E-Bike beziehen, nicht nur Theorie aufzählen"] }
+      ]
+    },
+    {
+      "id": "swot", "title": "SWOT-Analyse und BCG-Portfolio", "short": "SWOT und BCG", "src": "Situationsanalyse",
+      "merke": [
+        "Ablauf: Situationsanalyse und Marktforschung → SWOT- und BCG-Analyse → „Wie handeln?“ (mit Blick auf den Produktlebenszyklus) → Marketing-Strategie → Marketing-Mix.",
+        "<b>SWOT</b>: Strengths und Weaknesses sind <b>intern</b> und beschreiben die Gegenwart. Opportunities und Threats sind <b>extern</b> und betreffen die Zukunft.",
+        "<b>BCG-Portfolio</b>: y-Achse Marktwachstum, x-Achse relativer Marktanteil (Grenze bei 1).",
+        "F:Relativer Marktanteil = <span class='fr'><span>eigener Marktanteil</span><span>Marktanteil des größten Konkurrenten</span></span>",
+        "Über 1 heißt: Marktführer.",
+        "Normstrategien: Question Marks gezielt investieren oder aufgeben, Stars investieren, Cash Cows abschöpfen, Poor Dogs eliminieren.",
+        "Ziel: ein <b>ausgewogenes Portfolio</b>. Cash Cows finanzieren Question Marks, die zu Stars werden und später zu Cash Cows.",
+        "E:Typischer Fehler: Den relativen Marktanteil umgekehrt teilen oder einfach den eigenen Marktanteil nehmen."
+      ],
+      "visuals": [
+        { "type": "table", "title": "SWOT-Analyse", "num": false, "head": ["", "positiv", "negativ"], "rows": [["<b>intern</b> (Gegenwart)", "<b>S</b>trengths: Stärken", "<b>W</b>eaknesses: Schwächen"], ["<b>extern</b> (Zukunft)", "<b>O</b>pportunities: Chancen", "<b>T</b>hreats: Risiken"]] },
+        { "type": "table", "title": "BCG-Portfolio mit Normstrategien", "num": false, "head": ["Marktwachstum", "rel. Marktanteil niedrig (unter 1)", "rel. Marktanteil hoch (über 1)"], "rows": [["<b>hoch</b>", "<b>Question Marks</b><br>gezielt investieren oder aufgeben", "<b>Stars</b><br>investieren, ausbauen"], ["<b>niedrig</b>", "<b>Poor Dogs</b><br>eliminieren", "<b>Cash Cows</b><br>halten, Gewinne abschöpfen"]] },
+        { "type": "flow", "title": "Kreislauf im ausgewogenen Portfolio", "steps": [["Cash Cow", "bringt Geld"], ["Question Mark", "wird damit finanziert"], ["Star", "wächst mit Investitionen"], ["Cash Cow", "wenn der Markt reif ist"]] }
+      ],
+      "bsp": { "a": "Ein Produkt hat 20 % Marktanteil. Der größte Konkurrent hat 25 %. Der Markt wächst um 12 % pro Jahr. Wo steht das Produkt?", "s": ["Relativer Marktanteil = 20 % : 25 % = 0,8", "0,8 ist kleiner als 1, also niedrig", "12 % Wachstum ist hoch", "Hohes Wachstum + niedriger Marktanteil = Question Mark. Strategie: gezielt investieren, um zum Star zu werden, oder aufgeben."] },
+      "cards": [
+        ["SWOT-Analyse", "Strengths und Weaknesses: intern, Gegenwart.<br>Opportunities und Threats: extern, Zukunft."],
+        ["BCG-Portfolio: Achsen", "y-Achse: Marktwachstum. x-Achse: relativer Marktanteil (Grenze 1)."],
+        ["Relativer Marktanteil", "Eigener Marktanteil : Marktanteil des größten Konkurrenten"],
+        ["Question Marks", "Hohes Wachstum, niedriger Anteil. Gezielt investieren oder aufgeben."],
+        ["Stars", "Hohes Wachstum, hoher Anteil. Investieren, ausbauen."],
+        ["Cash Cows", "Niedriges Wachstum, hoher Anteil. Halten, Gewinne abschöpfen."],
+        ["Poor Dogs", "Niedriges Wachstum, niedriger Anteil. Eliminieren."],
+        ["Ziel der BCG-Analyse", "Ausgewogenes Portfolio: Cash Cows finanzieren Question Marks, die zu Stars werden."]
+      ],
+      "terms": [["Stärken", "Intern, Gegenwart, positiv"], ["Risiken", "Extern, Zukunft, negativ"], ["Portfolio", "Alle Produkte eines Unternehmens im Überblick"], ["Marktführer", "Relativer Marktanteil über 1"], ["Cash Cow", "Hoher Anteil, niedriges Wachstum"]],
+      "groups": [
+        { "title": "Intern oder extern?", "cats": ["intern", "extern"], "items": [["Stärken", 0], ["Schwächen", 0], ["Chancen", 1], ["Risiken", 1], ["Hohe Produktionskosten", 0], ["Wachsender Markt", 1], ["Guter Kundenservice", 0], ["Neue Konkurrenz aus dem Ausland", 1]] }
+      ],
+      "tasks": [
+        { "level": 1, "p": "In welches SWOT-Feld gehört die Frage?", "pairs": [["Welche Ressourcen haben nur wir?", "Strengths"], ["Wo verlieren wir Geld?", "Weaknesses"], ["Welche Nischen sind vorhanden?", "Opportunities"], ["Wo sind wir verwundbar?", "Threats"], ["Welche Trends verfolgen unsere Konkurrenten?", "Threats"], ["Was tun wir weniger gut als andere?", "Weaknesses"]] },
+        { "level": 1, "c": [{ "q": "Welche Felder der SWOT-Analyse betrachten die Zukunft und das Umfeld?", "o": ["Opportunities und Threats", ["Strengths und Weaknesses", "Stärken und Schwächen sind intern und beschreiben die Gegenwart."], ["Strengths und Opportunities", "Das sind die beiden positiven Felder. Strengths sind aber intern."], ["Weaknesses und Threats", "Das sind die beiden negativen Felder. Weaknesses sind aber intern."]] }] },
+        { "level": 1, "p": "Ordne die Beschreibung dem BCG-Feld zu.", "pairs": [["Hohes Marktwachstum, niedriger relativer Marktanteil", "Question Marks"], ["Hohes Marktwachstum, hoher relativer Marktanteil", "Stars"], ["Niedriges Marktwachstum, hoher relativer Marktanteil", "Cash Cows"], ["Niedriges Marktwachstum, niedriger relativer Marktanteil", "Poor Dogs"]] },
+        { "level": 1, "p": "Welche Normstrategie gehört zu welchem BCG-Feld?", "pairs": [["Question Marks", "Gezielt investieren oder aufgeben"], ["Stars", "Investieren und ausbauen"], ["Cash Cows", "Position halten, Gewinne abschöpfen"], ["Poor Dogs", "Eliminieren"]] },
+        { "level": 1, "p": "Eigener Marktanteil 15 %, Marktanteil des größten Konkurrenten 30 %. Wie hoch ist der <b>relative Marktanteil</b>?",
+          "s": ["Relativer Marktanteil = 15 % : 30 % = 0,5", "Der Wert liegt unter 1, das Unternehmen ist nicht Marktführer."],
+          "c": [{ "q": "Relativer Marktanteil?", "o": ["0,5", ["2", "Du hast umgekehrt geteilt. Eigener Anteil durch den Anteil des größten Konkurrenten."], ["15 %", "Das ist der eigene Marktanteil, nicht der relative."], ["45 %", "Die Marktanteile werden geteilt, nicht addiert."]] }] },
+        { "level": 2, "c": [{ "q": "Ein Produkt hat einen relativen Marktanteil von 1,6 in einem Markt mit 1 % Wachstum. Wo steht es?", "o": ["Cash Cows", ["Question Marks", "Question Marks haben hohes Wachstum und einen relativen Marktanteil unter 1."], ["Stars", "Stars brauchen hohes Marktwachstum. 1 % ist niedrig."], ["Poor Dogs", "Ein relativer Marktanteil von 1,6 ist hoch, also kein Poor Dog."]] }] },
+        { "level": 2, "c": [{ "q": "Warum ist ein Portfolio mit vielen Cash Cows, aber ohne Question Marks und Stars, problematisch?", "o": ["Weil Nachfolger fehlen, die später die Cash Cows ersetzen", ["Weil Cash Cows kein Geld bringen", "Cash Cows bringen viel Geld. Das Problem ist die fehlende Zukunft."], ["Weil Cash Cows sofort eliminiert werden müssen", "Eliminiert werden Poor Dogs, nicht Cash Cows."], ["Weil der relative Marktanteil dann unter 1 sinkt", "Cash Cows haben einen hohen relativen Marktanteil."]] }] },
+        { "level": 3, "afb": "AFB II", "sit": "Die Velo Nord GmbH ist für hohe Qualität und guten Kundenservice bekannt. Die Marke ist aber nur regional bekannt, einen Onlineshop gibt es nicht. Die Produktionskosten sind höher als bei der Konkurrenz. Der Markt für E-Bikes wächst, immer mehr Menschen pendeln mit dem Rad. Gleichzeitig drängen günstige Anbieter aus dem Ausland auf den Markt und die Preise für Bauteile steigen.", "p": "Führen Sie eine SWOT-Analyse für die Velo Nord GmbH durch.",
+          "s": ["Strengths (intern, Gegenwart): hohe Qualität, guter Kundenservice", "Weaknesses (intern, Gegenwart): nur regional bekannt, kein Onlineshop, hohe Produktionskosten", "Opportunities (extern, Zukunft): wachsender E-Bike-Markt, Trend zum Pendeln mit dem Rad, Onlinehandel als neuer Weg", "Threats (extern, Zukunft): günstige ausländische Konkurrenz, steigende Bauteilpreise", "Nur Informationen aus dem Material verwenden, nichts dazudichten", "Optional Strategien ableiten: Qualität nutzen, um mit dem E-Bike-Markt zu wachsen; Onlineshop gegen die geringe Bekanntheit", "Als Tabelle oder Fließtext, mit Einleitung und kurzem Schluss"] },
+        { "level": 3, "afb": "AFB II", "sit": "Die Velo Nord GmbH hat vier Produktlinien:\nCityräder: Marktwachstum 1 %, relativer Marktanteil 1,4\nE-Bikes: Marktwachstum 14 %, relativer Marktanteil 0,4\nLastenräder: Marktwachstum 12 %, relativer Marktanteil 1,3\nKlappräder: Marktwachstum 0 %, relativer Marktanteil 0,3", "p": "Ordnen Sie die Produktlinien in das BCG-Portfolio ein und leiten Sie Normstrategien ab.",
+          "s": ["Erst Achsen und relativen Marktanteil erklären (eigener : größter Konkurrent, Grenze 1)", "Cityräder: Cash Cow. Strategie: halten, Gewinne abschöpfen", "E-Bikes: Question Mark. Strategie: gezielt investieren, z. B. Werbung, um ein Star zu werden", "Lastenräder: Star. Strategie: investieren, ausbauen", "Klappräder: Poor Dog. Strategie: eliminieren", "Gesamtbewertung: Portfolio ist recht ausgewogen, Cash Cows können die E-Bikes finanzieren", "Verknüpfung mit dem Produktlebenszyklus möglich"] }
+      ]
+    },
+    {
+      "id": "plz", "title": "Marktforschung und Produktlebenszyklus", "short": "Marktforschung, PLZ", "src": "Situationsanalyse",
+      "merke": [
+        "<b>Primäre Marktforschung</b>: Daten werden neu erhoben (Befragung, Beobachtung, Panel). Passgenau und aktuell, aber teuer und langsam.",
+        "<b>Sekundäre Marktforschung</b>: vorhandene Daten nutzen (Statistiken, Fachbücher, Websites). Günstig und schnell, aber nicht passgenau.",
+        "<b>Panelforschung</b>: Ein fester Personenkreis wird über längere Zeit regelmäßig befragt. So erkennt man Veränderungen.",
+        "Qualitätskriterien: <b>Aktualität, Repräsentativität, Glaubwürdigkeit</b>.",
+        "<b>Produktlebenszyklus</b>: Einführung → Wachstum → Reife → Sättigung → Degeneration.",
+        "Der <b>Gewinn</b> hat sein Maximum <b>vor</b> dem Umsatz: am Ende des Wachstums. Der Umsatz ist erst in der Sättigung am höchsten.",
+        "Passende Entscheidungen: Einführung → Produktinnovation. Reife und Sättigung → Variation oder Differenzierung. Degeneration → Eliminierung.",
+        "E:Typischer Fehler: Umsatz- und Gewinnmaximum in dieselbe Phase legen."
+      ],
+      "visuals": [
+        { "type": "line", "title": "Produktlebenszyklus (schematisch, keine echten Zahlen)", "x": ["Einf.", "", "Wachstum", "", "Reife", "", "Sättigung", "", "Degen."], "series": [{ "name": "Umsatz", "values": [4, 12, 32, 58, 80, 94, 100, 85, 55] }, { "name": "Gewinn", "values": [-15, -8, 8, 22, 24, 18, 10, 0, -10] }], "note": "Der Gewinn erreicht sein Maximum früher als der Umsatz. In der Einführung und am Ende ist er negativ." },
+        { "type": "table", "title": "Primär oder sekundär?", "num": false, "head": ["", "Primäre Marktforschung", "Sekundäre Marktforschung"], "rows": [["Was?", "Daten neu erheben", "vorhandene Daten nutzen"], ["Beispiele", "Befragung, Beobachtung, Panel", "Statistiken, Fachbücher, Websites"], ["Vorteil", "passgenau, aktuell", "günstig, schnell"], ["Nachteil", "teuer, zeitaufwendig", "nicht passgenau, evtl. veraltet"]] }
+      ],
+      "cards": [
+        ["Primäre Marktforschung", "Daten neu erheben: Befragung, Beobachtung, Panel. Passgenau, aber teuer."],
+        ["Sekundäre Marktforschung", "Vorhandene Daten nutzen: Statistiken, Fachbücher, Websites. Günstig, aber nicht passgenau."],
+        ["Panelforschung", "Fester Personenkreis wird über längere Zeit regelmäßig befragt"],
+        ["Qualitätskriterien der Marktforschung", "Aktualität, Repräsentativität, Glaubwürdigkeit"],
+        ["Phasen des Produktlebenszyklus", "Einführung, Wachstum, Reife, Sättigung, Degeneration"],
+        ["Wann ist der Gewinn am höchsten?", "Am Ende der Wachstumsphase, also vor dem Umsatzmaximum"],
+        ["Warum ist der Gewinn in der Einführung negativ?", "Hohe Kosten für Entwicklung und Werbung, aber noch wenig Umsatz"],
+        ["Degeneration", "Umsatz sinkt stark, Gewinn wird negativ. Passende Entscheidung: Eliminierung."]
+      ],
+      "terms": [["Panelforschung", "Gleiche Personen, regelmäßig befragt"], ["Repräsentativität", "Befragte bilden die Zielgruppe ab"], ["Einführung", "Erste Phase, Gewinn noch negativ"], ["Sättigung", "Umsatz erreicht sein Maximum"], ["Degeneration", "Letzte Phase, Umsatz sinkt stark"]],
+      "tasks": [
+        { "level": 1, "p": "Primäre oder sekundäre Marktforschung?", "pairs": [["Kundenbefragung zum neuen Produkt", "Primär"], ["Auswertung von Daten des Statistischen Bundesamts", "Sekundär"], ["Beobachtung des Kaufverhaltens im Laden", "Primär"], ["Lesen eines Fachbuchs", "Sekundär"], ["Panelforschung", "Primär"], ["Analyse von Websites der Konkurrenz", "Sekundär"]] },
+        { "level": 1, "p": "Nenne die drei Qualitätskriterien der Marktforschung.", "kw": [["Aktualität", ["aktual"]], ["Repräsentativität", ["repraesent", "represent"]], ["Glaubwürdigkeit", ["glaubw"]]], "s": ["Aktualität, Repräsentativität, Glaubwürdigkeit."] },
+        { "level": 2, "c": [{ "q": "Eine Umfrage wird nur unter 20 Mitarbeitern des eigenen Unternehmens gemacht. Welches Qualitätskriterium ist am stärksten verletzt?", "o": ["Repräsentativität", ["Aktualität", "Die Umfrage kann ganz neu sein. Das Problem ist, wer befragt wurde."], ["Rentabilität", "Rentabilität ist kein Kriterium der Marktforschung."], ["Glaubwürdigkeit der Quelle", "Das Hauptproblem ist, dass die Mitarbeiter die Zielgruppe nicht abbilden."]] }] },
+        { "level": 1, "p": "Bring die Phasen des Produktlebenszyklus in die richtige Reihenfolge.", "order": { "items": ["Einführung", "Wachstum", "Reife", "Sättigung", "Degeneration"] } },
+        { "level": 1, "c": [{ "q": "Warum ist der Gewinn in der Einführungsphase negativ?", "o": ["Weil hohe Kosten für Entwicklung und Werbung anfallen und der Umsatz noch gering ist", ["Weil der Umsatz bereits sinkt", "In der Einführung steigt der Umsatz, nur langsam."], ["Weil die Konkurrenz die Preise drückt", "Die Konkurrenz kommt erst in der Reife richtig dazu."], ["Weil das Produkt eliminiert wird", "Eliminiert wird in der Degeneration."]] }] },
+        { "level": 2, "c": [{ "q": "Welche Aussage zum Produktlebenszyklus ist richtig?", "o": ["Der Gewinn erreicht sein Maximum vor dem Umsatz", ["Umsatz und Gewinn erreichen gleichzeitig ihr Maximum", "Der Gewinn sinkt schon, während der Umsatz noch steigt."], ["Der Umsatz erreicht sein Maximum in der Wachstumsphase", "Der Umsatz ist erst in der Sättigung am höchsten."], ["Der Gewinn ist in der Degeneration am höchsten", "In der Degeneration wird der Gewinn negativ."]] }] },
+        { "level": 2, "p": "Welche produktpolitische Entscheidung passt zu welcher Phase?", "pairs": [["Einführung", "Produktinnovation"], ["Reife bzw. Sättigung", "Produktvariation oder Produktdifferenzierung"], ["Degeneration", "Produkteliminierung"]] }
+      ]
+    },
+    {
+      "id": "prod", "title": "Produktpolitik", "short": "Produkt", "src": "Infotexte",
+      "merke": [
+        "<b>Programm</b> = alle Produkte eines Herstellers. <b>Sortiment</b> = alle Produkte eines Handelsbetriebs. Kernprogramm = Hauptprodukte, Randprogramm = sinnvolle Ergänzungen.",
+        "<b>Programmbreite</b> = Anzahl der Produktlinien. <b>Programmtiefe</b> = Anzahl der Modelle in einer Linie.",
+        "Erweiterung: horizontal = neue Linie (breiter), vertikal = neue Modelle (tiefer). Bereinigung: Linie weg (schmaler), Modelle weg (flacher).",
+        "Grundsatzentscheidungen: <b>Innovation</b> (neues Produkt), <b>Differenzierung</b> (zusätzliche Varianten, Zahl steigt), <b>Variation</b> (Produkt verändern, Zahl bleibt gleich), <b>Eliminierung</b> (Produkt raus).",
+        "Detailentscheidungen: Produktgestaltung, Verpackungsgestaltung, Markierung, Servicepolitik.",
+        "E:Typischer Fehler: Variation und Differenzierung verwechseln. Bei der Variation bleibt die Zahl der Produkte gleich."
+      ],
+      "visuals": [
+        { "type": "table", "title": "Programmbreite und -tiefe am Beispiel Fahrradhersteller", "num": false, "head": ["", "Linie 1: Cityräder", "Linie 2: E-Bikes", "Linie 3: Lastenräder"], "rows": [["Modell A", "City Classic", "E-Pendler", "Cargo Mini"], ["Modell B", "City Comfort", "E-Trekking", "Cargo Family"], ["Modell C", "City Sport", "E-Mountain", ""]], "note": "Breite = 3 Produktlinien. Tiefe = 2 bis 3 Modelle pro Linie. Beispiel ausgedacht." },
+        { "type": "table", "title": "Grundsatzentscheidungen im Überblick", "num": false, "head": ["Entscheidung", "Was passiert?", "Zahl der Produkte", "Phase"], "rows": [["Innovation", "neues Produkt", "steigt", "Einführung"], ["Differenzierung", "zusätzliche Varianten", "steigt", "Reife, Sättigung"], ["Variation", "Produkt wird verändert", "bleibt gleich", "Reife, Sättigung"], ["Eliminierung", "Produkt fällt weg", "sinkt", "Degeneration"]] }
+      ],
+      "cards": [
+        ["Programm und Sortiment", "Programm: alle Produkte eines Herstellers. Sortiment: alle Produkte eines Handelsbetriebs."],
+        ["Kern- und Randprogramm", "Kern: Hauptprodukte. Rand: sinnvolle Ergänzungen, z. B. Helme beim Fahrradhändler."],
+        ["Programmbreite", "Anzahl der Produktlinien"],
+        ["Programmtiefe", "Anzahl der Modelle innerhalb einer Produktlinie"],
+        ["Produktinnovation", "Neues Produkt. Marktneuheit oder Me-too-Innovation. Phase: Einführung."],
+        ["Produktdifferenzierung", "Zusätzliche Varianten, die Zahl der Produkte steigt. Phase: Reife, Sättigung."],
+        ["Produktvariation", "Eingeführtes Produkt wird verändert (Relaunch), die Zahl bleibt gleich."],
+        ["Produkteliminierung", "Produkt wird aus dem Programm genommen. Phase: Degeneration."],
+        ["Produktpolitische Detailentscheidungen", "Produktgestaltung, Verpackungsgestaltung, Markierung, Servicepolitik"]
+      ],
+      "terms": [["Sortiment", "Alle Produkte eines Händlers"], ["Programmtiefe", "Modelle pro Produktlinie"], ["Relaunch", "Produkt wird überarbeitet"], ["Markierung", "Produkt-, Familien- oder Dachmarke"], ["Innovation", "Neues Produkt auf dem Markt"]],
+      "tasks": [
+        { "level": 1, "c": [{ "q": "Was ist der Unterschied zwischen Programm und Sortiment?", "o": ["Programm = Hersteller, Sortiment = Handelsbetrieb", ["Programm = Handel, Sortiment = Hersteller", "Genau umgekehrt."], ["Beides bezeichnet nur die Hauptprodukte", "Die Hauptprodukte heißen Kernprogramm oder Kernsortiment."], ["Sortiment meint nur Dienstleistungen", "Ein Sortiment kann alle Arten von Produkten enthalten."]] }] },
+        { "level": 1, "p": "Ein Fahrradhersteller trifft folgende Entscheidungen. Ordne zu.", "pairs": [["E-Bikes als neue Produktlinie aufnehmen", "Horizontale Erweiterung: Programm wird breiter"], ["Neues Mountainbike-Modell aufnehmen", "Vertikale Erweiterung: Programm wird tiefer"], ["Produktlinie Hollandräder streichen", "Horizontale Bereinigung: Programm wird schmaler"], ["Ein Trekkingbike-Modell streichen", "Vertikale Bereinigung: Programm wird flacher"]] },
+        { "level": 1, "c": [{ "q": "Ein Hersteller hat 5 Produktlinien mit je 4 bis 6 Modellen. Was beschreibt die Zahl 5?", "o": ["Programmbreite", ["Programmtiefe", "Die Tiefe zählt die Modelle innerhalb einer Linie, hier 4 bis 6."], ["Randprogramm", "Das Randprogramm sind Ergänzungen wie Helme oder Schlösser."], ["Produktdifferenzierung", "Das ist eine Entscheidung, keine Kennzahl für den Aufbau des Programms."]] }] },
+        { "level": 1, "p": "Ordne die Grundsatzentscheidung ihrer Beschreibung zu.", "pairs": [["Produktinnovation", "Neues Produkt wird auf den Markt gebracht"], ["Produktdifferenzierung", "Bestehendes Produkt wird um zusätzliche Varianten ergänzt"], ["Produktvariation", "Eingeführtes Produkt wird verändert, Anzahl bleibt gleich"], ["Produkteliminierung", "Produkt wird aus dem Programm genommen"]] },
+        { "level": 2, "c": [{ "q": "Was ist eine „Me-too-Innovation“?", "o": ["Ein Produkt, das für das Unternehmen neu ist, am Markt aber schon existiert", ["Eine völlig neuartige Marktneuheit", "Das ist die Marktneuheit, das Gegenstück zur Me-too-Innovation."], ["Ein Relaunch eines alten Produkts", "Ein Relaunch ist eine Produktvariation."], ["Ein Produkt im Randprogramm", "Mit dem Randprogramm hat das nichts zu tun."]] }] },
+        { "level": 2, "c": [{ "q": "Was unterscheidet Produktvariation von Produktdifferenzierung?", "o": ["Bei Variation bleibt die Produktzahl gleich, bei Differenzierung kommen Varianten hinzu", ["Bei Variation steigt die Produktzahl, bei Differenzierung nicht", "Genau umgekehrt."], ["Beide sind dasselbe", "Variation verändert ein Produkt, Differenzierung ergänzt Varianten."], ["Variation findet nur in der Einführung statt", "Variation passt zur Reife und Sättigung."]] }] },
+        { "level": 1, "p": "Nenne die vier produktpolitischen Detailentscheidungen.", "kw": [["Produktgestaltung", ["gestaltung", "design"]], ["Verpackungsgestaltung", ["verpack"]], ["Markierung", ["markier", "marke"]], ["Servicepolitik", ["service", "kundendienst"]]], "s": ["Produktgestaltung, Verpackungsgestaltung, Markierung, Servicepolitik."] },
+        { "level": 2, "p": "Zu welcher Detailentscheidung gehört der Punkt?", "pairs": [["Transportschutz", "Verpackung"], ["Umweltverträglichkeit", "Produktgestaltung"], ["Familienmarke", "Markierung"], ["Garantieleistungen", "Service"], ["Einheitsverkaufsmenge", "Verpackung"], ["Qualität", "Produktgestaltung"]] },
+        { "level": 3, "afb": "AFB III", "sit": "Die Klappräder der Velo Nord GmbH befinden sich in der Degenerationsphase. Einige Stammkunden kaufen sie aber noch regelmäßig.", "p": "Beurteilen Sie, ob die Klappräder variiert oder eliminiert werden sollten.",
+          "s": ["Einleitung: Produktlebenszyklus und Degeneration kurz erklären, Grundsatzentscheidungen nennen", "Für Eliminierung: Umsatz und Gewinn sinken, Ressourcen werden frei für Question Marks und Stars, Poor Dog im BCG-Portfolio", "Für Variation (Relaunch): Stammkunden halten, evtl. neuer Trend (Pendeln mit Bahn und Rad), Programm bleibt breit", "Risiko der Variation: Kosten ohne Garantie auf Erfolg", "Auswirkung: horizontale Bereinigung, Programm wird schmaler", "Fazit mit begründeter Entscheidung, evtl. Bedingungen (z. B. erst Marktforschung)"] }
+      ]
+    },
+    {
+      "id": "preis", "title": "Preispolitik", "short": "Preis", "src": "Infotexte",
+      "merke": [
+        "<b>Festpreisstrategien</b> (Preis bleibt langfristig): Marktpreis (wie die meisten), Hochpreis (Marke, Image, Qualität), Niedrigpreis (unter dem Durchschnitt, große Mengen).",
+        "<b>Abschöpfung (Skimming)</b>: hoher Einführungspreis, der nach und nach sinkt. Passt bei Vorsprung vor der Konkurrenz.",
+        "<b>Penetration</b>: niedriger Einführungspreis, der später steigt. Ziel: schnell viele Kunden. Passt, wenn es schon ähnliche Produkte gibt.",
+        "<b>Preisdifferenzierung</b>: gleiches Produkt, verschiedene Preise. Räumlich, zeitlich, kundenspezifisch, vertriebswegbezogen.",
+        "<b>Dynamic Pricing</b>: Software passt Preise automatisch in Echtzeit an (Flüge, Hotels).",
+        "Psychologisch: Preisschwellen (29,95 €), abfallende Zahlenreihen (16.520 € wirkt günstiger als 16.489 €), Multipack-Preise.",
+        "<b>Vertikale Preisbindung</b>: grundsätzlich nichtig, Ausnahme Verlagserzeugnisse. <b>UVP</b>: für Markenwaren erlaubt, Aufsicht durch das Bundeskartellamt.",
+        "E:Typischer Fehler: Skimming und Penetration vertauschen. Skimming startet hoch, Penetration startet niedrig."
+      ],
+      "visuals": [
+        { "type": "line", "title": "Preisverlauf: Skimming und Penetration (schematisch)", "x": ["Einführung", "", "", "", "später"], "series": [{ "name": "Skimming", "values": [100, 85, 72, 64, 60] }, { "name": "Penetration", "values": [35, 42, 50, 56, 60] }], "zero": true, "note": "Beide landen langfristig auf einem ähnlichen Preis. Keine echten Zahlen." },
+        { "type": "table", "title": "Arten der Preisdifferenzierung", "num": false, "head": ["Art", "Unterschied nach …", "Beispiel"], "rows": [["räumlich", "Region oder Land", "Auto kostet in Polen weniger als in Deutschland"], ["zeitlich", "Zeitraum", "Frühbucherrabatt, Handytarif nach Tageszeit"], ["kundenspezifisch", "Kundengruppe", "Schülerticket, Geschäftskundentarif"], ["vertriebswegbezogen", "Verkaufsweg", "Online günstiger als im Laden"]] }
+      ],
+      "cards": [
+        ["Festpreisstrategien", "Marktpreis (wie die meisten), Hochpreis (Marke, Qualität), Niedrigpreis (unter dem Durchschnitt)"],
+        ["Abschöpfungsstrategie (Skimming)", "Hoher Einführungspreis, sinkt nach und nach. Bei Vorsprung vor der Konkurrenz."],
+        ["Penetrationsstrategie", "Niedriger Einführungspreis, steigt später. Ziel: schnell viele Kunden."],
+        ["Preisdifferenzierung", "Gleiches Produkt, verschiedene Preise: räumlich, zeitlich, kundenspezifisch, vertriebswegbezogen"],
+        ["Dynamic Pricing", "Software passt Preise automatisch in Echtzeit an"],
+        ["Psychologische Preisstrategien", "Preisschwellen, abfallende Zahlenreihen, Multipack-Preise"],
+        ["Vertikale Preisbindung", "Hersteller schreibt dem Handel den Endpreis vor. Nichtig, außer bei Verlagserzeugnissen."],
+        ["Unverbindliche Preisempfehlung (UVP)", "Erlaubt für Markenwaren, Aufsicht durch das Bundeskartellamt"]
+      ],
+      "terms": [["Skimming", "Hoher Einstiegspreis, der sinkt"], ["Penetration", "Niedriger Einstiegspreis, der steigt"], ["Preisschwelle", "29,95 statt 30 Euro"], ["Kartellamt", "Überwacht die UVP"], ["Hochpreis", "Dauerhaft teuer wegen Marke und Qualität"]],
+      "tasks": [
+        { "level": 1, "p": "Ordne die Preisstrategie ihrer Beschreibung zu.", "pairs": [["Marktpreisstrategie", "Preis wie die Mehrzahl der Anbieter"], ["Hochpreisstrategie", "Dauerhaft hoher Preis durch Marke, Image oder Qualität"], ["Niedrigpreisstrategie", "Dauerhaft unter dem Durchschnittspreis"], ["Abschöpfungsstrategie", "Hoher Einführungspreis, der nach und nach sinkt"], ["Penetrationsstrategie", "Niedriger Einführungspreis, der später steigt"]] },
+        { "level": 1, "c": [{ "q": "Wann wird die Abschöpfungsstrategie typischerweise eingesetzt?", "o": ["Wenn das Unternehmen einen Vorsprung vor der Konkurrenz hat", ["Wenn bereits viele ähnliche Produkte am Markt sind", "Dann weichen Kunden auf billigere Konkurrenz aus. Das spricht für Penetration."], ["Wenn das Produkt in der Degenerationsphase ist", "Skimming ist eine Einführungsstrategie."], ["Wenn der Handel den Preis festlegt", "Bei Skimming legt das Unternehmen selbst einen hohen Einführungspreis fest."]] }] },
+        { "level": 1, "c": [{ "q": "Was ist das Hauptziel der Penetrationsstrategie?", "o": ["Schnell einen hohen Verbreitungsgrad erreichen", ["Möglichst hohe Gewinne pro Stück zu Beginn", "Das ist das Ziel von Skimming."], ["Das Produkt als Luxusgut positionieren", "Das passt zur Hochpreisstrategie."], ["Den Preis über die gesamte Zeit konstant halten", "Das wäre eine Festpreisstrategie. Bei Penetration steigt der Preis später."]] }] },
+        { "level": 2, "p": "Welche Art der Preisdifferenzierung liegt vor?", "pairs": [["Frühbucherrabatt für Reisen", "Zeitlich"], ["Gleiches Auto kostet in zwei EU-Ländern unterschiedlich viel", "Räumlich"], ["Gewerbliche Kunden zahlen weniger für Strom", "Kundenspezifisch"], ["Schuhe kosten im Onlineshop weniger als im Laden", "Vertriebswegbezogen"], ["Telefontarife je nach Tageszeit", "Zeitlich"]] },
+        { "level": 1, "c": [{ "q": "Welche Aussage beschreibt Dynamic Pricing?", "o": ["Preise werden softwaregesteuert automatisch in Echtzeit angepasst", ["Der Preis wird einmal festgelegt und nie verändert", "Das Gegenteil: Bei Dynamic Pricing ändert sich der Preis ständig."], ["Der Hersteller bindet den Händler an einen Endpreis", "Das ist die vertikale Preisbindung."], ["Der Preis endet immer auf ,99", "Das ist eine psychologische Preisschwelle."]] }] },
+        { "level": 1, "p": "Nenne die drei psychologischen Preisstrategien.", "kw": [["Preisschwellen", ["schwelle"]], ["Abfallende Zahlenreihen", ["zahlenreihe", "abfallend"]], ["Multipack-Preise", ["multipack", "paket", "pack"]]], "s": ["Psychologische Preisschwellen, abfallende Zahlenreihen, Multipack-Preise."] },
+        { "level": 2, "c": [{ "q": "Welcher Preis wirkt nach der Strategie der abfallenden Zahlenreihen günstiger?", "o": ["16.520 €", ["16.489 €", "Der Betrag ist zwar kleiner, aber die Ziffern steigen (4, 8, 9). Abfallende Ziffern (6, 5, 2, 0) wirken günstiger."]] }] },
+        { "level": 1, "c": [{ "q": "Für welche Produkte ist die vertikale Preisbindung in Deutschland erlaubt?", "o": ["Für Verlagserzeugnisse", ["Für alle Markenwaren", "Für Markenwaren ist nur die UVP erlaubt."], ["Für Lebensmittel", "Gilt nicht. Die einzige Ausnahme sind Verlagserzeugnisse."], ["Für Elektronik", "Gilt nicht. Die einzige Ausnahme sind Verlagserzeugnisse."]] }] },
+        { "level": 1, "c": [{ "q": "Wer überwacht die unverbindliche Preisempfehlung (UVP)?", "o": ["Das Bundeskartellamt", ["Die Verbraucherzentrale", "Sie berät Verbraucher, überwacht aber nicht die UVP."], ["Die Industrie- und Handelskammer", "Die IHK vertritt Unternehmen, sie überwacht keine Preise."], ["Der Händler selbst", "Der Händler darf von der UVP abweichen, er überwacht sie nicht."]] }] },
+        { "level": 3, "afb": "AFB III", "sit": "Die Velo Nord GmbH bringt ein neues E-Bike auf den Markt. Es gibt bereits mehrere ähnliche Modelle von Konkurrenten.", "p": "Beurteilen Sie, ob die Velo Nord GmbH eine Abschöpfungs- oder eine Penetrationsstrategie wählen sollte.",
+          "s": ["Einleitung: Frage nennen, beide Strategien kurz erklären", "Für Penetration: Markt ist schon besetzt, niedriger Preis gewinnt schnell Kunden, Marke wird bekannter", "Gegen Penetration: anfangs wenig oder kein Gewinn, spätere Preiserhöhung verärgert Kunden, passt evtl. nicht zum Qualitätsimage, hohe Produktionskosten", "Für Skimming: hohe Qualität rechtfertigt hohen Preis, Entwicklungskosten schnell gedeckt", "Gegen Skimming: kein Vorsprung, Kunden weichen auf günstigere Konkurrenz aus", "Verknüpfung mit Produktlebenszyklus (Einführung) und BCG (Question Mark)", "Begründetes Fazit, z. B. eher Penetration oder Marktpreis wegen der bestehenden Konkurrenz"] },
+        { "level": 3, "afb": "AFB III", "sit": "Ein Onlinehändler für Fahrradzubehör überlegt, Dynamic Pricing einzuführen.", "p": "Nehmen Sie Stellung zum Einsatz von Dynamic Pricing aus Unternehmens- und Kundensicht.",
+          "s": ["Einleitung: Dynamic Pricing erklären", "Unternehmen pro: höhere Erlöse bei hoher Nachfrage, schnelle Reaktion auf Konkurrenzpreise, Lager abbauen", "Unternehmen kontra: Kosten für Software und Daten, Imageschaden, wenn es unfair wirkt", "Kunden pro: Schnäppchen bei geringer Nachfrage", "Kunden kontra: keine Preistransparenz, Gefühl von Benachteiligung, weniger Vertrauen", "Bezug zur Preisdifferenzierung (zeitlich, kundenspezifisch)", "Fazit mit Abwägung beider Seiten"] }
+      ]
+    },
+    {
+      "id": "distri", "title": "Distributionspolitik", "short": "Distribution", "src": "Infotexte, HGB",
+      "merke": [
+        "<b>Unternehmenseigene Absatzorgane</b>: Reisende, Verkaufsniederlassungen, E-Commerce, Telefonvertrieb, Geschäftsführung, Factory-Outlet-Center.",
+        "<b>Rechtlich selbstständige Absatzorgane</b>: Handel, Franchising, Handelsvertreter, Handelsmakler, Kommissionär.",
+        "<b>Handelsvertreter</b> (§§ 84–92 HGB): dauerhaft tätig, fremder Name, fremde Rechnung, Provision (bei Haftung zusätzlich Delkredereprovision).",
+        "<b>Handelsmakler</b> (§§ 93–104 HGB): von Fall zu Fall, Courtage je zur Hälfte von Käufer und Verkäufer.",
+        "<b>Kommissionär</b> (§§ 383–406 HGB): eigener Name, fremde Rechnung. Besitzer, aber nicht Eigentümer der Ware. Provision.",
+        "E-Commerce: B2C, B2B, C2C. Logistik: eigene Logistik, Versandpartner, E-Fulfillment, Dropshipping.",
+        "E:Typischer Fehler: Kommissionär und Handelsvertreter verwechseln. Der Kommissionär handelt im eigenen Namen."
+      ],
+      "visuals": [
+        { "type": "table", "title": "Absatzorgane im Vergleich", "num": false, "head": ["", "Selbstständig?", "Name", "Rechnung", "Vergütung"], "rows": [["Reisender", "nein, angestellt", "des Unternehmens", "des Unternehmens", "Fixum + Provision"], ["Handelsvertreter", "ja, dauerhaft", "fremder", "fremde", "Provision (+ Delkredere)"], ["Handelsmakler", "ja, von Fall zu Fall", "vermittelt nur", "vermittelt nur", "Courtage, je zur Hälfte"], ["Kommissionär", "ja", "eigener", "fremde", "Provision"], ["Handel", "ja", "eigener", "eigene", "Handelsspanne"]] },
+        { "type": "flow", "title": "Dropshipping (Streckengeschäft)", "steps": [["Kunde", "bestellt im Shop"], ["Onlinehändler", "hat keine Ware auf Lager"], ["Hersteller", "bekommt die Bestellung"], ["Kunde", "erhält die Ware direkt vom Hersteller"]] }
+      ],
+      "cards": [
+        ["Unternehmenseigene Absatzorgane", "Reisende, Verkaufsniederlassungen, E-Commerce, Telefonvertrieb, Geschäftsführung, Factory-Outlet-Center"],
+        ["Rechtlich selbstständige Absatzorgane", "Handel, Franchising, Handelsvertreter, Handelsmakler, Kommissionär"],
+        ["Reisende", "Angestellte im Außendienst. Fixum plus Provision."],
+        ["Handelsvertreter", "Selbstständig, dauerhaft, fremder Name und fremde Rechnung. Provision."],
+        ["Handelsmakler", "Selbstständig, von Fall zu Fall. Courtage je zur Hälfte."],
+        ["Kommissionär", "Eigener Name, fremde Rechnung. Besitzer, nicht Eigentümer. Provision."],
+        ["Franchising", "Franchisegeber gibt dem selbstständigen Franchisenehmer Rechte (Marke, Einkauf, Werbung)."],
+        ["Factory-Outlet-Center", "Hersteller verkaufen gemeinsam vergünstigt außerhalb der Stadt, ohne Handel"],
+        ["Dropshipping", "Händler hat keine Ware, der Hersteller liefert direkt an den Kunden"],
+        ["E-Fulfillment", "Die gesamte Logistik übernimmt ein externer Dienstleister"]
+      ],
+      "terms": [["Kommissionär", "Eigener Name, fremde Rechnung"], ["Courtage", "Vergütung des Maklers"], ["Franchising", "Rechte gegen Gebühr nutzen"], ["Dropshipping", "Hersteller liefert direkt an Kunden"], ["Handelsspanne", "Verdienst des Handels"]],
+      "tasks": [
+        { "level": 1, "p": "Unternehmenseigenes oder rechtlich selbstständiges Absatzorgan?", "pairs": [["Reisende", "Unternehmenseigen"], ["Handelsvertreter", "Selbstständig"], ["Verkaufsniederlassung", "Unternehmenseigen"], ["Kommissionär", "Selbstständig"], ["Factory-Outlet-Center", "Unternehmenseigen"], ["Franchising", "Selbstständig"], ["Telefonvertrieb", "Unternehmenseigen"], ["Handelsmakler", "Selbstständig"]] },
+        { "level": 2, "p": "In wessen Namen und auf wessen Rechnung?", "pairs": [["Handel", "Eigener Name, eigene Rechnung"], ["Handelsvertreter", "Fremder Name, fremde Rechnung"], ["Kommissionär", "Eigener Name, fremde Rechnung"]] },
+        { "level": 1, "p": "Ordne die Vergütung zu.", "pairs": [["Reisender", "Fixum plus Provision"], ["Handelsvertreter", "Provision, evtl. Delkredereprovision"], ["Handelsmakler", "Courtage je zur Hälfte von Käufer und Verkäufer"], ["Handel", "Handelsspanne"]] },
+        { "level": 2, "c": [{ "q": "Was unterscheidet den Handelsmakler vom Handelsvertreter?", "o": ["Der Makler steht in keinem ständigen Vertragsverhältnis und wird von Fall zu Fall tätig", ["Der Makler ist angestellt", "Der Makler ist selbstständig, genau wie der Handelsvertreter."], ["Der Makler kauft die Ware selbst", "Das macht der Handel."], ["Der Makler handelt in eigenem Namen", "Das macht der Kommissionär."]] }] },
+        { "level": 2, "c": [{ "q": "Welche Aussage zum Kommissionär stimmt?", "o": ["Er wird Besitzer, aber nicht Eigentümer der Ware", ["Er wird Eigentümer der Ware", "Eigentümer bleibt der Kommittent. Eigentümer wird nur der Handel."], ["Er ist Angestellter des Herstellers", "Der Kommissionär ist selbstständig."], ["Er erhält eine Courtage", "Courtage bekommt der Makler. Der Kommissionär erhält Provision."]] }] },
+        { "level": 2, "c": [{ "q": "Was ist eine Delkredereprovision?", "o": ["Eine zusätzliche Provision, wenn der Handelsvertreter für den Zahlungseingang haftet", ["Die Vergütung des Maklers", "Der Makler bekommt Courtage."], ["Das Grundgehalt eines Reisenden", "Das Grundgehalt heißt Fixum."], ["Die Gebühr für einen Franchisenehmer", "Mit Franchising hat das nichts zu tun."]] }] },
+        { "level": 1, "p": "Ordne die Logistikform zu.", "pairs": [["Verkäufer lagert und versendet selbst", "Eigene Logistik"], ["Verkäufer lagert selbst, ein Paketdienst versendet", "Versandpartner"], ["Gesamte Logistik an externen Dienstleister", "E-Fulfillment"], ["Verkäufer hat keine Ware, Hersteller liefert direkt", "Dropshipping"]] },
+        { "level": 1, "p": "Ordne die Partnerbeziehung zu.", "pairs": [["B2C", "Unternehmen verkaufen an Konsumenten"], ["B2B", "Unternehmen verkaufen an Unternehmen"], ["C2C", "Konsumenten verkaufen an Konsumenten"]] },
+        { "level": 2, "p": "Nenne die fünf rechtlich selbstständigen Absatzorgane.", "kw": [["Handel", ["handel ", "handel,", "handel.", "grosshandel", "einzelhandel"]], ["Franchising", ["franchis"]], ["Handelsvertreter", ["vertreter"]], ["Handelsmakler", ["makler"]], ["Kommissionär", ["kommission"]]], "s": ["Handel, Franchising, Handelsvertreter, Handelsmakler, Kommissionär."] },
+        { "level": 3, "afb": "AFB III", "sit": "Die Velo Nord GmbH verkauft bisher nur über den Fahrradfachhandel. Die Geschäftsführung überlegt, zusätzlich einen eigenen Onlineshop (B2C) aufzubauen.", "p": "Erörtern Sie Vor- und Nachteile dieser Entscheidung.",
+          "s": ["Einleitung: Ausgangslage, Begriffe Handel und E-Commerce (B2C) erklären", "Vorteile: keine Handelsspanne, mehr Gewinn pro Stück, direkter Kundenkontakt, überregionale Reichweite gegen geringe Bekanntheit, Kundendaten für die Marktforschung", "Nachteile: Kosten für Shop und Logistik, keine persönliche Beratung und Probefahrt, Service und Reparatur schwieriger", "Konflikt mit dem Fachhandel: Händler sehen Konkurrenz und könnten die Räder auslisten", "Logistik abwägen: eigene Logistik, Versandpartner, E-Fulfillment", "Mögliche Lösung: beide Wege kombinieren, Abholung oder Service beim Händler", "Fazit mit eigener begründeter Position"] }
+      ]
+    },
+    {
+      "id": "komm", "title": "Kommunikationspolitik", "short": "Kommunikation", "src": "Infotexte, Kompaktwissen",
+      "merke": [
+        "Instrumente: klassische Werbung, Product-Placement, Öffentlichkeitsarbeit (PR), Sponsoring, Verkaufsförderung, Direktkommunikation, Eventmarketing.",
+        "<b>AIDA</b>: Attention → Interest → Desire → Action.",
+        "Werbearten nach Ziel: Einführungs-, Expansions-, Erinnerungswerbung. Nach Zahl der Werbenden: Alleinwerbung oder Kollektivwerbung (Sammelwerbung mit Namen, Gemeinschaftswerbung anonym).",
+        "Zyklische Werbung: Ausgaben steigen mit dem Umsatz. <b>Antizyklisch</b>: mehr Werbung, wenn der Umsatz sinkt.",
+        "<b>Corporate Identity</b> = Corporate Design (Farben, Logo, Schrift) + Corporate Behavior (Verhalten gegenüber Kunden und Mitarbeitern).",
+        "Werbeplan: Situationsanalyse, Werbeobjekt, Streukreis, Werbebudget, Werbeziele, Werbebotschaft, Streugebiet, Streuweg, Reichweite, Streuzeit.",
+        "E:Typischer Fehler: Sammel- und Gemeinschaftswerbung verwechseln. Bei der Gemeinschaftswerbung bleiben die Unternehmen anonym."
+      ],
+      "visuals": [
+        { "type": "flow", "title": "AIDA: So wirkt Werbung", "steps": [["Attention", "Aufmerksamkeit erregen"], ["Interest", "Interesse wecken"], ["Desire", "Kaufwunsch erzeugen"], ["Action", "Kauf auslösen"]] },
+        { "type": "mindmap", "title": "Instrumente der Kommunikationspolitik", "center": "Kommunikation", "branches": [["Werbung", ["klassische Werbung (TV, Radio, Zeitschrift)", "Product-Placement"]], ["Öffentlichkeit", ["PR: Werksbesichtigung, Pressekonferenz", "Sponsoring"]], ["Verkauf", ["Verkaufsförderung: Proben, Displays", "Direktkommunikation: Kundenclub"]], ["Erlebnis", ["Eventmarketing", "alle Sinne ansprechen"]]] },
+        { "type": "table", "title": "Der Werbeplan", "num": false, "head": ["Begriff", "Frage"], "rows": [["Werbeobjekt", "Wofür wird geworben?"], ["Streukreis", "Welche Zielgruppe?"], ["Werbebudget", "Wie viel Geld?"], ["Streugebiet", "Wo?"], ["Streuweg", "In welchen Werbeträgern?"], ["Reichweite", "Wie viele Personen?"], ["Streuzeit", "Wie oft und wie lange?"]] }
+      ],
+      "cards": [
+        ["Klassische Werbung", "Beeinflussung über Massenmedien wie TV, Radio, Zeitschriften"],
+        ["Product-Placement", "Unauffällige Platzierung in Filmen oder Videos. Offiziell verboten, aber viele Ausnahmen."],
+        ["Öffentlichkeitsarbeit (PR)", "Vertrauen und positives Image aufbauen: Werksbesichtigung, Pressekonferenz"],
+        ["Sponsoring", "Förderung mit Geld oder Sachmitteln, dafür wird der Name des Sponsors genannt"],
+        ["Verkaufsförderung", "Befristete Aktionen: Schulungen, Displays, Produktproben"],
+        ["AIDA-Formel", "Attention → Interest → Desire → Action"],
+        ["Antizyklische Werbung", "Mehr Werbung, wenn der Umsatz sinkt"],
+        ["Gemeinschaftswerbung", "Mehrere Unternehmen werben gemeinsam und bleiben anonym"],
+        ["Corporate Identity", "Corporate Design (Farben, Logo) + Corporate Behavior (Verhalten)"],
+        ["Streukreis", "Die Zielgruppe der Werbung"]
+      ],
+      "terms": [["Sponsoring", "Förderung gegen Namensnennung"], ["Streukreis", "Zielgruppe im Werbeplan"], ["Streuzeit", "Wie oft und wie lange geworben wird"], ["Reichweite", "Wie viele Personen erreicht werden"], ["Eventmarketing", "Erlebnisveranstaltung für das Image"]],
+      "tasks": [
+        { "level": 1, "p": "Bring die Stufen der AIDA-Formel in die richtige Reihenfolge.", "order": { "items": ["Attention", "Interest", "Desire", "Action"] } },
+        { "level": 1, "p": "Ordne das Kommunikationsinstrument zu.", "pairs": [["Werksbesichtigung, Pressekonferenz", "Öffentlichkeitsarbeit (PR)"], ["Produktproben, Displays im Handel", "Verkaufsförderung"], ["Kundenclub, Kundenkarte", "Direktkommunikation"], ["Produkt erscheint unauffällig im Film", "Product-Placement"], ["Logo auf Trikots eines Vereins", "Sponsoring"], ["Erlebnisveranstaltung mit Musik", "Eventmarketing"]] },
+        { "level": 1, "p": "Ordne die Werbeart nach dem Ziel zu.", "pairs": [["Erstmalige Bekanntmachung eines Produkts", "Einführungswerbung"], ["Erhöhung von Umsatz und Marktanteil", "Expansionswerbung"], ["Erhalten des Bekanntheitsgrades", "Erinnerungswerbung"]] },
+        { "level": 1, "c": [{ "q": "Was bedeutet antizyklische Werbung?", "o": ["Werbeausgaben steigen, wenn der Umsatz sinkt", ["Werbeausgaben steigen mit dem Umsatz", "Das ist zyklische Werbung."], ["Werbung nur zu Feiertagen", "Mit Feiertagen hat das nichts zu tun."], ["Mehrere Unternehmen werben gemeinsam", "Das ist Kollektivwerbung."]] }] },
+        { "level": 2, "c": [{ "q": "Mehrere Unternehmen werben gemeinsam, bleiben aber anonym. Wie heißt das?", "o": ["Gemeinschaftswerbung", ["Alleinwerbung", "Da wirbt nur ein Unternehmen."], ["Sammelwerbung", "Bei der Sammelwerbung werden die Unternehmen genannt."], ["Suggestive Werbung", "Das beschreibt die Technik, nicht die Zahl der Werbenden."]] }] },
+        { "level": 2, "p": "Aus welchen zwei Bestandteilen besteht die Corporate Identity? Erkläre kurz.", "kw": [["Corporate Design", ["design"]], ["Corporate Behavior", ["behavio", "verhalten"]]], "s": ["Corporate Design: einheitliche Gestaltung wie Farben, Logo, Schrift.", "Corporate Behavior: einheitliches Verhalten gegenüber Kunden und Mitarbeitern."] },
+        { "level": 1, "p": "Welche Frage beantwortet der Begriff im Werbeplan?", "pairs": [["Streukreis", "Welche Zielgruppe soll umworben werden?"], ["Streuweg", "In welchen Werbeträgern wird geworben?"], ["Streuzeit", "Wie oft und wie lange wird geworben?"], ["Streugebiet", "Wo wird geworben?"], ["Werbebudget", "Wie viel Geld steht zur Verfügung?"], ["Reichweite", "Wie viele Personen sollen erreicht werden?"]] },
+        { "level": 1, "c": [{ "q": "Wie ist Product-Placement in der EU geregelt?", "o": ["Offiziell verboten, aber mit vielen erlaubten Ausnahmen", ["Uneingeschränkt erlaubt", "Offiziell ist es verboten."], ["Nur im Radio erlaubt", "Im Radio kann man kein Produkt ins Bild setzen."], ["Nur für Lebensmittel verboten", "Das Verbot gilt allgemein, mit vielen Ausnahmen."]] }] },
+        { "level": 1, "p": "Werbeart nach Technik der Beeinflussung?", "pairs": [["Empfänger wird sachlich informiert", "Informative Werbung"], ["Empfänger wird manipulativ beeinflusst", "Suggestive Werbung"]] },
+        { "level": 3, "afb": "AFB II", "sit": "Die Velo Nord GmbH führt das neue Pendler-E-Bike ein. Zielgruppe sind Berufstätige zwischen 25 und 50 Jahren in Großstädten.", "p": "Entwickeln Sie einen Werbeplan für die Einführung.",
+          "s": ["Werbeart: Einführungswerbung", "Werbeobjekt: das Pendler-E-Bike", "Streukreis: Berufstätige 25 bis 50 Jahre in Großstädten", "Werbeziele: Bekanntheit steigern, Kaufinteresse wecken, an AIDA orientieren", "Werbebotschaft: z. B. stressfrei und schnell zur Arbeit", "Streuweg: z. B. Online, Plakate an Bahnhöfen, Probefahrten im Handel", "Streugebiet: Großstädte. Streuzeit: z. B. Frühjahr, wenn die Radsaison beginnt", "Werbebudget und Reichweite nennen und begründen", "Corporate Design einheitlich einsetzen"] }
+      ]
+    }
+  ]
+}

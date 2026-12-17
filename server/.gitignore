@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+.dev.vars
+# Unterrichtsmaterial und fremde Inhalte: nur in die Datenbank, nie öffentlich auf GitHub
+seed/*.sql
+seed/*-material.json
+seed/teams-text.json

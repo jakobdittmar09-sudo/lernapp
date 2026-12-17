@@ -1,0 +1,8 @@
+# Nur die App und der Server-Code kommen auf GitHub.
+# Notizen, Geheimnisse und Unterrichtsmaterial bleiben auf dem Laptop bzw. nur in der Datenbank.
+FORTSCHRITT.md
+server/node_modules/
+server/.wrangler/
+server/.dev.vars
+# Material-Werkzeuge und Unterrichtsmaterial (enthalten Dateinamen und Namen von Mitschülern)
+server/seed/

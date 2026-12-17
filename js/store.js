@@ -1,0 +1,178 @@
+// Speicher im Browser: Profil, Fortschritt, Statistik, Karteikarten, Spielergebnisse.
+// Jeder Browser hat seinen eigenen Stand (jeder lernt in seinem Tempo).
+const KEY = 'lernapp-v1';
+
+function fresh() {
+  // key = Klassen-Passwort, client = zufällige Gerätekennung, gen = von der KI erzeugte Aufgaben
+  return { v: 1, profile: null, hist: {}, tasks: {}, wrong: {}, cards: {}, games: {}, count: { tasks: 0, cards: 0, games: 0 }, customSubjects: [], customCourses: [], days: {}, last: null, key: null, client: null, gen: {} };
+}
+
+let S = (() => {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (s && s.v === 1) return Object.assign(fresh(), s);
+  } catch (e) { /* kaputter Speicher: neu anfangen */ }
+  return fresh();
+})();
+
+export const state = () => S;
+export function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* voll oder gesperrt */ } }
+export function resetAll() { S = fresh(); save(); }
+export function exportData() { return JSON.stringify({ ...S, key: null }, null, 1); }
+export function importData(txt) {
+  const s = JSON.parse(txt);
+  if (!s || s.v !== 1) throw new Error('Unbekanntes Format');
+  const key = S.key, client = S.client;
+  S = Object.assign(fresh(), s, { key: s.key || key, client: s.client || client }); save();
+}
+
+export function setProfile(p) { S.profile = p; save(); }
+
+// ---------- Tagesziel und Serie ----------
+// Jede gelöste Aufgabe, jede abgefragte Karteikarte und jedes Spiel ist ein Lernschritt.
+const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+export const GOALS = [5, 10, 20, 30];
+export const goal = () => S.profile?.goal || 10;
+export const todayCount = () => S.days[dayKey()] || 0;
+function tick() {
+  const k = dayKey(), before = S.days[k] || 0;
+  S.days[k] = before + 1;
+  // Alte Tage aufräumen (nur die letzten 400 behalten)
+  const ks = Object.keys(S.days);
+  if (ks.length > 400) ks.sort().slice(0, ks.length - 400).forEach(x => delete S.days[x]);
+  if (before < goal() && before + 1 >= goal()) setTimeout(() => window.dispatchEvent(new CustomEvent('lernapp:goal')), 0);
+  setTimeout(() => window.dispatchEvent(new CustomEvent('lernapp:progress')), 0);
+}
+// Serie: Tage am Stück mit erreichtem Tagesziel. Heute zählt mit, sobald das Ziel geschafft ist;
+// solange heute noch nicht geschafft ist, bleibt die Serie von gestern stehen.
+export function streak() {
+  const g = goal(), d = new Date();
+  let n = 0;
+  if ((S.days[dayKey(d)] || 0) >= g) n = 1;
+  for (;;) {
+    d.setDate(d.getDate() - 1);
+    if ((S.days[dayKey(d)] || 0) >= g) n++; else break;
+  }
+  return n;
+}
+// Die letzten 7 Tage für die Wochenübersicht
+export function lastDays(n = 7) {
+  const out = [], d = new Date();
+  d.setDate(d.getDate() - (n - 1));
+  for (let i = 0; i < n; i++) { out.push({ d: new Date(d), n: S.days[dayKey(d)] || 0 }); d.setDate(d.getDate() + 1); }
+  return out;
+}
+// Zuletzt geöffneter Abschnitt für „Weiter lernen“
+export function setLast(o) { S.last = { ...o, at: Date.now() }; save(); }
+
+// ---------- Ergebnisse sammeln ----------
+// Jeder Eintrag: t = Art (c = Aufgabe, k = Karteikarte, g = Spiel), v = 0 … 1 (wie gut), at = Zeit
+function push(partKey, t, v) {
+  const h = (S.hist[partKey] ||= []);
+  h.push({ t, v: Math.round(v * 100) / 100, at: Date.now() });
+  if (h.length > 40) h.splice(0, h.length - 40);
+}
+
+// Eine Prüffrage einer Aufgabe wurde gelöst
+export function recordCheck(partKey, { wrongs = 0, hints = 0, sol = false }) {
+  let v = wrongs === 0 ? 1 : wrongs === 1 ? 0.4 : 0.15;
+  if (hints) v -= Math.min(0.3, hints * 0.12);
+  if (sol) v -= 0.35;
+  push(partKey, 'c', Math.max(0.05, v));
+  save();
+}
+export function taskDone(taskKey) {
+  if (!S.tasks[taskKey]) { S.tasks[taskKey] = { at: Date.now() }; S.count.tasks++; }
+  tick();
+  save();
+}
+export const isDone = taskKey => !!S.tasks[taskKey];
+
+// Von der KI erzeugte Aufgaben (bleiben auf diesem Gerät, die neuesten zuerst)
+export const genTasks = partKey => S.gen[partKey] || [];
+export function addGenTasks(partKey, list) { S.gen[partKey] = [...list, ...(S.gen[partKey] || [])].slice(0, 24); save(); }
+export function markWrong(taskKey) { S.wrong[taskKey] = Date.now(); save(); }
+export function clearWrong(taskKey) { delete S.wrong[taskKey]; save(); }
+export const wrongKeys = () => Object.keys(S.wrong);
+
+// ---------- Karteikarten (Lernkartei mit 5 Fächern) ----------
+const DAY = 864e5;
+const WAIT = [0, 0, 1, 3, 7, 16]; // Tage bis zur nächsten Abfrage je Fach 1–5
+export function cardState(id) { return S.cards[id] || { box: 0, due: 0 }; }
+export function rateCard(partKey, id, rating) { // rating: 2 = gewusst, 1 = unsicher, 0 = nicht gewusst
+  const c = cardState(id);
+  let box = c.box || 1;
+  if (rating === 2) box = Math.min(5, box + 1);
+  else if (rating === 0) box = 1;
+  const due = rating === 0 ? Date.now() : Date.now() + WAIT[box] * DAY;
+  S.cards[id] = { box, due, at: Date.now() };
+  S.count.cards++;
+  tick();
+  push(partKey, 'k', rating / 2);
+  save();
+}
+export const isDue = id => { const c = S.cards[id]; return !c || c.due <= Date.now(); };
+
+// ---------- Spiele ----------
+export function recordGameItem(partKey, ok) { if (partKey) push(partKey, 'g', ok ? 1 : 0); }
+export function saveGame(key, score) {
+  const list = (S.games[key] ||= []);
+  const entry = { score, at: Date.now(), nick: S.profile?.nick || 'Ich' };
+  list.push(entry);
+  list.sort((a, b) => b.score - a.score);
+  if (list.length > 30) list.length = 30;
+  S.count.games++;
+  tick();
+  save();
+  return entry;
+}
+export function gameScores(key, week = false) {
+  const list = S.games[key] || [];
+  if (!week) return list;
+  const monday = new Date(); monday.setHours(0, 0, 0, 0);
+  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+  return list.filter(e => e.at >= monday.getTime());
+}
+
+// ---------- Wie gut sitzt ein Abschnitt? ----------
+// Neuere Ergebnisse zählen mehr. Bei wenigen Ergebnissen bleibt der Wert vorsichtig in der Mitte.
+const WEIGHT = { c: 1, k: 0.8, g: 0.5 };
+export function mastery(partKey) {
+  const h = S.hist[partKey];
+  if (!h || !h.length) return null;
+  let sum = 0, w = 0, n = 0;
+  h.forEach((e, i) => {
+    const rec = 0.5 + 0.5 * (i + 1) / h.length;
+    const ww = (WEIGHT[e.t] || 0.5) * rec;
+    sum += e.v * ww; w += ww; n += WEIGHT[e.t] || 0.5;
+  });
+  let m = sum / w;
+  const conf = Math.min(1, n / 6);
+  m = 0.5 + (m - 0.5) * conf;
+  return Math.round(m * 100);
+}
+export function level(m) {
+  if (m == null) return { id: 'neu', label: 'neu' };
+  if (m < 45) return { id: 'wackelig', label: 'wackelig' };
+  if (m < 75) return { id: 'wird', label: 'wird besser' };
+  return { id: 'sitzt', label: 'sitzt' };
+}
+// Durchschnitt über mehrere Abschnitte (nur die mit Ergebnissen)
+export function masteryOf(partKeys) {
+  const ms = partKeys.map(mastery).filter(m => m != null);
+  if (!ms.length) return null;
+  return Math.round(ms.reduce((a, b) => a + b, 0) / ms.length);
+}
+// ---------- Fortschritt in Prozent ----------
+// Wie viel vom Stoff schon geschafft ist: gelöste Aufgaben + Karteikarten, die man schon einmal wusste.
+// Steigt nur, sinkt nie, damit man sieht, was man geschafft hat.
+export function progressOf(parts) {
+  let total = 0, done = 0;
+  parts.forEach(p => {
+    total += p.tasks.length + p.cards.length;
+    done += p.tasks.filter(t => S.tasks[t.key]).length + p.cards.filter(c => (S.cards[c.id]?.box || 0) >= 2).length;
+  });
+  return total ? Math.round(done / total * 100) : 0;
+}
+export const lastActivity = partKey => { const h = S.hist[partKey]; return h && h.length ? h[h.length - 1].at : 0; };
+export const histCount = partKey => (S.hist[partKey] || []).length;
