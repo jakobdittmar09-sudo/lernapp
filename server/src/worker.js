@@ -396,6 +396,8 @@ const ROUTES = {
     const key = q.toLowerCase();
     const hit = await env.DB.prepare('SELECT data, created FROM yt WHERE q = ?').bind(key).first();
     if (hit && Date.now() - hit.created < 14 * 864e5) return json(JSON.parse(hit.data));
+    // Nur nachsehen, ob schon gesucht wurde (beim Öffnen einer Lernseite): keine neue Suche, kein Kontingent
+    if (url.searchParams.get('cached') === '1') return json({ videos: null });
     await quota(env, u, 'yt');
     const api = new URL('https://www.googleapis.com/youtube/v3/search');
     Object.entries({ part: 'snippet', type: 'video', maxResults: '25', q, relevanceLanguage: 'de', regionCode: 'DE', safeSearch: 'strict', videoEmbeddable: 'true', key: env.YOUTUBE_API_KEY })

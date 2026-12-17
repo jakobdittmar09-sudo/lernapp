@@ -76,8 +76,8 @@ export async function topicView(app, tid, mode, pid) {
     if (part) setLast({ tid: t.id, mode, pid: part.id });
   }
 
-  let body = '', handler = null;
-  if (mode === 'lernen') ({ body, handler } = learnMode(t, part));
+  let body = '', handler = null, after = null;
+  if (mode === 'lernen') ({ body, handler, after } = learnMode(t, part));
   else if (mode === 'aufgaben') ({ body, handler } = taskMode(t, part));
   else if (mode === 'fehler') ({ body, handler } = errorMode(t));
   else if (mode === 'karten') ({ body, handler } = cardMode(app, t, scope));
@@ -85,6 +85,7 @@ export async function topicView(app, tid, mode, pid) {
 
   app.innerHTML = h + body + '</div>';
   app.onclick = e => { if (handler && handler(e)) return; };
+  if (after) after(app);
 }
 
 // ---------- Lernpfad: alle Abschnitte Schritt für Schritt ----------
@@ -192,10 +193,35 @@ function handleSpeak(e, part) {
   return true;
 }
 
+// Erklärvideos ganz oben: erst das Video, dann Merke und Beispiel
+function videoTop(t, part) {
+  // Fach + Thema + Abschnitt, damit auch Abschnitte wie „Falldaten Athos AG“ passende Videos finden
+  const tt = part.title.toLowerCase().includes(t.title.toLowerCase()) ? '' : t.title;
+  const q = `${s0(t)} ${tt} ${part.title}`.replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 110);
+  const has = part.videos && part.videos.length;
+  return `<section class="sec vsearch vtop" data-q="${esc(q)}"><h3>🎬 Erklärvideo</h3>
+    ${has ? vidList(part.videos) : '<p class="muted small vhint" style="margin:0">Von bekannten Lern-Kanälen wie simpleclub, MathemaTrick, Daniel Jung oder MrWissen2go.</p>'}
+    <div class="vres"></div>
+    <div class="row"><button type="button" class="b ${has ? '' : 'pri '}needs-yt" data-act="vsearch" data-q="${esc(q)}">${has ? 'Weitere Videos suchen' : '▶ Passende Videos suchen'}</button><a class="b ghost" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">Selbst auf YouTube suchen ↗</a></div></section>`;
+}
+// Wurden zu diesem Abschnitt schon Videos gesucht? Dann gleich zeigen (kostet keine Suche)
+async function cachedVideos(app) {
+  const sec = app.querySelector('.vtop');
+  const b = document.body.classList;
+  if (!sec || !hasKey() || (b.contains('srv-on') && !b.contains('yt-on'))) return;
+  try {
+    const d = await api('/api/youtube?cached=1&q=' + encodeURIComponent(sec.dataset.q));
+    if (!d.videos || !d.videos.length || !sec.isConnected) return;
+    sec.querySelector('.vres').innerHTML = vidList(d.videos);
+    sec.querySelector('.vhint')?.remove();
+    sec.querySelector('[data-act="vsearch"]')?.remove();
+  } catch { /* still: dann bleibt der Knopf */ }
+}
+
 function learnMode(t, part) {
   const eb = easyBanner(t, part, 'lernen');
   const lt = learnTypes();
-  let b = partHead(part) + eb.html + ltBar(t, part, lt);
+  let b = partHead(part) + videoTop(t, part) + eb.html + ltBar(t, part, lt);
   if (part.html) b += part.html;
   const merke = merkeHtml(part.merke).replace('<h3>Merke</h3>', `<h3>Merke ${spkBtn('merke', 'Merke vorlesen')}</h3>`);
   const viz = part.visuals.map(v => renderViz(v)).join('');
@@ -204,17 +230,13 @@ function learnMode(t, part) {
   b += beispielHtml(part.beispiel, eb.easy || lt.includes('haptisch')).replace('<h3>Beispiel</h3>', `<h3>Beispiel ${spkBtn('bsp', 'Beispiel vorlesen')}</h3>`);
   b += `<section class="sec aibox needs-ai"><h3>🤖 Noch nicht ganz klar?</h3><p class="muted small" style="margin:0">Die KI erklärt dir den Abschnitt anders${lt.length ? ', passend zu deinem Lerntyp' : ', mit Beispielen aus dem Alltag'}. Sie kennt auch das Material, das dein Kurs hochgeladen hat.</p>
     <div class="row">${aiButtons(lt)}</div></section>`;
-  b += videosHtml(part.videos);
-  const q = `${s0(t)} ${part.title}`.replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim();
-  b += `<section class="sec vsearch"><h3>🎬 Erklärvideos</h3><p class="muted small" style="margin:0">Von bekannten Lern-Kanälen wie simpleclub, MathemaTrick, Daniel Jung oder MrWissen2go.</p>
-    <div class="row"><button type="button" class="b needs-yt" data-act="vsearch" data-q="${esc(q)}">Passende Videos suchen</button><a class="b ghost" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">Selbst auf YouTube suchen ↗</a></div><div class="vres"></div></section>`;
   const acts = [];
   if (part.cards.length) acts.push(`<a class="b" href="#/thema/${t.id}/karten/${part.id}">${part.cards.length} Karteikarten</a>`);
   if (part.tasks.length) acts.push(`<a class="b pri" href="#/thema/${t.id}/aufgaben/${part.id}">${part.tasks.length} Aufgaben üben</a>`);
   if (part.tasks.length || part.cards.length) acts.push(`<a class="b" href="#/thema/${t.id}/spiele/${part.id}">Spielen</a>`);
   if (acts.length) b += `<div class="row">${acts.join('')}</div>`;
   b += pager(t, part, 'lernen');
-  return { body: b, handler: e => handleSpeak(e, part) || handleBeispiel(e) || handleVideo(e) || handleAi(e) || videoSearch(e) };
+  return { body: b, handler: e => handleSpeak(e, part) || handleBeispiel(e) || handleVideo(e) || handleAi(e) || videoSearch(e), after: cachedVideos };
 }
 
 // Fachname für die Videosuche (z. B. „Bio“ statt Kursname)
@@ -250,6 +272,7 @@ function videoSearch(e) {
     try {
       const d = await api('/api/youtube?q=' + encodeURIComponent(btn.dataset.q));
       box.innerHTML = d.videos.length ? vidList(d.videos) : '<p class="muted">Bei den bekannten Lern-Kanälen gab es nichts Passendes. Probier die Suche direkt auf YouTube.</p>';
+      btn.closest('section').querySelector('.vhint')?.remove();
       btn.remove();
     } catch (er) {
       box.innerHTML = errBox(er); btn.disabled = false; btn.textContent = 'Passende Videos suchen';
