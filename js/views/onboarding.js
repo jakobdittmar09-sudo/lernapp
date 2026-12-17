@@ -26,7 +26,7 @@ export async function onboarding(app) {
       <div class="field"><label for="abi0">Wann schreibst du Abi? <span class="muted small">(freiwillig)</span></label>
       <select class="in-txt" id="abi0" style="max-width:220px"><option value="">weiß ich nicht / kein Abi</option>${[0, 1, 2, 3].map(i => y0 + i).map(v => `<option ${v === d.abi ? 'selected' : ''}>${v}</option>`).join('')}</select>
       <p class="muted small" style="margin:4px 0 0">Je näher das Abi rückt, desto mehr Aufgaben im Abi-Stil mischt die App dazu.</p></div>
-      ${srv && !hasKey() ? `<div class="field"><label for="kpw0">Klassen-Passwort <span class="muted small">(bekommst du von deiner Klasse)</span></label>
+      ${srv && !hasKey() ? `<div class="field"><label for="kpw0">Klassen-Passwort</label>
       <input class="in-txt" id="kpw0" type="password" autocomplete="current-password" placeholder="Für KI, Themen der Klasse und Bestenliste">
       <p class="muted small" style="margin:4px 0 0">Ohne Passwort geht es auch, dann aber ohne KI und ohne die Themen deiner Klasse.</p></div>` : ''}
       <div class="row"><button class="b pri" style="--c:var(--acc)" id="next0">Weiter</button></div><p class="msg no" id="err0" hidden></p></form>`;
