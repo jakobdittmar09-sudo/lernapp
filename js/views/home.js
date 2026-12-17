@@ -5,6 +5,7 @@ import { esc, ring, cleanDeep } from '../ui.js';
 import { api, hasKey } from '../api.js';
 import { nextMilestone } from '../milestone.js';
 import { openUpload } from '../upload.js';
+import { installHtml } from '../install.js';
 
 export async function loadMyTopics() {
   const p = state().profile;
@@ -83,6 +84,8 @@ export async function home(app) {
   if (!p.learn && !S.ltHintOff) h += `<section class="panel lthint"><span class="lt-emo" aria-hidden="true">🧠</span><div><b>Neu: Wie lernst du am besten?</b>
     <p class="muted small" style="margin:2px 0 0">Visuell, durch Hören, durch Tun oder durch Reden? Dann passen sich Erklärungen und KI-Aufgaben an dich an. Dauert 1 Minute.</p>
     <div class="row" style="margin-top:8px"><a class="b sm pri" href="#/lerntyp/start">Lerntyp festlegen</a><button type="button" class="b sm ghost" data-act="lthide">Nicht jetzt</button></div></div></section>`;
+  // ---------- Als App auf den Home-Bildschirm (nur Handy im Browser) ----------
+  else if (!S.installHintOff) h += installHtml({ closable: true });
 
   // ---------- Fächer ----------
   const withT = [], without = [];
@@ -128,6 +131,7 @@ export async function home(app) {
   app.onclick = e => {
     if (e.target.closest('[data-act="upload"]')) openUpload({});
     if (e.target.closest('[data-act="lthide"]')) { S.ltHintOff = true; save(); e.target.closest('.lthint')?.remove(); }
+    if (e.target.closest('[data-act="insthide"]')) { S.installHintOff = true; save(); e.target.closest('.insthint')?.remove(); }
   };
   showNews(app.querySelector('#news'));
 }

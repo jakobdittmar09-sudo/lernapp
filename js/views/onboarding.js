@@ -4,6 +4,7 @@ import { state, setProfile } from '../store.js';
 import { esc, toast } from '../ui.js';
 import { hello, login, hasKey } from '../api.js';
 import { ltState, ltHtml, ltClick, ltInput, ltValue } from './learntype.js';
+import { installHtml } from '../install.js';
 
 export async function onboarding(app) {
   const p = state().profile;
@@ -19,7 +20,7 @@ export async function onboarding(app) {
   function draw() {
     let h = `<div class="pagehead"><div class="crumbs">${p ? 'Profil ändern' : 'Willkommen'} · Schritt ${step + 1} von ${N}</div>`;
     if (step === 0) {
-      h += `<h1>${p ? 'Dein Spitzname' : 'Hi! Kurz einrichten'}</h1><p>Jeder lernt hier in seinem eigenen Tempo. Dein Fortschritt bleibt auf diesem Gerät. Der Spitzname erscheint nur in den Bestenlisten der Spiele, ein echter Name ist nicht nötig.</p></div>${ind()}
+      h += `<h1>${p ? 'Dein Spitzname' : 'Hi! Kurz einrichten'}</h1><p>Jeder lernt hier in seinem eigenen Tempo. Dein Fortschritt bleibt auf diesem Gerät. Der Spitzname erscheint nur in den Bestenlisten der Spiele, ein echter Name ist nicht nötig.</p></div>${ind()}${p ? '' : installHtml({ onboarding: true })}
       <form id="f0"><div class="field"><label for="nick">Spitzname</label>
       <input class="in-txt" id="nick" maxlength="20" autocomplete="nickname" value="${esc(d.nick)}" placeholder="z. B. Matheheld" required></div>
       <div class="field"><label for="abi0">Wann schreibst du Abi? <span class="muted small">(freiwillig)</span></label>

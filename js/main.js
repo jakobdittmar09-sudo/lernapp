@@ -106,6 +106,8 @@ const topBar = document.querySelector('.top');
 if (topBar && window.ResizeObserver) new ResizeObserver(() => document.documentElement.style.setProperty('--toph', topBar.offsetHeight + 'px')).observe(topBar);
 initChat();
 features();
+// Offline-Ersatz und „App installieren“ (nur online über https, nicht beim lokalen Testen)
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 loadIndex().then(route).then(sync).catch(err => {
   app.innerHTML = `<div class="panel"><h3>Inhalte konnten nicht geladen werden</h3><p class="muted">${String(err.message || err)}</p></div>`;
 });
