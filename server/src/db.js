@@ -65,8 +65,10 @@ export function chunkText(txt, size = 1200) {
 }
 
 // Passende Material-Stellen für eine Frage finden (höchstens `budget` Zeichen)
-export async function findMaterial(env, course, query, { topic = null, material = null, budget = 6000 } = {}) {
+// basics: false → Material aus Klasse 11 (Titel „Klasse 11 › …“) weglassen. Es ist nur Hintergrund für Erklärungen im Chat.
+export async function findMaterial(env, course, query, { topic = null, material = null, budget = 6000, basics = true } = {}) {
   if (!course) return [];
+  const elf = basics ? '' : ` AND substr(title, 1, 10) <> 'Klasse 11 '`;
   const words = [...new Set(String(query || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
     .match(/[a-z0-9ß]{4,}/g) || [])].slice(0, 14);
   let rows = [];
@@ -81,15 +83,15 @@ export async function findMaterial(env, course, query, { topic = null, material 
   } else if (words.length) {
     const q = words.map(w => `"${w.replace(/"/g, '')}"*`).join(' OR '); // * = Wortanfang reicht
     try {
-      rows = (await env.DB.prepare(`SELECT text, title, topic FROM chunks WHERE chunks MATCH ? AND course = ? ORDER BY rank LIMIT 12`).bind(q, course).all()).results || [];
+      rows = (await env.DB.prepare(`SELECT text, title, topic FROM chunks WHERE chunks MATCH ? AND course = ?${elf} ORDER BY rank LIMIT 12`).bind(q, course).all()).results || [];
     } catch (e) { console.error('fts', e.message); rows = []; }
   }
   // Material des gleichen Themas bevorzugen, sonst die neuesten Stellen des Kurses
   if (topic) {
-    const own = (await env.DB.prepare(`SELECT text, title, topic FROM chunks WHERE course = ? AND topic = ? LIMIT 8`).bind(course, topic).all()).results || [];
+    const own = (await env.DB.prepare(`SELECT text, title, topic FROM chunks WHERE course = ? AND topic = ?${elf} LIMIT 8`).bind(course, topic).all()).results || [];
     rows = [...rows.filter(r => r.topic === topic), ...own, ...rows.filter(r => r.topic !== topic)];
   }
-  if (!rows.length) rows = (await env.DB.prepare(`SELECT text, title, topic FROM chunks WHERE course = ? ORDER BY rowid DESC LIMIT 6`).bind(course).all()).results || [];
+  if (!rows.length) rows = (await env.DB.prepare(`SELECT text, title, topic FROM chunks WHERE course = ?${elf} ORDER BY rowid DESC LIMIT 6`).bind(course).all()).results || [];
   const seen = new Set(), picked = [];
   let used = 0;
   for (const r of rows) {

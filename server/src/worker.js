@@ -232,7 +232,7 @@ const ROUTES = {
     const existing = (Array.isArray(b.existing) ? b.existing : []).slice(0, 15).map(x => '- ' + plainStr(x, 140)).join('\n');
     const partText = String(b.partText || '').slice(0, 4000) + (existing ? `\n\nVorhandene Aufgaben (nicht wiederholen):\n${existing}` : '');
     need(partText.trim().length > 20, 'Zu diesem Abschnitt gibt es zu wenig Stoff.');
-    const rows = await findMaterial(env, ctx.courseId, `${ctx.part} ${ctx.topic} ${partText.slice(0, 600)}`, { topic: ctx.topicId, budget: num(env.CONTEXT_CHARS, 6000) * 0.7 });
+    const rows = await findMaterial(env, ctx.courseId, `${ctx.part} ${ctx.topic} ${partText.slice(0, 600)}`, { topic: ctx.topicId, budget: num(env.CONTEXT_CHARS, 6000) * 0.7, basics: false });
     await quota(env, u);
     const out = parseJson(await ai(env, { kind: 'generate', system: generateSystem(ctx, materialBlock(rows), partText, { count, difficulty, kinds: kindsAbi, learn: readLearn(b) }), messages: [{ role: 'user', content: `Erstelle jetzt die ${count} Aufgaben als JSON.` }], maxTokens: 3500, effort: 'medium', json: true }));
     const tasks = cleanTasks(out.tasks, count);
@@ -248,8 +248,8 @@ const ROUTES = {
     const partText = String(b.partText || '').slice(0, 9000);
     need(partText.trim().length > 40, 'Zu den gewählten Themen gibt es zu wenig Stoff.');
     // Alte Klausuren / Abi-Aufgaben als Vorbild, dazu Material zu den Themen
-    const models = (await findMaterial(env, ctx.courseId, 'Prüfungsaufgabe Abitur Klausur', { budget: 3000 })).filter(r => /^Prüfungsaufgabe/i.test(r.title));
-    const more = await findMaterial(env, ctx.courseId, `${ctx.topic} ${partText.slice(0, 500)}`, { budget: 3500 });
+    const models = (await findMaterial(env, ctx.courseId, 'Prüfungsaufgabe Abitur Klausur', { budget: 3000, basics: false })).filter(r => /^Prüfungsaufgabe/i.test(r.title));
+    const more = await findMaterial(env, ctx.courseId, `${ctx.topic} ${partText.slice(0, 500)}`, { budget: 3500, basics: false });
     const rows = [...models, ...more.filter(r => !models.some(x => x.text === r.text))];
     await quota(env, u);
     const out = parseJson(await ai(env, { kind: 'exam', system: examSystem(ctx, materialBlock(rows), partText, { minutes, abi: b.abi === true }), messages: [{ role: 'user', content: 'Erstelle jetzt die Probeklausur als JSON.' }], maxTokens: 6000, effort: 'medium', json: true }));
