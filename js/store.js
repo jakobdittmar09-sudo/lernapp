@@ -185,3 +185,9 @@ export function progressOf(parts) {
 }
 export const lastActivity = partKey => { const h = S.hist[partKey]; return h && h.length ? h[h.length - 1].at : 0; };
 export const histCount = partKey => (S.hist[partKey] || []).length;
+
+// Angefangene Lern-Session, die man fortsetzen kann (bis zu 3 Tage nach dem Start)
+export function openSession() {
+  const ss = S.session;
+  return ss && !ss.end && Date.now() - ss.started < 3 * 864e5 && ss.items?.length && ss.i < ss.items.length ? ss : null;
+}

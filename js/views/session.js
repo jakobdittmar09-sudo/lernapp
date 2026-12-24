@@ -3,8 +3,8 @@
 // Die Session wird gespeichert: Pause machen, App schließen, später weitermachen.
 import { loadMyTopics } from './home.js';
 import { subject, colorVar, subjEmoji, normTask } from '../data.js';
-import { state, save, cardState, rateCard, mastery, isDone, wrongKeys, genTasks } from '../store.js';
-import { esc, shuffle, renderMath, onLeave, plain, ask } from '../ui.js';
+import { state, save, cardState, rateCard, mastery, isDone, wrongKeys, genTasks, openSession } from '../store.js';
+import { esc, shuffle, renderMath, onLeave, plain, ask, toast } from '../ui.js';
 import { createTaskList } from './blocks.js';
 import { setChatCtx } from '../chat.js';
 import { LISTS, listKey, afbLabel } from '../operators.js';
@@ -75,8 +75,12 @@ function build(P, cardsOnly) {
 const estimate = items => items.reduce((s, x) => s + SEC[x.t], 0);
 
 export async function sessionView(app, sid) {
+  // #/session/weiter: angefangene Session direkt fortsetzen (Reiter „Weiter“ unten)
+  const resumeNow = sid === 'weiter' && !!openSession();
+  if (sid === 'weiter') sid = openSession()?.sid || null;
   if (sid && !subject(sid)) sid = null;
   const S = state();
+  const navChanged = () => window.dispatchEvent(new CustomEvent('lernapp:nav'));
   const P = await pool(sid);
   const byId = Object.fromEntries([...P.cards, ...P.tasks].map(x => [x.id, x]));
   setChatCtx({ subject: sid ? subject(sid).name : '', label: 'Lern-Session' });
@@ -85,7 +89,7 @@ export async function sessionView(app, sid) {
 
   // ---------- Startseite der Session ----------
   function startScreen() {
-    const open = S.session && !S.session.end && Date.now() - S.session.started < 12 * 36e5 && S.session.items.length;
+    const open = !!openSession();
     const subs = [...new Set((P.mine.length ? P.mine : []).map(x => x.sid))];
     const allSubs = [...new Set(state().profile.subjects)].filter(x => subject(x));
     let cardsOnly = false;
@@ -118,7 +122,7 @@ export async function sessionView(app, sid) {
         const it = build(P, cardsOnly);
         if (!it.length) return;
         S.session = { sid: sid || '', cardsOnly, items: it.map(x => ({ t: x.t, id: x.id })), i: 0, elapsed: 0, started: Date.now(), r: { k2: 0, k1: 0, k0: 0, ok: 0, skip: 0 }, miss: [] };
-        save(); run();
+        save(); run(); navChanged();
       } else if (a === 'resume') run();
     };
   }
@@ -136,7 +140,7 @@ export async function sessionView(app, sid) {
       const sec = ss.elapsed / 1000, done = ss.i;
       return `<div class="sessbar"><div class="sb-t"><span>⏱ ${mins(sec)} / ~${mins(est)} Min.</span><span>${done} / ${items.length}</span></div>
         <div class="sb-p"><i style="width:${Math.min(100, done / items.length * 100).toFixed(1)}%"></i></div>
-        <div class="sb-b"><button class="b sm" data-s="pause">${paused ? 'Weiter' : 'Pause'}</button><button class="b sm ghost" data-s="end">Beenden</button></div></div>`;
+        <div class="sb-b"><button class="b sm" data-s="pause">${paused ? 'Weiter' : 'Pause'}</button><button class="b sm" data-s="leave" title="Speichern und verlassen, später weitermachen">💾 Später weiter</button><button class="b sm ghost" data-s="end">Beenden</button></div></div>`;
     };
     clearInterval(timer);
     timer = setInterval(() => { tickTime(); const t = app.querySelector('.sb-t span'); if (t) t.textContent = `⏱ ${mins(ss.elapsed / 1000)} / ~${mins(est)} Min.`; if (Date.now() % 10000 < 1000) save(); }, 1000);
@@ -173,7 +177,11 @@ export async function sessionView(app, sid) {
       if (nx) nx.innerHTML = `<button class="b pri" data-s="next">Weiter →</button>`;
     };
     window.addEventListener('lernapp:progress', onProg);
-    onLeave(() => { clearInterval(timer); window.removeEventListener('lernapp:progress', onProg); tickTime(); save(); });
+    // Seite verlassen (Pfeil, Menü, „Später weiter“): alles bleibt gespeichert, die Session lässt sich fortsetzen
+    onLeave(() => {
+      clearInterval(timer); window.removeEventListener('lernapp:progress', onProg); tickTime(); save();
+      if (!ss.end && ss.i < items.length) toast(`💾 Session gespeichert (${ss.i} von ${items.length}). Über „Weiter“ unten machst du später weiter.`);
+    });
 
     app.onclick = e => {
       if (tl && tl.onClick(e)) return;
@@ -189,6 +197,7 @@ export async function sessionView(app, sid) {
       } else if (a === 'skip') { ss.r.skip++; if (!ss.miss.includes(x.pk)) ss.miss.push(x.pk); next(); }
       else if (a === 'next') next();
       else if (a === 'pause') { tickTime(); paused = !paused; draw(); }
+      else if (a === 'leave') location.hash = '#/';
       else if (a === 'end') {
         if (ss.i === 0) summary();
         else ask('Was du bis jetzt gemacht hast, zählt trotzdem.', { title: 'Session beenden?', ok: 'Beenden', cancel: 'Weitermachen', emoji: '⏱️' })
@@ -208,7 +217,7 @@ export async function sessionView(app, sid) {
   function summary() {
     clearInterval(timer);
     const ss = S.session;
-    ss.end = Date.now(); save();
+    ss.end = Date.now(); save(); navChanged();
     app.onkeydown = null;
     const r = ss.r, k = r.k0 + r.k1 + r.k2, nt = ss.items.filter(x => x.t === 't').length;
     const miss = ss.miss.filter(pk => !pk.startsWith('op/')).slice(0, 5);
@@ -223,5 +232,5 @@ export async function sessionView(app, sid) {
     app.onclick = e => { if (e.target.closest('[data-s="again"]')) { delete S.session; save(); startScreen(); } };
   }
 
-  startScreen();
+  if (resumeNow) run(); else startScreen();
 }

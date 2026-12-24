@@ -30,6 +30,7 @@ if (location.hostname.endsWith('github.io')) location.replace('https://lernapp-a
 <a class="skip" href="#app">Zum Inhalt</a>
 <header class="top">
   <div class="in">
+    <button type="button" class="hback" id="hback" aria-label="Zurück" title="Zurück" hidden><span aria-hidden="true">←</span></button>
     <a class="brand" href="#/"><span class="logo" aria-hidden="true">L</span>Lern-App</a>
     <div class="hstats" id="hstats" hidden>
       <a class="hchip streak" href="#/statistik" id="hstreak" title="Tage am Stück mit geschafftem Tagesziel"></a>
@@ -38,7 +39,7 @@ if (location.hostname.endsWith('github.io')) location.replace('https://lernapp-a
     <nav class="mainnav" aria-label="Hauptmenü">
       <a href="#/" data-nav="home"><span class="ni" aria-hidden="true">🏠</span>Start</a>
       <a href="#/statistik" data-nav="stats"><span class="ni" aria-hidden="true">📊</span>Statistik</a>
-      <button type="button" class="navai needs-ai" id="navai"><span class="ni" aria-hidden="true">🤖</span>KI fragen</button>
+      <a href="#/" data-nav="cont" id="navcont" class="navcont"><span class="ni" aria-hidden="true">▶️</span><span class="nl">Weiter</span></a>
       <a href="#/profil" data-nav="profil"><span class="ni" aria-hidden="true">👤</span>Profil</a>
     </nav>
   </div>

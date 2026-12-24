@@ -1,6 +1,6 @@
 // Start der App: Seitenwechsel über die Adresse (#/…), damit es auch auf GitHub Pages läuft.
 import { loadIndex, syncCatalog } from './data.js';
-import { state, streak, todayCount, goal } from './store.js';
+import { state, streak, todayCount, goal, openSession } from './store.js';
 import { renderMath, runCleanup, toast } from './ui.js';
 import { hello, hasKey } from './api.js';
 import { initChat, setChatCtx, refreshChat } from './chat.js';
@@ -47,7 +47,7 @@ function updateHeader() {
   gl.classList.toggle('done', n >= g);
   gl.setAttribute('aria-label', `Tagesziel: ${Math.min(n, g)} von ${g} Lernschritten`);
 }
-window.addEventListener('lernapp:progress', updateHeader);
+window.addEventListener('lernapp:progress', () => { updateHeader(); updateCont(decodeURIComponent(location.hash.replace(/^#/, '')) || '/'); });
 window.addEventListener('lernapp:goal', () => {
   const s = streak();
   // Bei einem Serien-Meilenstein kommt statt der normalen Meldung die kurze Feier (nie beides)
@@ -72,10 +72,64 @@ async function sync() {
 window.addEventListener('lernapp:login', () => { features(); sync(); });
 window.addEventListener('lernapp:catalog', () => sync());
 
+// ---------- Reiter „Weiter“: führt zu dem, was gerade läuft ----------
+// Laufende Probeklausur > angefangene Lern-Session > zuletzt geöffneter Abschnitt
+function contTarget() {
+  const S = state();
+  const ex = (S.exams || []).find(x => x.run && !x.run.done);
+  if (ex) return { href: `#/klausur/${ex.id}/probe`, emo: '📝', label: 'Klausur', title: 'Probeklausur fortsetzen', live: true };
+  const ss = openSession();
+  if (ss) return { href: '#/session/weiter', emo: '⏱️', label: 'Session', title: `Lern-Session fortsetzen (${ss.i} von ${ss.items.length})`, live: true };
+  if (S.last?.tid) return { href: `#/thema/${S.last.tid}${S.last.mode ? '/' + S.last.mode : ''}${S.last.pid ? '/' + S.last.pid : ''}`, emo: '▶️', label: 'Weiter', title: 'Weiter lernen, wo du aufgehört hast' };
+  return null;
+}
+function updateCont(path) {
+  const a = document.getElementById('navcont');
+  if (!a) return;
+  const t = contTarget();
+  a.href = t ? t.href : '#/';
+  a.title = t ? t.title : 'Hier erscheint, was du gerade lernst';
+  a.classList.toggle('idle', !t);
+  a.classList.toggle('live', !!t?.live);
+  a.innerHTML = `<span class="ni" aria-hidden="true">${t ? t.emo : '▶️'}</span><span class="nl">${t ? t.label : 'Weiter'}</span>`;
+  a.setAttribute('aria-label', t ? t.title : 'Weiter: noch nichts angefangen');
+  // Bin ich gerade dort? Dann ist dieser Reiter markiert statt „Start“
+  const here = t && path && (t.href.startsWith('#/session') ? path.startsWith('/session') : t.href.startsWith('#/klausur') ? path === t.href.slice(1) : path.split('/').slice(0, 3).join('/') === t.href.slice(1).split('/').slice(0, 3).join('/'));
+  if (here) { document.querySelectorAll('[data-nav]').forEach(x => x.removeAttribute('aria-current')); a.setAttribute('aria-current', 'page'); }
+  else a.removeAttribute('aria-current');
+}
+window.addEventListener('lernapp:nav', () => updateCont(decodeURIComponent(location.hash.replace(/^#/, '')) || '/'));
+
+// ---------- Pfeil oben links: zurück zur vorigen Seite ----------
+// Reiter und Abschnitte desselben Themas zählen als eine Seite (der Pfeil springt nicht durch jeden Reiter).
+const navStack = [];
+const pageKey = p => { const s = p.split('/'); return s[1] === 'thema' ? s.slice(0, 3).join('/') + (s[3] ? '/·' : '') : s.slice(0, 3).join('/'); };
+function parentOf(p) {
+  const s = p.split('/');
+  if (s[1] === 'thema' && s[3]) return `/thema/${s[2]}`;
+  if (s[1] === 'spiel') return `/thema/${s[2]}`;
+  if (s[1] === 'klausur' && s[3]) return `/klausur/${s[2]}`;
+  if (s[1] === 'lerntyp' || s[1] === 'start') return '/profil';
+  return '/';
+}
+function trackNav(path) {
+  if (path === '/') { navStack.length = 0; navStack.push('/'); }
+  else if (navStack.length > 1 && pageKey(navStack[navStack.length - 2]) === pageKey(path)) navStack.pop(); // Zurück-Taste des Browsers
+  else if (navStack.length && pageKey(navStack[navStack.length - 1]) === pageKey(path)) navStack[navStack.length - 1] = path;
+  else { navStack.push(path); if (navStack.length > 40) navStack.shift(); }
+  document.getElementById('hback').hidden = path === '/' || (path === '/start' && !state().profile);
+}
+document.getElementById('hback').addEventListener('click', () => {
+  const cur = navStack.pop() || decodeURIComponent(location.hash.replace(/^#/, '')) || '/';
+  const prev = navStack.pop();
+  location.hash = '#' + (prev || parentOf(cur));
+});
+
 let lastPath = '';
 async function route() {
   const path = decodeURIComponent(location.hash.replace(/^#/, '')) || '/';
   if (!state().profile && path !== '/start') { location.replace('#/start'); return; }
+  trackNav(path);
   updateHeader();
   runCleanup();
   setChatCtx(null);
@@ -91,6 +145,7 @@ async function route() {
       app.innerHTML = `<div class="panel"><h3>Das hat nicht geklappt</h3><p class="muted">${String(err.message || err)}</p><a class="b" href="#/">Zur Startseite</a></div>`;
     }
     renderMath(app);
+    updateCont(path); // nach der Seite: die merkt sich z. B. den zuletzt geöffneten Abschnitt
     const samePage = path.split('/').slice(0, 3).join('/') === lastPath.split('/').slice(0, 3).join('/');
     if (!samePage) { window.scrollTo(0, 0); app.focus({ preventScroll: true }); }
     lastPath = path;

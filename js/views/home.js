@@ -1,6 +1,6 @@
 // Startseite: Weiter lernen, Tagesziel, eigene Fächer mit Fortschritt, was wiederholt werden sollte
 import { subject, course, courses, topicsOf, topic, topicMeta, colorVar, subjEmoji } from '../data.js';
-import { state, save, mastery, wrongKeys, cardState, progressOf, streak, todayCount, goal, lastDays } from '../store.js';
+import { state, save, mastery, wrongKeys, cardState, progressOf, streak, todayCount, goal, lastDays, openSession } from '../store.js';
 import { esc, ring, cleanDeep, toast } from '../ui.js';
 import { api, hasKey } from '../api.js';
 import { nextMilestone } from '../milestone.js';
@@ -86,7 +86,7 @@ export async function home(app) {
   </section></div>`;
 
   // ---------- Zwei Wege: Session für zwischendurch, Klausur-Vorbereitung ----------
-  const ss = S.session, open = ss && !ss.end && Date.now() - ss.started < 12 * 36e5 && ss.items?.length;
+  const ss = S.session, open = !!openSession();
   // Nächste Klausur (ab heute)
   const today0 = new Date(); today0.setHours(0, 0, 0, 0);
   // Alle kommenden Klausuren (man kann beliebig viele eintragen, jede hat ihren eigenen Lernplan)
@@ -95,7 +95,7 @@ export async function home(app) {
   const exLine = !upEx.length ? 'Lernplan bis zum Termin und Probeklausur'
     : upEx.length === 1 ? `${esc(upEx[0].x.title)}: ${leftTxt(upEx[0].n)}` : `${upEx.length} Klausuren · die nächste ${leftTxt(upEx[0].n)}`;
   if (mine.length) h += `<div class="ways">
-    <a class="way" href="#/session"><span class="way-i" aria-hidden="true">⏱️</span><span><b>${open ? 'Session fortsetzen' : 'Lern-Session'}</b><small>${open ? `${ss.i} von ${ss.items.length} erledigt` : '15–20 Min. für zwischendurch: Karten + kurze Aufgaben'}</small></span><span class="go" aria-hidden="true">›</span></a>
+    <a class="way" href="#/session${open ? '/weiter' : ''}"><span class="way-i" aria-hidden="true">⏱️</span><span><b>${open ? 'Session fortsetzen' : 'Lern-Session'}</b><small>${open ? `${ss.i} von ${ss.items.length} erledigt` : '15–20 Min. für zwischendurch: Karten + kurze Aufgaben'}</small></span><span class="go" aria-hidden="true">›</span></a>
     <a class="way" href="#/klausur"><span class="way-i" aria-hidden="true">🎯</span><span><b>${upEx.length ? 'Klausuren & Lernpläne' : 'Klausur vorbereiten'}</b><small>${exLine}</small></span><span class="go" aria-hidden="true">›</span></a></div>`;
   if (mine.length && upEx.length) h += `<div class="exquick" aria-label="Deine nächsten Klausuren">${upEx.slice(0, 4).map(o =>
     `<a class="exq" href="#/klausur/${esc(o.x.id)}" style="--c:${colorVar(o.x.sid)}"><span aria-hidden="true">${o.x.type === 'abi' ? '🎓' : subjEmoji(o.x.sid)}</span><b>${esc(o.x.title)}</b><span class="exleft${o.n <= 3 ? ' soon' : ''}">${leftTxt(o.n)}</span></a>`).join('')}${upEx.length > 4 ? `<a class="exq" href="#/klausur">+${upEx.length - 4} weitere</a>` : ''}<a class="exq add" href="#/klausur/neu">＋ Klausur eintragen</a></div>`;
