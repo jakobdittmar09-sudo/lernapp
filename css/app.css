@@ -711,3 +711,11 @@ textarea.lt-note{max-width:640px;min-height:84px;resize:vertical;font-family:inh
 .kfiles summary{cursor:pointer;font-weight:700;text-align:center;color:var(--acc)}
 .kfiles ul{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.5;color:var(--mut)}
 .kfiles li{overflow-wrap:anywhere}
+
+/* ---------- Einrichtung: Gerät wählen und App auf den Home-Bildschirm ---------- */
+.devpick{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.devsteps{margin-top:16px}
+.devsteps h2{font-size:18px;margin:0 0 8px}
+.devsteps ol{margin:0 0 10px;padding-left:22px;line-height:1.55}
+.devsteps li{margin:4px 0}
+.devsteps .note{margin:10px 0 0}
