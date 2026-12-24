@@ -50,9 +50,9 @@ export function forgetTopic(id) {
 }
 // Thema beim nächsten Öffnen neu laden (z. B. nach einer Ergänzung)
 export const refreshTopic = id => { delete cache[id]; };
-export const colorVar = subjectId => `var(--s-${['mathe', 'deutsch', 'englisch', 'wirtschaft', 'geo', 'bio', 'geschichte', 'chemie', 'musik'].includes(subjectId) ? subjectId : 'other'})`;
+export const colorVar = subjectId => `var(--s-${['mathe', 'deutsch', 'englisch', 'wirtschaft', 'geo', 'bio', 'geschichte', 'chemie', 'musik', 'paedagogik'].includes(subjectId) ? subjectId : 'other'})`;
 // Symbol pro Fach (Emoji: bunt, überall vorhanden, keine zusätzliche Datei nötig)
-const EMOJI = { mathe: '📐', deutsch: '📖', englisch: '💬', wirtschaft: '💶', geo: '🌍', bio: '🧬', geschichte: '🏛️', chemie: '⚗️', musik: '🎵' };
+const EMOJI = { mathe: '📐', deutsch: '📖', englisch: '💬', wirtschaft: '💶', geo: '🌍', bio: '🧬', geschichte: '🏛️', chemie: '⚗️', musik: '🎵', paedagogik: '🧑‍🏫' };
 export const subjEmoji = subjectId => EMOJI[subjectId] || '📚';
 
 const slug = s => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

@@ -1,14 +1,15 @@
 {
   "subjects": [
     { "id": "mathe", "name": "Mathe", "levels": ["GK", "LK"] },
-    { "id": "deutsch", "name": "Deutsch", "levels": ["GK", "LK"] },
+    { "id": "deutsch", "name": "Deutsch", "levels": ["GK"] },
     { "id": "englisch", "name": "Englisch", "levels": ["GK", "LK"] },
-    { "id": "wirtschaft", "name": "Wirtschaft", "levels": ["GK", "LK"] },
+    { "id": "wirtschaft", "name": "Wirtschaft", "levels": ["LK"] },
     { "id": "geo", "name": "Geo", "levels": ["GK", "LK"] },
-    { "id": "bio", "name": "Bio", "levels": ["GK", "LK"] },
+    { "id": "bio", "name": "Bio", "levels": ["GK"] },
     { "id": "geschichte", "name": "Geschichte", "levels": ["GK", "LK"] },
-    { "id": "chemie", "name": "Chemie", "levels": ["GK", "LK"] },
-    { "id": "musik", "name": "Musik", "levels": ["GK", "LK"] }
+    { "id": "chemie", "name": "Chemie", "levels": ["GK"] },
+    { "id": "musik", "name": "Musik", "levels": ["GK"] },
+    { "id": "paedagogik", "name": "Pädagogik", "levels": ["GK"] }
   ],
   "courses": [
     { "id": "mathe-gk", "subject": "mathe", "level": "GK", "name": "Mathe GK" },
@@ -16,14 +17,15 @@
     { "id": "deutsch-gk", "subject": "deutsch", "level": "GK", "name": "Deutsch GK" },
     { "id": "englisch-gk", "subject": "englisch", "level": "GK", "name": "Englisch GK" },
     { "id": "englisch-lk", "subject": "englisch", "level": "LK", "name": "Englisch LK" },
-    { "id": "wirtschaft-gk", "subject": "wirtschaft", "level": "GK", "name": "Wirtschaft GK" },
     { "id": "wirtschaft-lk", "subject": "wirtschaft", "level": "LK", "name": "Wirtschaft LK" },
     { "id": "geo-gk", "subject": "geo", "level": "GK", "name": "Geo GK" },
     { "id": "geo-lk", "subject": "geo", "level": "LK", "name": "Geo LK" },
     { "id": "bio-gk", "subject": "bio", "level": "GK", "name": "Bio GK" },
     { "id": "geschichte-gk", "subject": "geschichte", "level": "GK", "name": "Geschichte GK" },
+    { "id": "geschichte-lk", "subject": "geschichte", "level": "LK", "name": "Geschichte LK" },
     { "id": "chemie-gk", "subject": "chemie", "level": "GK", "name": "Chemie GK" },
-    { "id": "musik-gk", "subject": "musik", "level": "GK", "name": "Musik GK" }
+    { "id": "musik-gk", "subject": "musik", "level": "GK", "name": "Musik GK" },
+    { "id": "paedagogik-gk", "subject": "paedagogik", "level": "GK", "name": "Pädagogik GK" }
   ],
   "topics": [
     { "id": "investitionsrechnung", "course": "wirtschaft-lk", "title": "Investitionsrechnung", "short": "Statische Verfahren am Fall Athos AG, dazu die Kapitalwertmethode", "file": "investitionsrechnung.json" },

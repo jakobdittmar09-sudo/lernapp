@@ -33,7 +33,17 @@ export async function home(app) {
   else msg = 'Schön, dass du da bist. Ein paar Minuten reichen schon.';
   let h = `<div class="hero"><h1>Hi ${esc(p.nick)} <span aria-hidden="true">👋</span></h1><p>${msg}</p></div>`;
 
-  // ---------- Kurs gibt es nicht mehr (z. B. Seminarkurs wurde in zwei Kurse geteilt): einmal nachfragen ----------
+  // ---------- Kurs gibt es nicht mehr ----------
+  // Hat das Fach nur noch einen Kurs (z. B. Wirtschaft gibt es nur als LK): still umstellen, auch eingetragene Klausuren.
+  let moved = false;
+  p.subjects.forEach(sid => {
+    const old = p.courses[sid], cs = courses(sid);
+    if (!subject(sid) || course(old) || cs.length !== 1) return;
+    p.courses[sid] = cs[0].id; moved = true;
+    (state().exams || []).forEach(x => { if (x.sid === sid && !course(x.cid)) x.cid = cs[0].id; });
+  });
+  if (moved) save();
+  // Mehrere Kurse zur Wahl (z. B. Seminarkurs wurde in zwei Kurse geteilt): einmal nachfragen
   const askCourse = p.subjects.filter(sid => subject(sid) && !course(p.courses[sid]) && courses(sid).length);
   askCourse.forEach(sid => {
     const sj = subject(sid), sem = /seminar/i.test(sj.name);
