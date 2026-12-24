@@ -369,6 +369,15 @@ const ROUTES = {
   },
 
   // Neu von der Klasse (letzte 30 Tage) in den eigenen Kursen: neue Themen, Ergänzungen, Material
+  // Wissen der KI für einen Kurs: wie viele Dateien und ihre Titel (ohne den Text selbst)
+  'GET /api/materials': async (req, env, u, url) => {
+    const course = url.searchParams.get('course') || '';
+    need(ID.test(course));
+    const r = await env.DB.prepare('SELECT id, topic, title, author, created FROM materials WHERE course = ? ORDER BY title LIMIT 200').bind(course).all();
+    const items = (r.results || []).map(x => ({ id: x.id, topic: x.topic, title: x.title, author: x.author, created: x.created }));
+    return json({ count: items.length, items });
+  },
+
   'GET /api/news': async (req, env, u, url) => {
     const cs = (url.searchParams.get('courses') || '').split(',').filter(c => ID.test(c)).slice(0, 20);
     if (!cs.length) return json({ items: [] });

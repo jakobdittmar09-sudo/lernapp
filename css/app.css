@@ -705,3 +705,9 @@ textarea.lt-note{max-width:640px;min-height:84px;resize:vertical;font-family:inh
 .askcourse h2{font-size:18px;margin:0 0 4px}
 .askcourse .pick{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:10px}
 @media (hover:hover){.askcourse .pickb:hover{border-color:var(--c);background:var(--cb)}}
+
+/* ---------- Fachseite: Wissen der KI (Dateien ohne fertiges Thema) ---------- */
+.kfiles{margin:14px auto 0;max-width:56ch;text-align:left}
+.kfiles summary{cursor:pointer;font-weight:700;text-align:center;color:var(--acc)}
+.kfiles ul{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.5;color:var(--mut)}
+.kfiles li{overflow-wrap:anywhere}

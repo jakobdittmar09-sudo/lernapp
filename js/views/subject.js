@@ -2,9 +2,22 @@
 import { subject, course, courses, topicsOf, topic, colorVar, subjEmoji } from '../data.js';
 import { state, setProfile, mastery, progressOf, isDone } from '../store.js';
 import { esc, ring } from '../ui.js';
-import { setChatCtx } from '../chat.js';
+import { setChatCtx, openChat } from '../chat.js';
 import { openUpload } from '../upload.js';
-import { ensureKey } from '../api.js';
+import { ensureKey, api, hasKey } from '../api.js';
+
+// Wie viele Dateien die KI für diesen Kurs schon kennt (Material, das nur als Wissen dient)
+async function showKnowledge(box, s, c, upBtn) {
+  if (!box) return;
+  let d;
+  try { d = await api('/api/materials?course=' + encodeURIComponent(c.id), null, { timeout: 8000 }); } catch (e) { return; }
+  if (!d?.count || !box.isConnected) return;
+  const n = d.count, names = d.items.map(x => String(x.title || '').replace(/^.*›\s*/, '').trim()).filter(Boolean);
+  box.innerHTML = `<span class="emo big" aria-hidden="true">🧠</span><h3>Die KI kennt schon ${n} ${n === 1 ? 'Datei' : 'Dateien'} aus eurem Unterricht</h3>
+    <p class="muted">Fertige Themen mit Lernpfad, Karteikarten und Spielen gibt es in ${esc(c.name)} noch nicht. Im Chat kannst du die KI aber schon zu eurem Stoff fragen, sie antwortet mit eurem Material.</p>
+    <div class="row" style="justify-content:center"><button type="button" class="b pri" data-act="askai">🤖 KI zum Stoff fragen</button>${upBtn.replace(' pri', '')}</div>
+    <details class="kfiles"><summary>Welche Dateien?</summary><ul>${names.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`;
+}
 
 export async function subjectView(app, sid) {
   const s = subject(sid);
@@ -29,7 +42,7 @@ export async function subjectView(app, sid) {
 
   const lock = missing ? `<p class="note">${missing === 1 ? 'Ein Thema deiner Klasse' : missing + ' Themen deiner Klasse'} ${state().key ? 'konnte gerade nicht geladen werden. Bist du online?' : 'siehst du erst mit dem Klassen-Passwort.'}${state().key ? '' : ' <button type="button" class="linkbtn" data-act="key">Passwort eingeben</button>'}</p>` : '';
   if (!ts.length) {
-    h += `<div class="panel emptyst"><span class="emo big" aria-hidden="true">📭</span><h3>Noch keine Themen in ${esc(c?.name || s.name)}</h3>
+    h += `<div class="panel emptyst" id="emptyst"><span class="emo big" aria-hidden="true">📭</span><h3>Noch keine Themen in ${esc(c?.name || s.name)}</h3>
     <p class="muted">Lade Material aus dem Unterricht hoch (Arbeitsblatt, Foto, PDF). Die KI macht daraus ein Thema mit Merke, Karteikarten, Aufgaben und Spielen, für alle im Kurs.</p>
     <div class="row" style="justify-content:center">${upBtn}</div>${lock}</div>`;
   } else {
@@ -55,7 +68,10 @@ export async function subjectView(app, sid) {
     <a class="rep" href="#/operatoren/${esc(sid)}"><span class="rep-i" aria-hidden="true">🎯</span><span><b>Operatoren üben</b><small>Was „erläutern“, „beurteilen“ & Co. genau verlangen</small></span></a></div>`;
   h += '</div>';
   app.innerHTML = h;
+  // Noch keine Themen, aber vielleicht schon Wissen für die KI (z. B. Dateien aus Teams): das zeigen
+  if (!ts.length && c && hasKey()) showKnowledge(app.querySelector('#emptyst'), s, c, upBtn);
   app.onclick = async e => {
+    if (e.target.closest('[data-act="askai"]') && c) openChat({ subjectId: sid, subject: s.name, level: c.level, course: c.id, courseName: c.name, label: c.name });
     if (e.target.closest('[data-act="upload"]') && c) openUpload({ course: c.id });
     if (e.target.closest('[data-act="key"]') && await ensureKey()) subjectView(app, sid);
   };

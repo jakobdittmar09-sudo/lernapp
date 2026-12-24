@@ -120,6 +120,9 @@ function bubble(role, html, extra = '') {
   return d;
 }
 
+// Von außen: Chat nur öffnen (z. B. von der Fachseite)
+export function openChat(c) { if (c) setChatCtx(c); toggle(true); }
+
 // Von außen: Chat öffnen und gleich eine Frage stellen (z. B. „einfacher erklären“, „Hilfe zur Aufgabe“)
 export function askAI(text, c) {
   if (c) setChatCtx(c);
