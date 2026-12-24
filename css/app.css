@@ -760,3 +760,7 @@ textarea.lt-note{max-width:640px;min-height:84px;resize:vertical;font-family:inh
 .aimore{margin-top:8px}
 .aimore summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--acc);padding:4px 0}
 .aimore .row{margin-top:6px}
+
+/* ---------- Test vorbereiten: Abschnitte nach Thema ---------- */
+.tsgroup{display:grid;gap:2px;margin:0 0 10px}
+.tsgroup > b{color:var(--mut);margin:4px 0 2px}

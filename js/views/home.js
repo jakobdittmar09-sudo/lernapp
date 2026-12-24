@@ -90,15 +90,17 @@ export async function home(app) {
   // Nächste Klausur (ab heute)
   const today0 = new Date(); today0.setHours(0, 0, 0, 0);
   // Alle kommenden Klausuren (man kann beliebig viele eintragen, jede hat ihren eigenen Lernplan)
-  const upEx = (S.exams || []).map(x => ({ x, n: Math.round((new Date(x.date + 'T00:00') - today0) / 864e5) })).filter(o => o.n >= 0).sort((a, b) => a.n - b.n);
+  const upAll = (S.exams || []).map(x => ({ x, n: Math.round((new Date(x.date + 'T00:00') - today0) / 864e5) })).filter(o => o.n >= 0).sort((a, b) => a.n - b.n);
+  const upEx = upAll.filter(o => o.x.type !== 'test'), upTs = upAll.filter(o => o.x.type === 'test');
   const leftTxt = n => n > 1 ? `noch ${n} Tage` : n === 1 ? 'morgen' : 'heute';
   const exLine = !upEx.length ? 'Lernplan bis zum Termin und Probeklausur'
     : upEx.length === 1 ? `${esc(upEx[0].x.title)}: ${leftTxt(upEx[0].n)}` : `${upEx.length} Klausuren · die nächste ${leftTxt(upEx[0].n)}`;
   if (mine.length) h += `<div class="ways">
     <a class="way" href="#/session${open ? '/weiter' : ''}"><span class="way-i" aria-hidden="true">⏱️</span><span><b>${open ? 'Session fortsetzen' : 'Lern-Session'}</b><small>${open ? `${ss.i} von ${ss.items.length} erledigt` : '15–20 Min. für zwischendurch: Karten + kurze Aufgaben'}</small></span><span class="go" aria-hidden="true">›</span></a>
+    <a class="way" href="#/test"><span class="way-i" aria-hidden="true">📋</span><span><b>${upTs.length ? 'Tests & Mini-Pläne' : 'Test vorbereiten'}</b><small>${!upTs.length ? 'Einzelne Abschnitte, Mini-Plan, Übungstest' : upTs.length === 1 ? `${esc(upTs[0].x.title)}: ${leftTxt(upTs[0].n)}` : `${upTs.length} Tests · der nächste ${leftTxt(upTs[0].n)}`}</small></span><span class="go" aria-hidden="true">›</span></a>
     <a class="way" href="#/klausur"><span class="way-i" aria-hidden="true">🎯</span><span><b>${upEx.length ? 'Klausuren & Lernpläne' : 'Klausur vorbereiten'}</b><small>${exLine}</small></span><span class="go" aria-hidden="true">›</span></a></div>`;
-  if (mine.length && upEx.length) h += `<div class="exquick" aria-label="Deine nächsten Klausuren">${upEx.slice(0, 4).map(o =>
-    `<a class="exq" href="#/klausur/${esc(o.x.id)}" style="--c:${colorVar(o.x.sid)}"><span aria-hidden="true">${o.x.type === 'abi' ? '🎓' : subjEmoji(o.x.sid)}</span><b>${esc(o.x.title)}</b><span class="exleft${o.n <= 3 ? ' soon' : ''}">${leftTxt(o.n)}</span></a>`).join('')}${upEx.length > 4 ? `<a class="exq" href="#/klausur">+${upEx.length - 4} weitere</a>` : ''}<a class="exq add" href="#/klausur/neu">＋ Klausur eintragen</a></div>`;
+  if (mine.length && upAll.length) h += `<div class="exquick" aria-label="Deine nächsten Klausuren und Tests">${upAll.slice(0, 4).map(o =>
+    `<a class="exq" href="#/${o.x.type === 'test' ? 'test' : 'klausur'}/${esc(o.x.id)}" style="--c:${colorVar(o.x.sid)}"><span aria-hidden="true">${o.x.type === 'abi' ? '🎓' : o.x.type === 'test' ? '📋' : subjEmoji(o.x.sid)}</span><b>${esc(o.x.title)}</b><span class="exleft${o.n <= 3 ? ' soon' : ''}">${leftTxt(o.n)}</span></a>`).join('')}${upAll.length > 4 ? `<a class="exq" href="#/${upTs.length > upEx.length ? 'test' : 'klausur'}">+${upAll.length - 4} weitere</a>` : ''}<a class="exq add" href="#/test/neu">＋ Test</a><a class="exq add" href="#/klausur/neu">＋ Klausur</a></div>`;
 
   // ---------- Neu: Lerntyp (für alle, die schon vorher eingerichtet hatten) ----------
   if (!p.learn && !S.ltHintOff) h += `<section class="panel lthint"><span class="lt-emo" aria-hidden="true">🧠</span><div><b>Neu: Wie lernst du am besten?</b>

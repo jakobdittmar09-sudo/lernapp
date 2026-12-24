@@ -244,7 +244,8 @@ const ROUTES = {
   'POST /api/exam': async (req, env, u) => {
     const b = await body(req, 80_000);
     const ctx = readCtx(b);
-    const minutes = [45, 90, 135, 180, 240].includes(Number(b.minutes)) ? Number(b.minutes) : 45;
+    const test = b.test === true; // Übungstest: kurz, nur wenige Abschnitte
+    const minutes = [15, 20, 30, 45, 90, 135, 180, 240].includes(Number(b.minutes)) ? Number(b.minutes) : (test ? 30 : 45);
     const partText = String(b.partText || '').slice(0, 9000);
     need(partText.trim().length > 40, 'Zu den gewählten Themen gibt es zu wenig Stoff.');
     // Alte Klausuren / Abi-Aufgaben als Vorbild, dazu Material zu den Themen
@@ -252,7 +253,7 @@ const ROUTES = {
     const more = await findMaterial(env, ctx.courseId, `${ctx.topic} ${partText.slice(0, 500)}`, { budget: 3500, basics: false });
     const rows = [...models, ...more.filter(r => !models.some(x => x.text === r.text))];
     await quota(env, u);
-    const out = parseJson(await ai(env, { kind: 'exam', system: examSystem(ctx, materialBlock(rows), partText, { minutes, abi: b.abi === true }), messages: [{ role: 'user', content: 'Erstelle jetzt die Probeklausur als JSON.' }], maxTokens: 6000, effort: 'medium', json: true }));
+    const out = parseJson(await ai(env, { kind: 'exam', system: examSystem(ctx, materialBlock(rows), partText, { minutes, abi: !test && b.abi === true, test }), messages: [{ role: 'user', content: `Erstelle jetzt ${test ? 'den Übungstest' : 'die Probeklausur'} als JSON.` }], maxTokens: 6000, effort: 'medium', json: true }));
     const tasks = cleanTasks((Array.isArray(out.tasks) ? out.tasks : []).map(t => (t && typeof t === 'object' ? { ...t, write: 1 } : t)), 8);
     if (tasks.length < 2) throw new HttpErr(502, 'ai_format', 'Die KI hat keine brauchbare Klausur geliefert. Versuch es nochmal.');
     return json({ title: plainStr(out.title || '', 90), sit: cleanStr(out.sit || '', 4000), tasks, models: models.length });

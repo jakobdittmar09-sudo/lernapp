@@ -13,7 +13,7 @@ import { profileView } from './views/profile.js';
 import { gameView } from './games/index.js';
 import { opsView } from './views/operators.js';
 import { sessionView } from './views/session.js';
-import { examView } from './views/exam.js';
+import { examView, testView } from './views/exam.js';
 import { learnTypeView } from './views/learntype.js';
 import { celebrateStreak, flushPendingMilestone } from './milestone.js';
 
@@ -27,6 +27,7 @@ const routes = [
   [/^\/operatoren\/([^/]+)(?:\/([^/]+))?$/, opsView, 'home'],
   [/^\/session(?:\/([^/]+))?$/, sessionView, 'home'],
   [/^\/klausur(?:\/([^/]+))?(?:\/([^/]+))?$/, examView, 'home'],
+  [/^\/test(?:\/([^/]+))?(?:\/([^/]+))?$/, testView, 'home'],
   [/^\/lerntyp(?:\/([^/]+))?$/, learnTypeView, 'profil'],
   [/^\/statistik$/, statsView, 'stats'],
   [/^\/profil$/, profileView, 'profil']
@@ -77,7 +78,8 @@ window.addEventListener('lernapp:catalog', () => sync());
 function contTarget() {
   const S = state();
   const ex = (S.exams || []).find(x => x.run && !x.run.done);
-  if (ex) return { href: `#/klausur/${ex.id}/probe`, emo: '📝', label: 'Klausur', title: 'Probeklausur fortsetzen', live: true };
+  if (ex) return ex.type === 'test' ? { href: `#/test/${ex.id}/probe`, emo: '📝', label: 'Test', title: 'Übungstest fortsetzen', live: true }
+    : { href: `#/klausur/${ex.id}/probe`, emo: '📝', label: 'Klausur', title: 'Probeklausur fortsetzen', live: true };
   const ss = openSession();
   if (ss) return { href: '#/session/weiter', emo: '⏱️', label: 'Session', title: `Lern-Session fortsetzen (${ss.i} von ${ss.items.length})`, live: true };
   if (S.last?.tid) return { href: `#/thema/${S.last.tid}${S.last.mode ? '/' + S.last.mode : ''}${S.last.pid ? '/' + S.last.pid : ''}`, emo: '▶️', label: 'Weiter', title: 'Weiter lernen, wo du aufgehört hast' };
@@ -94,7 +96,7 @@ function updateCont(path) {
   a.innerHTML = `<span class="ni" aria-hidden="true">${t ? t.emo : '▶️'}</span><span class="nl">${t ? t.label : 'Weiter'}</span>`;
   a.setAttribute('aria-label', t ? t.title : 'Weiter: noch nichts angefangen');
   // Bin ich gerade dort? Dann ist dieser Reiter markiert statt „Start“
-  const here = t && path && (t.href.startsWith('#/session') ? path.startsWith('/session') : t.href.startsWith('#/klausur') ? path === t.href.slice(1) : path.split('/').slice(0, 3).join('/') === t.href.slice(1).split('/').slice(0, 3).join('/'));
+  const here = t && path && (t.href.startsWith('#/session') ? path.startsWith('/session') : /^#\/(klausur|test)\//.test(t.href) ? path === t.href.slice(1) : path.split('/').slice(0, 3).join('/') === t.href.slice(1).split('/').slice(0, 3).join('/'));
   if (here) { document.querySelectorAll('[data-nav]').forEach(x => x.removeAttribute('aria-current')); a.setAttribute('aria-current', 'page'); }
   else a.removeAttribute('aria-current');
 }
@@ -108,7 +110,7 @@ function parentOf(p) {
   const s = p.split('/');
   if (s[1] === 'thema' && s[3]) return `/thema/${s[2]}`;
   if (s[1] === 'spiel') return `/thema/${s[2]}`;
-  if (s[1] === 'klausur' && s[3]) return `/klausur/${s[2]}`;
+  if ((s[1] === 'klausur' || s[1] === 'test') && s[3]) return `/${s[1]}/${s[2]}`;
   if (s[1] === 'lerntyp' || s[1] === 'start') return '/profil';
   return '/';
 }

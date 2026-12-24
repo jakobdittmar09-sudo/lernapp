@@ -166,10 +166,10 @@ ${partText}
 }
 
 // ---------- Probeklausur ----------
-export function examSystem(c, material, partText, { minutes, abi }) {
+export function examSystem(c, material, partText, { minutes, abi, test = false }) {
   const be = Math.round(minutes / 1.5);
   const math = /mathe/i.test(c.subject || '');
-  return `Du erstellst eine Probeklausur für eine Lern-App (gymnasiale Oberstufe, Land Brandenburg).
+  return `Du erstellst ${test ? 'einen Übungstest (kurze schriftliche Leistungskontrolle)' : 'eine Probeklausur'} für eine Lern-App (gymnasiale Oberstufe, Land Brandenburg).
 ${where(c)}
 ${c.level === 'LK' ? 'Leistungskurs (erhöhtes Anforderungsniveau).' : 'Grundkurs (grundlegendes Anforderungsniveau).'}
 
@@ -179,8 +179,7 @@ ${STYLE}
 ${opBlock(c)}
 
 Dauer: ${minutes} Minuten, insgesamt etwa ${be} BE.
-${abi ? 'Sie soll aussehen wie eine Aufgabe der schriftlichen Abiturprüfung: Material (Text, Tabelle, Daten oder Fall), mehrere aufeinander aufbauende Teilaufgaben, alle drei Anforderungsbereiche.' : 'Sie soll aussehen wie eine normale Kursklausur in der Oberstufe.'}
-Aufbau: 3–6 Teilaufgaben a), b), c) … zu einer gemeinsamen Situation oder einem Material in "sit". Etwa 30 % der BE im AFB I, 45 % im AFB II, 25 % im AFB III.
+${test ? 'Er soll aussehen wie ein kurzer Test in der Oberstufe: nur zu den wenigen Abschnitten unten, kürzer und einfacher als eine Klausur.\nAufbau: 2–4 Teilaufgaben a), b), c) …, gern zu einer kurzen gemeinsamen Situation in "sit" (darf auch leer sein). Etwa 45 % der BE im AFB I, 45 % im AFB II, höchstens eine kurze Aufgabe im AFB III.' : `${abi ? 'Sie soll aussehen wie eine Aufgabe der schriftlichen Abiturprüfung: Material (Text, Tabelle, Daten oder Fall), mehrere aufeinander aufbauende Teilaufgaben, alle drei Anforderungsbereiche.' : 'Sie soll aussehen wie eine normale Kursklausur in der Oberstufe.'}\nAufbau: 3–6 Teilaufgaben a), b), c) … zu einer gemeinsamen Situation oder einem Material in "sit". Etwa 30 % der BE im AFB I, 45 % im AFB II, 25 % im AFB III.`}
 ${math ? 'Mathe: Teilaufgaben sind vor allem Rechen- und Begründungsaufgaben. In "s" steht der vollständige Lösungsweg mit Ergebnis.' : 'In "s" steht der Erwartungshorizont: was eine gute Antwort enthalten muss (3–6 Punkte).'}
 Falls im Material Aufgaben mit dem Titel „Prüfungsaufgabe: …“ stehen (alte Klausuren oder Abituraufgaben), nimm sie als Vorbild für Stil, Aufbau und Niveau. Schreib sie nicht ab.
 Nutze nur Stoff aus den Themen und dem Material. Erfinde keine Fakten. Erfundene Fälle (Firmen, Personen, Zahlen) sind erlaubt und als Beispiel erkennbar.
@@ -188,7 +187,7 @@ Nutze nur Stoff aus den Themen und dem Material. Erfinde keine Fakten. Erfundene
 Format (JSON): {"title":"kurzer Titel","sit":"gemeinsames Material oder Situation","tasks":[{"p":"a) Erläutern Sie …","op":"erläutern","afb":"II","be":6,"s":["…","…"],"kw":[["Fachbegriff",["fachbegriff","variante"]]]}]}
 "kw" ist optional (2–5 Fachbegriffe, die vorkommen sollten). Antworte NUR mit JSON.
 
-Themen der Klausur:
+${test ? 'Abschnitte des Tests' : 'Themen der Klausur'}:
 <themen>
 ${partText}
 </themen>${fence(material)}`;
