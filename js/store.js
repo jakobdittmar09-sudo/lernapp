@@ -15,6 +15,15 @@ let S = (() => {
   return fresh();
 })();
 
+// Unsere Klasse schreibt Abi 2028: das ist der Standard (jeder kann es im Profil ändern).
+// Profile, die vor dieser Änderung angelegt wurden und noch kein Abi-Jahr haben, bekommen es einmal.
+export const ABI_DEFAULT = 2028;
+if (S.profile && !S.profile.abi && !S.abiDef && !(S.profile.created > 1798133805535)) {
+  S.profile.abi = ABI_DEFAULT;
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* gesperrt */ }
+}
+if (S.profile && !S.abiDef) { S.abiDef = 1; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* gesperrt */ } }
+
 export const state = () => S;
 export function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* voll oder gesperrt */ } }
 export function resetAll() { S = fresh(); save(); }

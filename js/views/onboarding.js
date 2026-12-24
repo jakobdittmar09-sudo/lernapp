@@ -1,6 +1,6 @@
 // Einrichtung beim ersten Start (und später zum Ändern): Spitzname, Lerntyp, Fächer, Kurs pro Fach
 import { subjects, courses, addSubject, addCourse, colorVar, subject, subjEmoji } from '../data.js';
-import { state, setProfile } from '../store.js';
+import { state, setProfile, ABI_DEFAULT } from '../store.js';
 import { esc, toast } from '../ui.js';
 import { hello, login, hasKey } from '../api.js';
 import { ltState, ltHtml, ltClick, ltInput, ltValue } from './learntype.js';
@@ -9,7 +9,7 @@ import { installHtml } from '../install.js';
 export async function onboarding(app) {
   const p = state().profile;
   const srv = (await hello()).ok; // Server erreichbar? Dann gleich nach dem Klassen-Passwort fragen
-  const d = { nick: p?.nick || '', subjects: [...(p?.subjects || [])], courses: { ...(p?.courses || {}) }, abi: p?.abi || null };
+  const d = { nick: p?.nick || '', subjects: [...(p?.subjects || [])], courses: { ...(p?.courses || {}) }, abi: p ? (p.abi || null) : ABI_DEFAULT };
   const lt = ltState(p?.learn);
   const y0 = new Date().getFullYear();
   let step = 0;
