@@ -100,10 +100,10 @@ function pathView(t, s) {
     ${cardsN ? `<a class="qa" href="#/thema/${t.id}/karten"><span aria-hidden="true">🗂️</span><b>Karteikarten</b><small>alle ${cardsN} gemischt</small></a>` : ''}
     <a class="qa" href="#/thema/${t.id}/spiele"><span aria-hidden="true">🎮</span><b>Spiele</b><small>mit dem ganzen Thema</small></a>
     ${wrongN ? `<a class="qa" href="#/thema/${t.id}/fehler"><span aria-hidden="true">🔁</span><b>Fehler wiederholen</b><small>${wrongN} Aufgabe${wrongN > 1 ? 'n' : ''}</small></a>` : ''}
-    <button type="button" class="qa needs-srv" data-act="upload"><span aria-hidden="true">📄</span><b>Material ergänzen</b><small>neue Aufgaben für alle</small></button>
   </div>
   ${t.remote ? `<p class="muted small" style="margin:-4px 0 14px">Von ${esc(t.author || 'jemandem')} aus deinem Kurs mit der KI erstellt${t.created ? ' am ' + new Date(t.created).toLocaleDateString('de-DE') : ''}. Die KI kann sich irren: Vergleiche mit deinem Material.${t.mine ? ` <button type="button" class="linkbtn" data-act="tdel">Thema löschen</button>` : ''}</p>` : ''}
-  <h2 class="subtitle">Dein Lernpfad</h2><ol class="path">`;
+  <h2 class="subtitle">Dein Lernpfad</h2>
+  <p class="howto"><b>So geht's:</b> Abschnitt antippen → 🎬 Video ansehen → Merke und Beispiel lesen → üben.</p><ol class="path">`;
   let nextMarked = false;
   t.parts.forEach((p, i) => {
     const pp = progressOf([p]);
@@ -112,13 +112,15 @@ function pathView(t, s) {
     const m = mastery(p.pk), lv = level(m);
     let cls = complete ? 'done' : '';
     if (!complete && !nextMarked) { cls = 'now'; nextMarked = true; }
-    const info = [p.tasks.length ? `${doneT}/${p.tasks.length} Aufgaben` : '', p.cards.length ? `${p.cards.length} Karten` : ''].filter(Boolean).join(' · ');
+    const info = ['🎬 Video', p.tasks.length ? `${doneT}/${p.tasks.length} Aufgaben` : '', p.cards.length ? `${p.cards.length} Karten` : ''].filter(Boolean).join(' · ');
     const ex = p.extra;
     const exTag = ex ? `<span class="tag extra" title="Aus Material, das ${esc(ex.author || 'jemand')} am ${new Date(ex.created).toLocaleDateString('de-DE')} hochgeladen hat">➕ ${isNew(ex.created) ? 'neu' : 'ergänzt'} von ${esc(ex.author || 'der Klasse')}</span>` : '';
     h += `<li class="step ${cls}${ex ? ' extra' : ''}"><span class="node" aria-hidden="true">${complete ? '✓' : i + 1}</span>
-      <div class="step-b"><a class="step-t" href="#/thema/${t.id}/lernen/${p.id}">${esc(p.title)}</a>
-        <div class="step-m">${cls === 'now' ? '<span class="tag now">jetzt dran</span>' : ''}${exTag}${m != null && lv.id !== 'neu' ? `<span class="tag ${lv.id}">${lv.label}</span>` : ''}<span>${info}</span>${ex && ex.mine ? ` <button type="button" class="linkbtn small" data-act="xdel" data-id="${esc(ex.id)}">löschen</button>` : ''}</div>
-        <div class="step-a"><a class="b sm${cls === 'now' ? ' pri' : ''}" href="#/thema/${t.id}/lernen/${p.id}">Lernen</a>${p.tasks.length ? `<a class="b sm" href="#/thema/${t.id}/aufgaben/${p.id}">Aufgaben</a>` : ''}${p.cards.length ? `<a class="b sm" href="#/thema/${t.id}/karten/${p.id}">Karten</a>` : ''}${p.tasks.length || p.cards.length ? `<a class="b sm" href="#/thema/${t.id}/spiele/${p.id}">Spielen</a>` : ''}</div>
+      <div class="step-b"><a class="step-link" href="#/thema/${t.id}/lernen/${p.id}">
+        <span class="step-t">${esc(p.title)}</span>
+        <span class="step-m">${cls === 'now' ? '<span class="tag now">jetzt dran</span>' : ''}${exTag}${m != null && lv.id !== 'neu' ? `<span class="tag ${lv.id}">${lv.label}</span>` : ''}<span>${info}</span></span>
+        ${cls === 'now' ? '<span class="b sm pri step-go">Los geht\'s ▶</span>' : '<span class="step-arr" aria-hidden="true">›</span>'}</a>
+        ${ex && ex.mine ? `<button type="button" class="linkbtn small" data-act="xdel" data-id="${esc(ex.id)}">Ergänzung löschen</button>` : ''}
       </div></li>`;
   });
   h += '</ol>';
@@ -163,22 +165,9 @@ function aiButtons(lt) {
   const mine = lt.flatMap(id => LT_AI[id] || []);
   const base = [['ai-easy', 'Einfacher erklären'], ['ai-ex', 'Anderes Beispiel'], ['ai-quiz', 'Frag mich ab'], ['ai-teach', '💬 Ich erkläre es dir']];
   const seen = new Set();
-  return [...mine.map(x => [...x, true]), ...base].filter(([a]) => !seen.has(a) && seen.add(a))
-    .map(([a, l, own]) => `<button type="button" class="b${own ? ' ltb' : ''}" data-act="${a}">${l}</button>`).join('');
-}
-// Leiste oben: was zum Lerntyp passt
-function ltBar(t, part, lt) {
-  if (!lt.length) return '';
-  const it = [];
-  if (lt.includes('auditiv') && canSpeak() && (part.merke.length || part.beispiel)) it.push(['<button type="button" class="b sm" data-speak="all">🔊 Abschnitt vorlesen</button>', 0]);
-  if (lt.includes('visuell')) it.push(['<button type="button" class="b sm needs-ai" data-act="ai-map">🗺️ Übersicht von der KI</button>', 1]);
-  if (lt.includes('haptisch')) {
-    if (part.tasks.length) it.push([`<a class="b sm" href="#/thema/${t.id}/aufgaben/${part.id}">✋ Direkt ausprobieren</a>`, 0]);
-    if (part.tasks.length || part.cards.length) it.push([`<a class="b sm" href="#/thema/${t.id}/spiele/${part.id}">🎮 Spielen</a>`, 0]);
-  }
-  if (lt.includes('kommunikativ')) it.push(['<button type="button" class="b sm needs-ai" data-act="ai-teach">💬 Ich erkläre es der KI</button>', 1]);
-  if (!it.length) return '';
-  return `<div class="ltbar${it.every(x => x[1]) ? ' needs-ai' : ''}"><span class="ltbar-l">Für dich als ${esc(typeNames(lt))}:</span>${it.map(x => x[0]).join('')}</div>`;
+  const all = [...mine.map(x => [...x, true]), ...base].filter(([a]) => !seen.has(a) && seen.add(a))
+    .map(([a, l, own]) => `<button type="button" class="b${own ? ' ltb' : ''}" data-act="${a}">${l}</button>`);
+  return `<div class="row">${all.slice(0, 3).join('')}</div>${all.length > 3 ? `<details class="aimore"><summary>Mehr Möglichkeiten</summary><div class="row">${all.slice(3).join('')}</div></details>` : ''}`;
 }
 // Vorlesen: Merke, Beispiel oder beides
 function speakText(part, what) {
@@ -193,50 +182,54 @@ function handleSpeak(e, part) {
   return true;
 }
 
-// Erklärvideos ganz oben: erst das Video, dann Merke und Beispiel
+// Erklärvideo ganz oben: Es wird von selbst gesucht, man muss nichts antippen.
+// Schon gesuchte Videos kommen aus dem Speicher des Servers (kostet nichts), neue Suchen zählen zum Tageslimit.
 function videoTop(t, part) {
   // Fach + Thema + Abschnitt, damit auch Abschnitte wie „Falldaten Athos AG“ passende Videos finden
   const tt = part.title.toLowerCase().includes(t.title.toLowerCase()) ? '' : t.title;
   const q = `${s0(t)} ${tt} ${part.title}`.replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 110);
   const has = part.videos && part.videos.length;
-  return `<section class="sec vsearch vtop" data-q="${esc(q)}"><h3>🎬 Erklärvideo</h3>
-    ${has ? vidList(part.videos) : '<p class="muted small vhint" style="margin:0">Von bekannten Lern-Kanälen wie simpleclub, MathemaTrick, Daniel Jung oder MrWissen2go.</p>'}
-    <div class="vres"></div>
-    <div class="row"><button type="button" class="b ${has ? '' : 'pri '}needs-yt" data-act="vsearch" data-q="${esc(q)}">${has ? 'Weitere Videos suchen' : '▶ Passende Videos suchen'}</button><a class="b ghost" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">Selbst auf YouTube suchen ↗</a></div></section>`;
+  const yt = `<a class="b ghost sm" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">Auf YouTube suchen ↗</a>`;
+  const wait = hasKey() ? '<p class="muted small vwait" style="margin:0"><span class="spin" aria-hidden="true"></span> Suche passende Videos …</p>'
+    : '<p class="muted small" style="margin:0">Mit dem Klassen-Passwort erscheinen hier Videos von simpleclub, Daniel Jung & Co.</p>';
+  return `<section class="sec vsearch vtop" data-q="${esc(q)}"><h3>🎬 Erst das Video</h3>
+    ${has ? vidList(part.videos) : ''}<div class="vres">${has ? '' : wait}</div>
+    <div class="row vlinks">${has ? `<button type="button" class="b sm needs-yt" data-act="vsearch" data-q="${esc(q)}">Weitere Videos suchen</button>` : ''}${yt}${hasKey() ? '' : '<button type="button" class="b sm" data-act="vkey">Passwort eingeben</button>'}</div></section>`;
 }
-// Wurden zu diesem Abschnitt schon Videos gesucht? Dann gleich zeigen (kostet keine Suche)
-async function cachedVideos(app) {
+async function loadVideos(app) {
   const sec = app.querySelector('.vtop');
-  const b = document.body.classList;
-  if (!sec || !hasKey() || (b.contains('srv-on') && !b.contains('yt-on'))) return;
+  if (!sec || !hasKey() || !sec.querySelector('.vwait')) return;
+  const box = sec.querySelector('.vres'), q = encodeURIComponent(sec.dataset.q);
   try {
-    const d = await api('/api/youtube?cached=1&q=' + encodeURIComponent(sec.dataset.q));
-    if (!d.videos || !d.videos.length || !sec.isConnected) return;
-    sec.querySelector('.vres').innerHTML = vidList(d.videos);
-    sec.querySelector('.vhint')?.remove();
-    sec.querySelector('[data-act="vsearch"]')?.remove();
-  } catch { /* still: dann bleibt der Knopf */ }
+    let d = await api('/api/youtube?cached=1&q=' + q);
+    if (d.videos == null) d = await api('/api/youtube?q=' + q); // noch nie gesucht: jetzt suchen
+    if (!sec.isConnected) return;
+    box.innerHTML = d.videos.length ? vidList(d.videos) : '<p class="muted small" style="margin:0">Bei den bekannten Lern-Kanälen gab es dazu nichts Passendes. Such direkt auf YouTube.</p>';
+  } catch (er) {
+    if (sec.isConnected) box.innerHTML = `<p class="muted small" style="margin:0">Videos gerade nicht verfügbar${er?.message ? ': ' + esc(er.message) : '.'} Such direkt auf YouTube.</p>`;
+  }
 }
 
 function learnMode(t, part) {
   const eb = easyBanner(t, part, 'lernen');
   const lt = learnTypes();
-  let b = partHead(part) + videoTop(t, part) + eb.html + ltBar(t, part, lt);
+  let b = videoTop(t, part) + partHead(part) + eb.html;
+  // Hört gern zu (Lerntyp „auditiv“): den ganzen Abschnitt vorlesen lassen
+  if (lt.includes('auditiv') && canSpeak() && (part.merke.length || part.beispiel)) b += '<div class="row" style="margin:0 0 12px"><button type="button" class="b sm" data-speak="all">🔊 Abschnitt vorlesen</button></div>';
   if (part.html) b += part.html;
   const merke = merkeHtml(part.merke).replace('<h3>Merke</h3>', `<h3>Merke ${spkBtn('merke', 'Merke vorlesen')}</h3>`);
   const viz = part.visuals.map(v => renderViz(v)).join('');
   b += lt.includes('visuell') ? viz + merke : merke + viz; // visuell: erst die Grafik, dann der Text
   // haptisch: Beispiel Schritt für Schritt selbst aufdecken
   b += beispielHtml(part.beispiel, eb.easy || lt.includes('haptisch')).replace('<h3>Beispiel</h3>', `<h3>Beispiel ${spkBtn('bsp', 'Beispiel vorlesen')}</h3>`);
-  b += `<section class="sec aibox needs-ai"><h3>🤖 Noch nicht ganz klar?</h3><p class="muted small" style="margin:0">Die KI erklärt dir den Abschnitt anders${lt.length ? ', passend zu deinem Lerntyp' : ', mit Beispielen aus dem Alltag'}. Sie kennt auch das Material, das dein Kurs hochgeladen hat.</p>
-    <div class="row">${aiButtons(lt)}</div></section>`;
   const acts = [];
-  if (part.cards.length) acts.push(`<a class="b" href="#/thema/${t.id}/karten/${part.id}">${part.cards.length} Karteikarten</a>`);
-  if (part.tasks.length) acts.push(`<a class="b pri" href="#/thema/${t.id}/aufgaben/${part.id}">${part.tasks.length} Aufgaben üben</a>`);
-  if (part.tasks.length || part.cards.length) acts.push(`<a class="b" href="#/thema/${t.id}/spiele/${part.id}">Spielen</a>`);
-  if (acts.length) b += `<div class="row">${acts.join('')}</div>`;
+  if (part.tasks.length) acts.push(`<a class="b pri" href="#/thema/${t.id}/aufgaben/${part.id}">✏️ ${part.tasks.length} Aufgaben</a>`);
+  if (part.cards.length) acts.push(`<a class="b" href="#/thema/${t.id}/karten/${part.id}">🗂️ ${part.cards.length} Karteikarten</a>`);
+  if (part.tasks.length || part.cards.length) acts.push(`<a class="b" href="#/thema/${t.id}/spiele/${part.id}">🎮 Spielen</a>`);
+  if (acts.length) b += `<section class="sec practice"><h3>Jetzt üben</h3><div class="row">${acts.join('')}</div></section>`;
+  b += `<section class="sec aibox needs-ai"><h3>🤖 Noch nicht ganz klar?</h3>${aiButtons(lt)}</section>`;
   b += pager(t, part, 'lernen');
-  return { body: b, handler: e => handleSpeak(e, part) || handleBeispiel(e) || handleVideo(e) || handleAi(e) || videoSearch(e), after: cachedVideos };
+  return { body: b, handler: e => handleSpeak(e, part) || handleBeispiel(e) || handleVideo(e) || handleAi(e) || videoSearch(e) || videoKey(e), after: loadVideos };
 }
 
 // Fachname für die Videosuche (z. B. „Bio“ statt Kursname)
@@ -261,7 +254,14 @@ function handleAi(e) {
   return true;
 }
 
-// Videos suchen (nur bekannte Lern-Kanäle, das prüft der Server)
+// Ohne Klassen-Passwort: eingeben, dann Seite neu zeichnen (dann kommen die Videos)
+function videoKey(e) {
+  if (!e.target.closest('[data-act="vkey"]')) return false;
+  ensureKey().then(ok => { if (ok) window.dispatchEvent(new HashChangeEvent('hashchange')); });
+  return true;
+}
+
+// Weitere Videos suchen (nur bekannte Lern-Kanäle, das prüft der Server)
 function videoSearch(e) {
   const btn = e.target.closest('[data-act="vsearch"]');
   if (!btn) return false;

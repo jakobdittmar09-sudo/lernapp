@@ -739,3 +739,24 @@ textarea.lt-note{max-width:640px;min-height:84px;resize:vertical;font-family:inh
 .brand{white-space:nowrap}
 /* Sehr schmale Handys: mit Pfeil nur das Logo zeigen, damit nichts umbricht */
 @media (max-width:360px){.hback:not([hidden]) ~ .brand{font-size:0;gap:0}}
+
+/* ---------- Lernpfad: ein Abschnitt = eine Karte zum Antippen ---------- */
+.howto{font-size:14.5px;color:var(--mut);margin:-4px 0 14px}
+.howto b{color:var(--ink)}
+.step-link{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;text-decoration:none;color:inherit}
+.step-link .step-t,.step-link .step-m{grid-column:1}
+.step-link .step-go,.step-link .step-arr{grid-column:2;grid-row:1/3}
+.step-arr{font-size:26px;color:var(--mut);line-height:1}
+.step-link:hover .step-t{color:var(--c)}
+.step-b:has(.step-link:hover){border-color:var(--c)}
+.step-b .linkbtn{margin-top:6px}
+@media (max-width:420px){.step-link .step-go{grid-column:1;grid-row:auto;justify-self:start;margin-top:10px}}
+
+/* ---------- Lernseite: Video zuerst, Üben, KI-Hilfe ---------- */
+.sec.vtop h3{font-size:18px}
+.sec.vtop .vres:empty{display:none}
+.vlinks{margin-top:10px}
+.sec.practice{border-color:color-mix(in srgb,var(--c,var(--acc)) 35%,var(--line))}
+.aimore{margin-top:8px}
+.aimore summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--acc);padding:4px 0}
+.aimore .row{margin-top:6px}

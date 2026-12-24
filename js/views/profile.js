@@ -5,6 +5,7 @@ import { esc, toast, ask } from '../ui.js';
 import { ensureKey, hasKey, hello } from '../api.js';
 import { abiLine, abiInfoUrl } from '../abi.js';
 import { learnProfile, typeOf } from '../learn.js';
+import { installHtml } from '../install.js';
 
 function learnPanel() {
   const l = learnProfile(), ts = (l?.types || []).map(typeOf).filter(Boolean);
@@ -20,7 +21,7 @@ export async function profileView(app) {
   const srvLine = !h.ok ? 'Der Server ist gerade nicht erreichbar. Alles Eingebaute funktioniert trotzdem.'
     : hasKey() ? `✅ Freigeschaltet: KI${h.ai ? '' : ' (noch nicht eingerichtet)'}, Themen der Klasse${h.youtube ? ', Videosuche' : ''} und Bestenliste der Klasse.`
       : 'Noch nicht freigeschaltet. Mit dem Klassen-Passwort bekommst du die KI, die Themen deiner Klasse und die gemeinsame Bestenliste.';
-  app.innerHTML = `<div class="pagehead"><h1>Profil</h1><p>Spitzname: <b>${esc(p.nick)}</b></p></div>
+  app.innerHTML = `<div class="pagehead"><h1>Profil</h1><p>Spitzname: <b>${esc(p.nick)}</b></p></div>${installHtml()}
   <section class="panel"><h3>🔑 Klasse</h3><p class="muted">${srvLine}</p>
     ${h.ok ? `<div class="row"><button class="b${hasKey() ? '' : ' pri'}" data-act="key">${hasKey() ? 'Anderes Passwort eingeben' : 'Klassen-Passwort eingeben'}</button></div>` : ''}</section>
   ${learnPanel()}

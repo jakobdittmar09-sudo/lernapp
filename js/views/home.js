@@ -104,8 +104,7 @@ export async function home(app) {
   if (!p.learn && !S.ltHintOff) h += `<section class="panel lthint"><span class="lt-emo" aria-hidden="true">🧠</span><div><b>Neu: Wie lernst du am besten?</b>
     <p class="muted small" style="margin:2px 0 0">Visuell, durch Hören, durch Tun oder durch Reden? Dann passen sich Erklärungen und KI-Aufgaben an dich an. Dauert 1 Minute.</p>
     <div class="row" style="margin-top:8px"><a class="b sm pri" href="#/lerntyp/start">Lerntyp festlegen</a><button type="button" class="b sm ghost" data-act="lthide">Nicht jetzt</button></div></div></section>`;
-  // ---------- Als App auf den Home-Bildschirm (nur Handy im Browser) ----------
-  else if (!S.installHintOff) h += installHtml({ closable: true });
+  // (Wie man die App auf den Home-Bildschirm holt, steht jetzt in der Einrichtung und im Profil)
 
   // ---------- Fächer ----------
   const withT = [], without = [];
