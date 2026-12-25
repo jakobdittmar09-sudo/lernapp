@@ -1,31 +1,26 @@
-// Serien-Meilensteine: kurze, ruhige Feier, wenn die Serie (Tage am Stück mit Tagesziel) eine Marke erreicht.
+// Serien-Meilensteine: kurze, ruhige Feier, wenn die Serie (Lerntage mit geschafftem Tagesziel) eine Marke erreicht.
 // Nervt nicht: höchstens einmal pro Marke und Serie, ca. 3 Sekunden, kein Ton, blockiert nichts, antippen schließt,
-// nie mitten in einer Probeklausur (dann kommt sie danach).
-import { state, save } from './store.js';
+// nie mitten in einer Probeklausur (dann kommt sie danach). Im Profil abschaltbar.
+import { state, save, streakInfo, pref } from './store.js';
 
 export const MILESTONES = [3, 7, 14, 30, 50, 100, 150, 200, 250, 300, 365, 500, 730, 1000];
 const TXT = {
-  3: ['3 Tage am Stück!', 'Der Anfang ist gemacht.'],
-  7: ['Eine Woche am Stück!', '7 Tage durchgezogen. Stark!'],
-  14: ['Zwei Wochen am Stück!', 'Das wird zur Gewohnheit.'],
-  30: ['30 Tage am Stück!', 'Ein ganzer Monat. Respekt!'],
-  50: ['50 Tage am Stück!', 'Halbe Hundert. Läuft bei dir.'],
-  100: ['100 Tage am Stück!', 'Dreistellig. Legendär!'],
-  365: ['Ein ganzes Jahr!', '365 Tage am Stück. Unglaublich.'],
-  730: ['Zwei Jahre am Stück!', 'Ohne Worte. 🏆'],
-  1000: ['1000 Tage am Stück!', 'Absolute Spitze. 🏆']
+  3: ['3 Lerntage geschafft!', 'Der Anfang ist gemacht.'],
+  7: ['7 Lerntage geschafft!', 'Du bist richtig drin. Stark!'],
+  14: ['14 Lerntage geschafft!', 'Das wird zur Gewohnheit.'],
+  30: ['30 Lerntage geschafft!', 'Respekt!'],
+  50: ['50 Lerntage geschafft!', 'Halbe Hundert. Läuft bei dir.'],
+  100: ['100 Lerntage geschafft!', 'Dreistellig. Legendär!'],
+  365: ['365 Lerntage geschafft!', 'Unglaublich.'],
+  730: ['730 Lerntage geschafft!', 'Ohne Worte. 🏆'],
+  1000: ['1000 Lerntage geschafft!', 'Absolute Spitze. 🏆']
 };
-const dk = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-// Erster Tag der laufenden Serie (heute zählt mit, weil die Feier erst beim Erreichen des Tagesziels kommt)
-const runStart = s => { const d = new Date(); d.setDate(d.getDate() - (s - 1)); return dk(d); };
 const inProbe = () => /\/probe$/.test(location.hash);
-
-export const nextMilestone = s => MILESTONES.find(m => m > s) || null;
 
 // Gibt true zurück, wenn gefeiert wird (oder die Feier für nach der Probeklausur gemerkt ist)
 export function celebrateStreak(s) {
-  if (!MILESTONES.includes(s)) return false;
-  const S = state(), start = runStart(s);
+  if (!MILESTONES.includes(s) || !pref('streak') || !pref('fx')) return false;
+  const S = state(), start = streakInfo().start; // erster Tag der laufenden Serie
   if (!S.ms || S.ms.start !== start) S.ms = { start, shown: [] }; // neue Serie → Marken gelten wieder
   if (S.ms.shown.includes(s)) return false;
   S.ms.shown.push(s);
@@ -45,7 +40,7 @@ export function flushPendingMilestone() {
 
 export function show(s) {
   document.querySelector('.msfx')?.remove();
-  const [title, sub] = TXT[s] || [`${s} Tage am Stück!`, 'Weiter so!'];
+  const [title, sub] = TXT[s] || [`${s} Lerntage geschafft!`, 'Weiter so!'];
   const el = document.createElement('div');
   el.className = 'msfx' + (s >= 100 ? ' gold' : s >= 30 ? ' big' : '');
   el.setAttribute('role', 'status');

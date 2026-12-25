@@ -15,7 +15,7 @@ const LT_CHIP = {
   kommunikativ: 'Ich erkläre dir den Abschnitt in eigenen Worten. Stell mir danach Rückfragen.'
 };
 
-let ctx = null, lastLabel = null, busy = false;
+let ctx = null, lastLabel = null, busy = false, stopper = null;
 let task = null;   // Aufgabe, an der gerade gearbeitet wird (Text, eigene Antwort, Tipps …)
 let locked = '';   // z. B. während der Probeklausur: Chat gesperrt bis zur Abgabe
 const msgs = []; // { role: 'user' | 'assistant', content }
@@ -49,6 +49,7 @@ export function initChat() {
   panel.addEventListener('click', e => {
     const a = e.target.closest('[data-chat]');
     if (a?.dataset.chat === 'close') toggle(false);
+    else if (a?.dataset.chat === 'stop') stopper?.abort();
     else if (a?.dataset.chat === 'new') { msgs.length = 0; lastLabel = null; list.innerHTML = ''; drawEmpty(); }
     else if (a?.dataset.chat === 'retry') { const q = a.dataset.q; a.closest('.cm')?.remove(); send(q); }
     const q = e.target.closest('[data-q]');
@@ -142,7 +143,8 @@ async function send(text) {
   msgs.push({ role: 'user', content: text });
   bubble('user', `<p>${esc(text)}</p>`);
   busy = true;
-  const wait = bubble('assistant wait', '<span class="dots" aria-label="Die KI schreibt"><i></i><i></i><i></i></span>');
+  const wait = bubble('assistant wait', '<span class="dots" aria-label="Die KI schreibt"><i></i><i></i><i></i></span>', '<button type="button" class="linkbtn" data-chat="stop">Abbrechen</button>');
+  stopper = new AbortController();
   try {
     const d = await api('/api/chat', {
       ctx: { course: ctx?.course, subject: ctx?.subject, level: ctx?.level, courseName: ctx?.courseName, topic: ctx?.topic, topicId: ctx?.topicId, part: ctx?.part },
@@ -150,7 +152,7 @@ async function send(text) {
       task: taskPayload(),
       learn: learnPayload(),
       messages: msgs.slice(-12)
-    });
+    }, { signal: stopper.signal });
     wait.remove();
     msgs.push({ role: 'assistant', content: d.answer });
     const src = d.sources?.length ? `<p class="src">📄 Aus eurem Material: ${d.sources.map(esc).join(', ')}</p>` : '';

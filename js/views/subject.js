@@ -13,7 +13,7 @@ async function showKnowledge(box, s, c, upBtn) {
   try { d = await api('/api/materials?course=' + encodeURIComponent(c.id), null, { timeout: 8000 }); } catch (e) { return; }
   if (!d?.count || !box.isConnected) return;
   const n = d.count, names = d.items.map(x => String(x.title || '').replace(/^.*›\s*/, '').trim()).filter(Boolean);
-  box.innerHTML = `<span class="emo big" aria-hidden="true">🧠</span><h3>Die KI kennt schon ${n} ${n === 1 ? 'Datei' : 'Dateien'} aus eurem Unterricht</h3>
+  box.innerHTML = `<span class="emo big" aria-hidden="true">🧠</span><h2 class="t3">Die KI kennt schon ${n} ${n === 1 ? 'Datei' : 'Dateien'} aus eurem Unterricht</h2>
     <p class="muted">Fertige Themen mit Lernpfad, Karteikarten und Spielen gibt es in ${esc(c.name)} noch nicht. Im Chat kannst du die KI aber schon zu eurem Stoff fragen, sie antwortet mit eurem Material.</p>
     <div class="row" style="justify-content:center"><button type="button" class="b pri" data-act="askai">🤖 KI zum Stoff fragen</button>${upBtn.replace(' pri', '')}</div>
     <details class="kfiles"><summary>Welche Dateien?</summary><ul>${names.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`;
@@ -42,7 +42,7 @@ export async function subjectView(app, sid) {
 
   const lock = missing ? `<p class="note">${missing === 1 ? 'Ein Thema deiner Klasse' : missing + ' Themen deiner Klasse'} ${state().key ? 'konnte gerade nicht geladen werden. Bist du online?' : 'siehst du erst mit dem Klassen-Passwort.'}${state().key ? '' : ' <button type="button" class="linkbtn" data-act="key">Passwort eingeben</button>'}</p>` : '';
   if (!ts.length) {
-    h += `<div class="panel emptyst" id="emptyst"><span class="emo big" aria-hidden="true">📭</span><h3>Noch keine Themen in ${esc(c?.name || s.name)}</h3>
+    h += `<div class="panel emptyst" id="emptyst"><span class="emo big" aria-hidden="true">📭</span><h2 class="t3">Noch keine Themen in ${esc(c?.name || s.name)}</h2>
     <p class="muted">Lade Material aus dem Unterricht hoch (Arbeitsblatt, Foto, PDF). Die KI macht daraus ein Thema mit Merke, Karteikarten, Aufgaben und Spielen, für alle im Kurs.</p>
     <div class="row" style="justify-content:center">${upBtn}</div>${lock}</div>`;
   } else {

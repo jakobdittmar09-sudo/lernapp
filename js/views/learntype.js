@@ -11,7 +11,7 @@ export function ltHtml(st) {
     const q = st.quiz, [qt, opts] = QUIZ[q.i], sel = q.ans[q.i] || [], last = q.i === QUIZ.length - 1;
     return `<section class="panel ltq" aria-live="polite"><div class="crumbs">Frage ${q.i + 1} von ${QUIZ.length}</div>
       <div class="steps-ind" aria-hidden="true">${QUIZ.map((_, i) => `<i class="${i <= q.i ? 'on' : ''}"></i>`).join('')}</div>
-      <h3>${esc(qt)}</h3><p class="muted small" style="margin:-6px 0 10px">Du kannst auch mehrere antippen.</p>
+      <h2 class="t3">${esc(qt)}</h2><p class="muted small" style="margin:-6px 0 10px">Du kannst auch mehrere antippen.</p>
       <div class="ltq-opts">${q.ord[q.i].map(j => `<button type="button" class="ltq-o" data-qa="${j}" aria-pressed="${sel.includes(j)}"><span class="ltq-box" aria-hidden="true">${sel.includes(j) ? '✓' : ''}</span><span>${esc(opts[j])}</span></button>`).join('')}</div>
       <div class="row ltq-nav"><button type="button" class="b sm" data-lt="qback">← Zurück</button><button type="button" class="b sm ghost" data-lt="qcancel">Test abbrechen</button>
         <button type="button" class="b pri ltq-next" data-lt="qnext" ${sel.length ? '' : 'disabled'}>${last ? 'Ergebnis zeigen' : 'Weiter →'}</button></div></section>`;
@@ -19,13 +19,13 @@ export function ltHtml(st) {
   let h = '';
   if (st.result) {
     const max = Math.max(1, ...st.result.pts);
-    h += `<section class="panel ltres"><h3>Dein Test-Ergebnis</h3>${TYPES.map((t, i) => `<div class="ltbar-row"><span>${t.emo} ${esc(t.name)}</span><i style="--w:${Math.round(st.result.pts[i] / max * 100)}%"></i><b>${st.result.pts[i]}</b></div>`).join('')}
+    h += `<section class="panel ltres"><h2 class="t3">Dein Test-Ergebnis</h2>${TYPES.map((t, i) => `<div class="ltbar-row"><span>${t.emo} ${esc(t.name)}</span><i style="--w:${Math.round(st.result.pts[i] / max * 100)}%"></i><b>${st.result.pts[i]}</b></div>`).join('')}
       <p class="muted small" style="margin:8px 0 0">${st.result.top.length ? `Vorschlag: <b>${esc(st.result.top.map(id => typeOf(id).name).join(' und '))}</b>. Ist unten schon ausgewählt, du kannst es ändern.` : 'Kein klares Ergebnis. Wähl unten einfach aus, was zu dir passt.'}</p></section>`;
   }
   h += `<div class="lt-grid">${TYPES.map(t => `<button type="button" class="ltcard" data-lt-type="${t.id}" aria-pressed="${st.types.includes(t.id)}">
       <span class="lt-emo" aria-hidden="true">${t.emo}</span><span class="lt-b"><b>${esc(t.name)}</b><span class="lt-s">${esc(t.short)}</span><small>${esc(t.desc)}</small></span></button>`).join('')}</div>
     <div class="row" style="margin-top:10px"><button type="button" class="b${st.result ? ' sm' : ''}" data-lt="quiz">🤔 ${st.result ? 'Test nochmal machen' : 'Weiß ich nicht: kurzer Test (6 Fragen)'}</button></div>`;
-  if (st.types.length) h += `<section class="sec ltapp"><h3>So passt sich die App an</h3><ul>${st.types.map(id => { const t = typeOf(id); return `<li><b>${t.emo} ${esc(t.name)}:</b> ${esc(t.app)}</li>`; }).join('')}</ul></section>`;
+  if (st.types.length) h += `<section class="sec ltapp"><h2 class="t3">So passt sich die App an</h2><ul>${st.types.map(id => { const t = typeOf(id); return `<li><b>${t.emo} ${esc(t.name)}:</b> ${esc(t.app)}</li>`; }).join('')}</ul></section>`;
   h += `<div class="field"><label for="ltnote">Beschreib in eigenen Worten, wie du am besten lernst <span class="muted small">(freiwillig)</span></label>
     <textarea class="in-txt lt-note" id="ltnote" rows="3" maxlength="${NOTE_MAX}" placeholder="z. B. Ich brauche kurze Erklärungen mit Beispielen aus dem Fußball. Lange Texte überfordern mich. Eselsbrücken helfen mir.">${esc(st.note)}</textarea>
     <p class="muted small" style="margin:0"><span id="ltcount">${st.note.length}</span>/${NOTE_MAX} Zeichen. Die KI richtet ihre Erklärungen und deine KI-Aufgaben danach aus. Das bleibt auf diesem Gerät und wird nur bei deinen eigenen KI-Anfragen mitgeschickt. Schreib keine Namen oder privaten Daten hinein.</p></div>

@@ -49,7 +49,7 @@ export async function onboarding(app) {
     if (step === -1) {
       h += devHtml();
     } else if (step === 0) {
-      h += `<h1>${p ? 'Dein Spitzname' : 'Hi! Kurz einrichten'}</h1><p>Jeder lernt hier in seinem eigenen Tempo. Dein Fortschritt bleibt auf diesem Gerät. Der Spitzname erscheint nur in den Bestenlisten der Spiele, ein echter Name ist nicht nötig.</p></div>${ind()}
+      h += `<h1>${p ? 'Dein Spitzname' : 'Hi! Kurz einrichten'}</h1><p>Jeder lernt hier in seinem eigenen Tempo. Dein Fortschritt bleibt auf diesem Gerät. Deinen Spitznamen sieht die Klasse nur, wenn du Material hochlädst oder bei den Bestenlisten der Spiele mitmachst. Ein echter Name ist nicht nötig.</p></div>${ind()}
       <form id="f0"><div class="field"><label for="nick">Spitzname</label>
       <input class="in-txt" id="nick" maxlength="20" autocomplete="nickname" value="${esc(d.nick)}" placeholder="z. B. Matheheld" required></div>
       <div class="field"><label for="abi0">Wann schreibst du Abi? <span class="muted small">(freiwillig)</span></label>
@@ -76,7 +76,7 @@ export async function onboarding(app) {
         if (d.courses[sid] && !cs.some(c => c.id === d.courses[sid])) delete d.courses[sid]; // Kurs gibt es nicht mehr (z. B. Seminarkurs aufgeteilt): neu wählen
         if (!d.courses[sid] && cs.length === 1) d.courses[sid] = cs[0].id; // nur ein Kurs: gleich auswählen
         const long = cs.some(c => c.name.length > 18); // lange Kursnamen: untereinander, damit nichts abgeschnitten wird
-        h += `<section class="course-sel" style="--c:${colorVar(sid)}"><h3><span aria-hidden="true">${subjEmoji(sid)}</span> ${esc(s.name)}</h3><div class="pick${long ? ' long' : ''}">${cs.map(c => `<button type="button" class="pickb" data-course="${c.id}" data-s="${sid}" aria-pressed="${d.courses[sid] === c.id}">${esc(c.name)}<span class="lvl ${c.level}">${c.level}</span></button>`).join('')}</div>
+        h += `<section class="course-sel" style="--c:${colorVar(sid)}"><h2 class="t3"><span aria-hidden="true">${subjEmoji(sid)}</span> ${esc(s.name)}</h2><div class="pick${long ? ' long' : ''}">${cs.map(c => `<button type="button" class="pickb" data-course="${c.id}" data-s="${sid}" aria-pressed="${d.courses[sid] === c.id}">${esc(c.name)}<span class="lvl ${c.level}">${c.level}</span></button>`).join('')}</div>
         <form class="row" data-newcourse="${sid}"><input class="in-txt" name="n" maxlength="40" placeholder="Neuer Kurs, z. B. ${esc(s.name)} ${(s.levels || ["GK"])[0]} 2" style="max-width:260px" required>
         <select class="in-txt" name="l" style="max-width:90px" aria-label="Niveau">${(s.levels || ['GK', 'LK']).map(l => `<option>${l}</option>`).join('')}</select><button class="b">Kurs anlegen</button></form></section>`;
       });

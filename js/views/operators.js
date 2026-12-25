@@ -46,7 +46,7 @@ function cards(main, L, pk, cid) {
   let i = 0, shown = false, done = 0;
   const draw = () => {
     if (i >= queue.length) {
-      main.innerHTML = `<div class="panel emptyst"><span class="emo big" aria-hidden="true">🎉</span><h3>Alle Karten durch</h3><p class="muted">${done} Operatoren wiederholt. Was du nicht wusstest, kommt bald wieder dran.</p><div class="row" style="justify-content:center"><button class="b pri" data-op="again">Nochmal alle</button></div></div>`;
+      main.innerHTML = `<div class="panel emptyst"><span class="emo big" aria-hidden="true">🎉</span><h2 class="t3">Alle Karten durch</h2><p class="muted">${done} Operatoren wiederholt. Was du nicht wusstest, kommt bald wieder dran.</p><div class="row" style="justify-content:center"><button class="b pri" data-op="again">Nochmal alle</button></div></div>`;
       return;
     }
     const e = queue[i], st = cardState(cid(e));
@@ -78,7 +78,7 @@ function quiz(main, L, pk, cid) {
   let i = 0, right = 0, answered = false;
   const draw = () => {
     if (i >= qs.length) {
-      main.innerHTML = `<div class="panel emptyst"><span class="emo big" aria-hidden="true">${right >= N * 0.8 ? '🏆' : '💪'}</span><h3>${right} von ${N} richtig</h3><p class="muted">${right >= N * 0.8 ? 'Stark, die Operatoren sitzen!' : 'Schau dir die Liste nochmal an und versuch es gleich wieder.'}</p><div class="row" style="justify-content:center"><button class="b pri" data-q="again">Neue Runde</button></div></div>`;
+      main.innerHTML = `<div class="panel emptyst"><span class="emo big" aria-hidden="true">${right >= N * 0.8 ? '🏆' : '💪'}</span><h2 class="t3">${right} von ${N} richtig</h2><p class="muted">${right >= N * 0.8 ? 'Stark, die Operatoren sitzen!' : 'Schau dir die Liste nochmal an und versuch es gleich wieder.'}</p><div class="row" style="justify-content:center"><button class="b pri" data-q="again">Neue Runde</button></div></div>`;
       return;
     }
     const x = qs[i];

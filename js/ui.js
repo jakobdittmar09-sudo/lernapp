@@ -27,11 +27,30 @@ let cleanupFn = null;
 export function onLeave(fn) { cleanupFn = fn; }
 export function runCleanup() { if (cleanupFn) { try { cleanupFn(); } catch (e) { /* egal */ } cleanupFn = null; } }
 
+// Kurze Meldung unten; mit undo (Funktion) gibt es einen Knopf „Rückgängig“ und mehr Zeit
 let toastT = 0;
-export function toast(msg) {
+export function toast(msg, { undo } = {}) {
   const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600);
+  t.textContent = msg; t.classList.add('show'); t.classList.toggle('act', !!undo);
+  const hide = () => { clearTimeout(toastT); t.classList.remove('show', 'act'); };
+  if (undo) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = 'Rückgängig';
+    b.addEventListener('click', () => { hide(); undo(); });
+    t.append(b);
+  }
+  clearTimeout(toastT); toastT = setTimeout(hide, undo ? 7000 : 2600);
+}
+
+// Warten auf die KI: zeigt, dass etwas passiert, wie lange schon, und lässt sich abbrechen.
+// const w = waitBox(el, 'Die KI denkt nach'); … api(…, { signal: w.signal }) … w.done();
+export function waitBox(el, text) {
+  const ctrl = new AbortController(), t0 = Date.now();
+  el.innerHTML = `<div class="waitbox"><span class="spin" aria-hidden="true"></span><span>${esc(text)} …</span><span class="wt" aria-hidden="true"></span><button type="button" class="b sm">Abbrechen</button></div>`;
+  const wt = el.querySelector('.wt');
+  const iv = setInterval(() => { if (!wt.isConnected) { clearInterval(iv); return; } wt.textContent = Math.round((Date.now() - t0) / 1000) + ' s'; }, 1000);
+  el.querySelector('button').addEventListener('click', ev => { ev.stopPropagation(); ctrl.abort(); });
+  return { signal: ctrl.signal, done() { clearInterval(iv); el.querySelector('.waitbox')?.remove(); } };
 }
 
 // Eigene Nachfrage statt confirm(): sieht aus wie die App und klappt überall

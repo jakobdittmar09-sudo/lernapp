@@ -1,9 +1,8 @@
 // Startseite: Weiter lernen, Tagesziel, eigene Fächer mit Fortschritt, was wiederholt werden sollte
 import { subject, course, courses, topicsOf, topic, topicMeta, colorVar, subjEmoji } from '../data.js';
-import { state, save, mastery, wrongKeys, cardState, progressOf, streak, todayCount, goal, lastDays, openSession } from '../store.js';
+import { state, save, mastery, wrongKeys, cardState, progressOf, streak, bestStreak, PAUSES, pref, todayCount, goal, lastDays, openSession } from '../store.js';
 import { esc, ring, cleanDeep, toast } from '../ui.js';
 import { api, hasKey } from '../api.js';
-import { nextMilestone } from '../milestone.js';
 import { openUpload } from '../upload.js';
 import { installHtml } from '../install.js';
 
@@ -27,9 +26,8 @@ export async function home(app) {
 
   // ---------- Begrüßung ----------
   let msg;
-  if (n >= g) msg = 'Tagesziel geschafft, stark! Alles Weitere ist Bonus.';
+  if (n >= g) msg = 'Tagesziel geschafft, stark! Für heute reicht das.';
   else if (n > 0) msg = `Noch ${g - n} Lernschritt${g - n > 1 ? 'e' : ''} bis zum Tagesziel.`;
-  else if (s > 0) msg = `Halte deine Serie: ${s} ${s === 1 ? 'Tag' : 'Tage'} am Stück. Heute schon gelernt?`;
   else msg = 'Schön, dass du da bist. Ein paar Minuten reichen schon.';
   let h = `<div class="hero"><h1>Hi ${esc(p.nick)} <span aria-hidden="true">👋</span></h1><p>${msg}</p></div>`;
 
@@ -79,13 +77,13 @@ export async function home(app) {
   const week = lastDays(7);
   h += `<section class="goalcard">
     <div class="goal-top">${ring(n / g * 100, 74, `${Math.min(n, g)}<small>/${g}</small>`, `${Math.min(n, g)} von ${g} Lernschritten heute`)}
-      <div><h2>Tagesziel</h2><p>${n >= g ? 'Geschafft! 🎉' : `${g} Lernschritte am Tag`}</p><p class="muted small">Jede gelöste Aufgabe, jede Karteikarte und jedes Spiel zählt.</p></div></div>
+      <div><h2>Tagesziel</h2><p>${n >= g ? 'Geschafft! 🎉' : `${g} Lernschritte am Tag`}</p><p class="muted small">${n >= g ? 'Du kannst für heute aufhören. Weitermachen ist freiwillig.' : 'Jede gelöste Aufgabe, jede Karteikarte und jedes Spiel zählt.'}</p></div></div>
     <div class="week" aria-label="Deine letzten 7 Tage">${week.map((d, i) => `<span class="wd ${d.n >= g ? 'full' : d.n ? 'some' : ''}${i === 6 ? ' today' : ''}" title="${d.d.toLocaleDateString('de-DE')}: ${d.n} Lernschritte"><i></i>${WD[d.d.getDay()]}</span>`).join('')}</div>
-    <p class="streakline">🔥 <b>${s} ${s === 1 ? 'Tag' : 'Tage'}</b> am Stück${s === 0 ? ': schaff heute dein Ziel, dann startet die Serie' : ''}</p>
-    ${s > 0 && nextMilestone(s) ? `<p class="msnext muted small">Nächster Meilenstein: <b>${nextMilestone(s)} Tage</b> (noch ${nextMilestone(s) - s})</p>` : ''}
+    ${pref('streak') ? `<p class="streakline">🔥 <b>${s} ${s === 1 ? 'Lerntag' : 'Lerntage'}</b> in Serie${bestStreak() > s ? ` · Rekord: ${bestStreak()}` : ''}</p>
+    <p class="msnext muted small">${PAUSES} freie Tage pro Woche sind okay, die Serie läuft weiter.</p>` : ''}
   </section></div>`;
 
-  // ---------- Zwei Wege: Session für zwischendurch, Klausur-Vorbereitung ----------
+  // ---------- Termine (Tests und Klausuren) und Wege: jede Sache steht nur einmal da ----------
   const ss = S.session, open = !!openSession();
   // Nächste Klausur (ab heute)
   const today0 = new Date(); today0.setHours(0, 0, 0, 0);
@@ -93,14 +91,30 @@ export async function home(app) {
   const upAll = (S.exams || []).map(x => ({ x, n: Math.round((new Date(x.date + 'T00:00') - today0) / 864e5) })).filter(o => o.n >= 0).sort((a, b) => a.n - b.n);
   const upEx = upAll.filter(o => o.x.type !== 'test'), upTs = upAll.filter(o => o.x.type === 'test');
   const leftTxt = n => n > 1 ? `noch ${n} Tage` : n === 1 ? 'morgen' : 'heute';
-  const exLine = !upEx.length ? 'Lernplan bis zum Termin und Probeklausur'
-    : upEx.length === 1 ? `${esc(upEx[0].x.title)}: ${leftTxt(upEx[0].n)}` : `${upEx.length} Klausuren · die nächste ${leftTxt(upEx[0].n)}`;
+  // Eingetragene Tests und Klausuren stehen als Termine da, „… vorbereiten“ nur, solange es noch keinen gibt
+  const dateRow = o => `<a class="rep excard" href="#/${o.x.type === 'test' ? 'test' : 'klausur'}/${esc(o.x.id)}" style="--c:${colorVar(o.x.sid)}"><span class="rep-i" aria-hidden="true">${o.x.type === 'abi' ? '🎓' : o.x.type === 'test' ? '📋' : '🎯'}</span>
+    <span><b>${esc(o.x.title)}</b><small>${esc(subject(o.x.sid)?.name || '')} · ${o.x.type === 'test' ? 'Mini-Plan, Übungstest' : 'Lernplan, Probeklausur'}</small></span><span class="exleft${o.n <= 3 ? ' soon' : ''}">${leftTxt(o.n)}</span></a>`;
+  if (upAll.length) h += `<h2 class="subtitle">Deine Termine</h2><div class="reps">${upAll.slice(0, 3).map(dateRow).join('')}</div>
+    ${upAll.length > 3 ? `<details class="moredates"><summary>${upAll.length === 4 ? '1 weiteren Termin' : `${upAll.length - 3} weitere Termine`} anzeigen</summary><div class="reps">${upAll.slice(3).map(dateRow).join('')}</div></details>` : ''}
+    <div class="row adddates">${upTs.length ? '<a class="b sm" href="#/test/neu">＋ Test eintragen</a>' : ''}${upEx.length ? '<a class="b sm" href="#/klausur/neu">＋ Klausur eintragen</a>' : ''}</div>`;
   if (mine.length) h += `<div class="ways">
     <a class="way" href="#/session${open ? '/weiter' : ''}"><span class="way-i" aria-hidden="true">⏱️</span><span><b>${open ? 'Session fortsetzen' : 'Lern-Session'}</b><small>${open ? `${ss.i} von ${ss.items.length} erledigt` : '15–20 Min. für zwischendurch: Karten + kurze Aufgaben'}</small></span><span class="go" aria-hidden="true">›</span></a>
-    <a class="way" href="#/test"><span class="way-i" aria-hidden="true">📋</span><span><b>${upTs.length ? 'Tests & Mini-Pläne' : 'Test vorbereiten'}</b><small>${!upTs.length ? 'Einzelne Abschnitte, Mini-Plan, Übungstest' : upTs.length === 1 ? `${esc(upTs[0].x.title)}: ${leftTxt(upTs[0].n)}` : `${upTs.length} Tests · der nächste ${leftTxt(upTs[0].n)}`}</small></span><span class="go" aria-hidden="true">›</span></a>
-    <a class="way" href="#/klausur"><span class="way-i" aria-hidden="true">🎯</span><span><b>${upEx.length ? 'Klausuren & Lernpläne' : 'Klausur vorbereiten'}</b><small>${exLine}</small></span><span class="go" aria-hidden="true">›</span></a></div>`;
-  if (mine.length && upAll.length) h += `<div class="exquick" aria-label="Deine nächsten Klausuren und Tests">${upAll.slice(0, 4).map(o =>
-    `<a class="exq" href="#/${o.x.type === 'test' ? 'test' : 'klausur'}/${esc(o.x.id)}" style="--c:${colorVar(o.x.sid)}"><span aria-hidden="true">${o.x.type === 'abi' ? '🎓' : o.x.type === 'test' ? '📋' : subjEmoji(o.x.sid)}</span><b>${esc(o.x.title)}</b><span class="exleft${o.n <= 3 ? ' soon' : ''}">${leftTxt(o.n)}</span></a>`).join('')}${upAll.length > 4 ? `<a class="exq" href="#/${upTs.length > upEx.length ? 'test' : 'klausur'}">+${upAll.length - 4} weitere</a>` : ''}<a class="exq add" href="#/test/neu">＋ Test</a><a class="exq add" href="#/klausur/neu">＋ Klausur</a></div>`;
+    ${upTs.length ? '' : '<a class="way" href="#/test"><span class="way-i" aria-hidden="true">📋</span><span><b>Test vorbereiten</b><small>Einzelne Abschnitte, Mini-Plan, Übungstest</small></span><span class="go" aria-hidden="true">›</span></a>'}
+    ${upEx.length ? '' : '<a class="way" href="#/klausur"><span class="way-i" aria-hidden="true">🎯</span><span><b>Klausur vorbereiten</b><small>Lernplan bis zum Termin und Probeklausur</small></span><span class="go" aria-hidden="true">›</span></a>'}</div>`;
+
+  // ---------- Wiederholen: was gerade hakt, kommt vor der Fächerliste ----------
+  const wrong = new Set(wrongKeys()), rep = [];
+  mine.forEach(({ sid, t }) => {
+    t.parts.forEach(pt => {
+      const m = mastery(pt.pk);
+      if (m != null && m < 45) rep.push({ prio: m, html: `<a class="rep" href="#/thema/${t.id}/lernen/${pt.id}" style="--c:${colorVar(sid)}"><span class="rep-i" aria-hidden="true">🧩</span><span><b>${esc(pt.title)}</b><small>${esc(t.title)} · fällt dir noch schwer, jetzt einfacher erklärt</small></span></a>` });
+    });
+    const w = t.parts.flatMap(pt => pt.tasks).filter(x => wrong.has(x.key)).length;
+    if (w) rep.push({ prio: 50, html: `<a class="rep" href="#/thema/${t.id}/fehler" style="--c:${colorVar(sid)}"><span class="rep-i" aria-hidden="true">🔁</span><span><b>Fehler wiederholen</b><small>${esc(t.title)} · ${w} Aufgabe${w > 1 ? 'n' : ''}</small></span></a>` });
+    const due = t.parts.flatMap(pt => pt.cards).filter(c => { const st = cardState(c.id); return st.box > 0 && st.due <= Date.now(); }).length;
+    if (due) rep.push({ prio: 60, html: `<a class="rep" href="#/thema/${t.id}/karten" style="--c:${colorVar(sid)}"><span class="rep-i" aria-hidden="true">🗂️</span><span><b>${due} Karteikarte${due > 1 ? 'n' : ''} wiederholen</b><small>${esc(t.title)}</small></span></a>` });
+  });
+  if (rep.length) h += `<h2 class="subtitle">Zum Wiederholen</h2><div class="reps">${rep.sort((a, b) => a.prio - b.prio).slice(0, 3).map(x => x.html).join('')}</div>`;
 
   // ---------- Neu: Lerntyp (für alle, die schon vorher eingerichtet hatten) ----------
   if (!p.learn && !S.ltHintOff) h += `<section class="panel lthint"><span class="lt-emo" aria-hidden="true">🧠</span><div><b>Neu: Wie lernst du am besten?</b>
@@ -132,20 +146,6 @@ export async function home(app) {
   if (without.length) {
     h += `<div class="later"><span class="muted small">Noch ohne Themen:</span>${without.map(({ sid, sj }) => `<a class="mini" href="#/fach/${sid}" style="--c:${colorVar(sid)}"><span aria-hidden="true">${subjEmoji(sid)}</span> ${esc(sj.name)}</a>`).join('')}</div>`;
   }
-
-  // ---------- Wiederholen ----------
-  const wrong = new Set(wrongKeys()), rep = [];
-  mine.forEach(({ sid, t }) => {
-    t.parts.forEach(pt => {
-      const m = mastery(pt.pk);
-      if (m != null && m < 45) rep.push({ prio: m, html: `<a class="rep" href="#/thema/${t.id}/lernen/${pt.id}" style="--c:${colorVar(sid)}"><span class="rep-i" aria-hidden="true">🧩</span><span><b>${esc(pt.title)}</b><small>${esc(t.title)} · fällt dir noch schwer, jetzt einfacher erklärt</small></span></a>` });
-    });
-    const w = t.parts.flatMap(pt => pt.tasks).filter(x => wrong.has(x.key)).length;
-    if (w) rep.push({ prio: 50, html: `<a class="rep" href="#/thema/${t.id}/fehler" style="--c:${colorVar(sid)}"><span class="rep-i" aria-hidden="true">🔁</span><span><b>Fehler wiederholen</b><small>${esc(t.title)} · ${w} Aufgabe${w > 1 ? 'n' : ''}</small></span></a>` });
-    const due = t.parts.flatMap(pt => pt.cards).filter(c => { const st = cardState(c.id); return st.box > 0 && st.due <= Date.now(); }).length;
-    if (due) rep.push({ prio: 60, html: `<a class="rep" href="#/thema/${t.id}/karten" style="--c:${colorVar(sid)}"><span class="rep-i" aria-hidden="true">🗂️</span><span><b>${due} Karteikarte${due > 1 ? 'n' : ''} wiederholen</b><small>${esc(t.title)}</small></span></a>` });
-  });
-  if (rep.length) h += `<h2 class="subtitle">Zum Wiederholen</h2><div class="reps">${rep.sort((a, b) => a.prio - b.prio).slice(0, 4).map(x => x.html).join('')}</div>`;
 
   h += `<p class="row" style="margin-top:26px"><a class="b ghost sm" href="#/start">Fächer oder Kurse ändern</a></p>`;
   app.innerHTML = h;

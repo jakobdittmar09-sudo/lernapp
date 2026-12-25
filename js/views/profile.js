@@ -1,6 +1,6 @@
 // Profil: Spitzname, Fächer, Kurse ändern; Fortschritt sichern oder löschen
 import { subject, course, colorVar, subjEmoji } from '../data.js';
-import { state, exportData, importData, resetAll, setProfile, GOALS, goal } from '../store.js';
+import { state, exportData, importData, resetAll, setProfile, GOALS, goal, PAUSES, pref, setPref } from '../store.js';
 import { esc, toast, ask } from '../ui.js';
 import { ensureKey, hasKey, hello } from '../api.js';
 import { abiLine, abiInfoUrl } from '../abi.js';
@@ -9,7 +9,7 @@ import { installHtml } from '../install.js';
 
 function learnPanel() {
   const l = learnProfile(), ts = (l?.types || []).map(typeOf).filter(Boolean);
-  return `<section class="panel"><h3>🧠 Dein Lerntyp</h3>
+  return `<section class="panel"><h2 class="t3">🧠 Dein Lerntyp</h2>
     ${ts.length ? `<div class="ltchips">${ts.map(t => `<span class="ltchip">${t.emo} ${esc(t.name)}</span>`).join('')}</div>` : `<p class="muted">${l ? 'Kein Lerntyp ausgewählt.' : 'Noch nicht festgelegt.'} Sag der App, wie du am besten lernst, dann passen sich Erklärungen und KI-Aufgaben an.</p>`}
     ${l?.note ? `<p class="lt-quote">„${esc(l.note)}“</p>` : ''}
     <div class="row"><a class="b${ts.length || l?.note ? '' : ' pri'}" href="#/lerntyp">${ts.length || l?.note ? 'Lerntyp ändern' : 'Lerntyp festlegen'}</a></div></section>`;
@@ -22,22 +22,27 @@ export async function profileView(app) {
     : hasKey() ? `✅ Freigeschaltet: KI${h.ai ? '' : ' (noch nicht eingerichtet)'}, Themen der Klasse${h.youtube ? ', Videosuche' : ''} und Bestenliste der Klasse.`
       : 'Noch nicht freigeschaltet. Mit dem Klassen-Passwort bekommst du die KI, die Themen deiner Klasse und die gemeinsame Bestenliste.';
   app.innerHTML = `<div class="pagehead"><h1>Profil</h1><p>Spitzname: <b>${esc(p.nick)}</b></p></div>${installHtml()}
-  <section class="panel"><h3>🔑 Klasse</h3><p class="muted">${srvLine}</p>
+  <section class="panel"><h2 class="t3">🔑 Klasse</h2><p class="muted">${srvLine}</p>
     ${h.ok ? `<div class="row"><button class="b${hasKey() ? '' : ' pri'}" data-act="key">${hasKey() ? 'Anderes Passwort eingeben' : 'Klassen-Passwort eingeben'}</button></div>` : ''}</section>
   ${learnPanel()}
-  <section class="panel"><h3>🎯 Tagesziel</h3>
-    <p class="muted">Wie viele Lernschritte willst du pro Tag schaffen? Jede gelöste Aufgabe, jede Karteikarte und jedes Spiel zählt. Wer das Ziel mehrere Tage hintereinander schafft, baut eine Serie auf 🔥.</p>
-    <div class="seg" role="group" aria-label="Tagesziel">${GOALS.map(n => `<button type="button" data-goal="${n}" aria-pressed="${goal() === n}">${n}<span class="sm-hide"> am Tag</span></button>`).join('')}</div></section>
-  <section class="panel"><h3>🎓 Abitur</h3>
+  <section class="panel"><h2 class="t3">🎯 Ziel und Motivation</h2>
+    <p class="muted">Wie viele Lernschritte willst du pro Tag schaffen? Jede gelöste Aufgabe, jede Karteikarte und jedes Spiel zählt.</p>
+    <div class="seg" role="group" aria-label="Tagesziel">${GOALS.map(n => `<button type="button" data-goal="${n}" aria-pressed="${goal() === n}">${n}<span class="sm-hide"> am Tag</span></button>`).join('')}</div>
+    <div class="tgls">
+      <label class="tgl"><input type="checkbox" data-pref="streak" ${pref('streak') ? 'checked' : ''}><span><b>Serie anzeigen 🔥</b><small>Zählt Tage mit geschafftem Ziel. ${PAUSES} freie Tage pro Woche sind okay.</small></span></label>
+      <label class="tgl"><input type="checkbox" data-pref="fx" ${pref('fx') ? 'checked' : ''}><span><b>Kurze Animation bei Meilensteinen</b><small>Zum Beispiel nach 7 oder 30 Lerntagen.</small></span></label>
+      <label class="tgl"><input type="checkbox" data-pref="board" ${pref('board') ? 'checked' : ''}><span><b>Bei den Bestenlisten der Klasse mitmachen</b><small>Die Klasse sieht deinen Spitznamen und deine Punkte in den Spielen. Alte Einträge bleiben stehen, wenn du es ausschaltest.</small></span></label>
+    </div></section>
+  <section class="panel"><h2 class="t3">🎓 Abitur</h2>
     <p class="muted">${p.abi ? esc(abiLine()) + '. ' : ''}Je näher das Abi rückt, desto mehr Aufgaben im Stil der Abiturprüfung mischt die KI dazu. <a href="${esc(abiInfoUrl())}" target="_blank" rel="noopener">Prüfungsschwerpunkte ${p.abi || ''} (Bildungsserver Berlin-Brandenburg)</a></p>
     <label class="small">Abi-Jahr <select class="in-txt sm" id="abiy"><option value="">nicht festgelegt</option>${[0, 1, 2, 3].map(i => new Date().getFullYear() + i).map(v => `<option ${v === p.abi ? 'selected' : ''}>${v}</option>`).join('')}</select></label></section>
-  <section class="panel"><h3>Fächer und Kurse</h3>
+  <section class="panel"><h2 class="t3">Fächer und Kurse</h2>
     ${p.subjects.map(sid => { const s = subject(sid), c = course(p.courses[sid]); return s ? `<div class="mrow" style="--c:${colorVar(sid)}"><span class="name"><span aria-hidden="true" style="margin-right:8px">${subjEmoji(sid)}</span>${esc(s.name)}</span><span class="muted cname">${esc(c?.name || '–')}</span>${c ? `<span class="lvl ${c.level}">${c.level}</span>` : ''}</div>` : ''; }).join('')}
     <div class="row"><a class="b pri" href="#/start">Spitzname, Fächer oder Kurse ändern</a></div></section>
-  <section class="panel"><h3>Fortschritt sichern</h3>
+  <section class="panel"><h2 class="t3">Fortschritt sichern</h2>
     <p class="muted">Dein Fortschritt liegt nur in diesem Browser. Mit einer Sicherungsdatei kannst du ihn auf ein anderes Gerät mitnehmen.</p>
     <div class="row"><button class="b" data-act="export">Sicherung herunterladen</button><label class="b">Sicherung laden<input type="file" accept=".json,application/json" id="imp" hidden></label></div></section>
-  <section class="panel"><h3>Alles zurücksetzen</h3><p class="muted">Löscht Profil, Fortschritt, Statistik und Spielergebnisse auf diesem Gerät.</p>
+  <section class="panel"><h2 class="t3">Alles zurücksetzen</h2><p class="muted">Löscht Profil, Fortschritt, Statistik und Spielergebnisse auf diesem Gerät.</p>
     <div class="row"><button class="b" data-act="reset" style="color:var(--red);border-color:var(--red)">Alles löschen</button></div></section>`;
 
   app.onclick = async e => {
@@ -68,6 +73,8 @@ export async function profileView(app) {
     }
   };
   app.onchange = async e => {
+    const pr = e.target.dataset.pref;
+    if (pr) { setPref(pr, e.target.checked); window.dispatchEvent(new CustomEvent('lernapp:progress')); return; }
     if (e.target.id === 'abiy') { setProfile({ ...state().profile, abi: +e.target.value || null }); toast(e.target.value ? `Abi ${e.target.value} gespeichert.` : 'Abi-Jahr entfernt.'); profileView(app); return; }
     if (e.target.id !== 'imp' || !e.target.files[0]) return;
     try { importData(await e.target.files[0].text()); toast('Sicherung geladen.'); location.hash = '#/'; }

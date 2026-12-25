@@ -40,7 +40,7 @@ export function merkeHtml(list) {
     if (m.startsWith('T:')) return `<li class="plain">${m.slice(2)}</li>`;
     return `<li>${m}</li>`;
   };
-  return `<section class="sec merke"><h3>Merke</h3><ul>${list.map(li).join('')}</ul></section>`;
+  return `<section class="sec merke"><h2 class="t3">Merke</h2><ul>${list.map(li).join('')}</ul></section>`;
 }
 
 // ---------- Schritte (Beispiel / Lösungsweg) ----------
@@ -54,7 +54,7 @@ export function stepsHtml(steps, stepwise = false) {
 
 export function beispielHtml(b, easy) {
   if (!b) return '';
-  return `<section class="sec" id="bsp"><h3>Beispiel</h3><p style="margin:0">${b.task}</p>
+  return `<section class="sec" id="bsp"><h2 class="t3">Beispiel</h2><p style="margin:0">${b.task}</p>
     <div class="bsteps">${stepsHtml(b.steps, easy)}</div>
     <div class="row">${easy ? `<button class="b pri" data-act="bstep">Nächster Schritt</button>` : `<button class="b sm" data-act="bstepmode">Schritt für Schritt ansehen</button>`}</div></section>`;
 }
@@ -87,7 +87,7 @@ export function vidList(videos) {
 }
 export function videosHtml(videos) {
   if (!videos || !videos.length) return '';
-  return `<section class="sec"><h3>Videos</h3>${vidList(videos)}</section>`;
+  return `<section class="sec"><h2 class="t3">Videos</h2>${vidList(videos)}</section>`;
 }
 // Vollbild: Laptop und Android über den Knopf, iPhone über das ⛶ im YouTube-Player (dort geht es nur so)
 const canFull = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
@@ -130,7 +130,7 @@ const AFB = {
 };
 const stars = n => n ? `<span class="stars" aria-label="Schwierigkeit ${n} von 3">${'★'.repeat(n)}${'☆'.repeat(3 - n)}</span>` : '';
 
-export function createTaskList(tasks, { easy = false } = {}) {
+export function createTaskList(tasks, { easy = false, extra = '' } = {}) {
   const byKey = {};
   const prog = {};
   const idx = {};
@@ -159,9 +159,10 @@ export function createTaskList(tasks, { easy = false } = {}) {
     if (t.hints.length) btn.push(`<button class="b" type="button" data-act="hint" ${easy && t.hints.length < 2 ? 'disabled' : ''}>${easy ? 'Nächster Tipp' : 'Tipp'}</button>`);
     if (t.steps.length && t.kind !== 'write') btn.push(`<button class="b" type="button" data-act="sol" aria-expanded="false">Lösungsweg zeigen</button>`);
     btn.push(`<button class="b ghost needs-ai" type="button" data-act="askai" title="Die KI gibt dir einen Tipp, ohne gleich die Lösung zu verraten">🤖 Frag die KI</button>`);
+    if (extra) btn.push(extra);
     h += `<div class="row">${btn.join('')}</div>`;
     h += `<div class="hints">${easy && t.hints.length ? `<p>${t.hints[0]}</p>` : ''}</div>`;
-    if (t.steps.length && t.kind !== 'write') h += `<div class="sol" hidden><h4>Lösungsweg</h4>${stepsHtml(t.steps)}</div>`;
+    if (t.steps.length && t.kind !== 'write') h += `<div class="sol" hidden><h3 class="t4">Lösungsweg</h3>${stepsHtml(t.steps)}</div>`;
     if (easy && t.hints.length) prog[t.key].hints = 1;
     return h + '</article>';
   }
@@ -293,13 +294,13 @@ export function createTaskList(tasks, { easy = false } = {}) {
         const miss = hits.filter(x => !x.hit).length;
         h += `<div class="kw">${hits.map(x => `<span class="${x.hit ? 'hit' : 'miss'}">${x.hit ? '✓' : '✗'} ${esc(x.label)}</span>`).join('')}</div>`;
         h += `<p class="msg ${miss ? 'no' : 'ok'}">${miss ? `${hits.length - miss} von ${hits.length} Punkten gefunden.` : 'Alle wichtigen Punkte drin!'}</p>`;
-        if (t.steps.length) h += `<div class="sol"><h4>Musterlösung</h4>${stepsHtml(t.steps)}</div>`;
+        if (t.steps.length) h += `<div class="sol"><h3 class="t4">Musterlösung</h3>${stepsHtml(t.steps)}</div>`;
         res.innerHTML = h; renderMath(res);
         if (miss) markWrong(t.key);
         recordCheck(t.pk, { wrongs: miss === 0 ? 0 : miss <= hits.length / 2 ? 1 : 2, hints: pr.hints, sol: false });
         pr.solved.add(0); finish(t);
       } else {
-        h += `<div class="sol"><h4>Das sollte drin sein</h4><ul class="chk-list">${t.steps.map(s => `<li>${s}</li>`).join('')}</ul></div>
+        h += `<div class="sol"><h3 class="t4">Das sollte drin sein</h3><ul class="chk-list">${t.steps.map(s => `<li>${s}</li>`).join('')}</ul></div>
           <p style="margin:10px 0 6px"><b>Vergleiche ehrlich: Wie viel davon hattest du?</b></p>
           <div class="row"><button class="b" type="button" data-act="wrate" data-r="2">Fast alles</button><button class="b" type="button" data-act="wrate" data-r="1">Etwa die Hälfte</button><button class="b" type="button" data-act="wrate" data-r="0">Wenig</button></div>`;
         res.innerHTML = h; renderMath(res);

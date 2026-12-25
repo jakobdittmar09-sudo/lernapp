@@ -2,7 +2,7 @@
 // (Zeitlimit, keine Tipps, Chat gesperrt bis zur Abgabe, danach Erwartungshorizont und Punkte).
 import { subject, course, topicsOf, topic, colorVar, subjEmoji } from '../data.js';
 import { state, save, mastery, progressOf } from '../store.js';
-import { esc, ring, renderMath, onLeave, toast, plain, shuffle, ask } from '../ui.js';
+import { esc, ring, renderMath, onLeave, toast, plain, shuffle, ask, waitBox } from '../ui.js';
 import { renderViz } from '../viz.js';
 import { api, aiReady, hasKey, ensureKey } from '../api.js';
 import { setChatCtx, lockChat, unlockChat } from '../chat.js';
@@ -51,7 +51,7 @@ async function overview(app, sidPre, toForm = false) {
     <p class="muted" style="margin:4px 0 0">Trag deine Klausuren ein, so viele du willst. Für jede bekommst du einen eigenen Lernplan bis zum Termin und eine Probeklausur wie echt: mit Operatoren, BE und Zeitlimit.</p>
     <p class="row" style="margin:10px 0 0">${up.length ? `<button type="button" class="b sm pri" data-x="toform">＋ Neue Klausur eintragen</button>` : ''}<a class="b sm ghost" href="#/test">📋 Nur ein Test? Test vorbereiten</a></p></div></div>`;
   // Abitur
-  h += `<section class="panel abicard"><div><h3 style="margin:0 0 4px">🎓 ${y ? esc(abiLine()) : 'Abitur'}</h3>
+  h += `<section class="panel abicard"><div><h2 class="t3" style="margin:0 0 4px">🎓 ${y ? esc(abiLine()) : 'Abitur'}</h2>
     <p class="muted small" style="margin:0">${y ? (share ? `Gerade sind etwa ${Math.round(share * 100)} % der KI-Aufgaben im Abi-Stil. Je näher das Abi rückt, desto mehr werden es.` : 'Ab 12 Monate vor dem Abi mischt die App immer mehr Aufgaben im Abi-Stil dazu.') : 'Wann schreibst du Abi? Dann mischt die App rechtzeitig Aufgaben im Abi-Stil dazu.'}
     <a href="${esc(abiInfoUrl())}" target="_blank" rel="noopener">Prüfungsschwerpunkte ${y || ''} (Bildungsserver)</a></p></div>
     <label class="small">Abi-Jahr <select class="in-txt sm" id="abiy"><option value="">nicht festgelegt</option>${[0, 1, 2, 3].map(i => thisYear + i).map(v => `<option ${v === y ? 'selected' : ''}>${v}</option>`).join('')}</select></label></section>`;
@@ -117,7 +117,7 @@ function buildPlan(ex, parts) {
   if (n <= 0) return [];
   // Schwächste Abschnitte zuerst, bei Gleichstand abwechselnd aus allen Themen (damit kein Thema hinten runterfällt)
   const groups = {};
-  parts.filter(p => !p.exam && (p.tasks.length || p.cards.length || p.merke.length)).forEach(p => (groups[p.pk.split('/')[0]] ||= []).push({ p, m: mastery(p.pk) ?? 0 }));
+  parts.filter(p => !p.exam && (p.tasks.length || p.cards.length || p.merke.length)).forEach(p => (groups[p.pk.split('/')[0]] ||= []).push({ p, m: mastery(p.pk) ?? 0, neu: mastery(p.pk) == null }));
   const gl = Object.values(groups).map(g => g.sort((a, b) => a.m - b.m)), taken = gl.map(() => 0), order = [];
   while (gl.some(g => g.length)) {
     let bi = -1;
@@ -126,7 +126,7 @@ function buildPlan(ex, parts) {
   }
   const learnDays = n >= 3 ? n - 2 : n === 2 ? 1 : 0; // ohne Probeklausur-Tag und letzten Tag
   // höchstens 3 Abschnitte pro Tag (ca. 1 Stunde mit Session); was nicht passt, kommt in den Lern-Sessions dran
-  const all = [...order.map(x => ({ k: 'part', p: x.p, m: x.m })), ...order.filter(x => x.m < 60).map(x => ({ k: 'rep', p: x.p, m: x.m }))];
+  const all = [...order.map(x => ({ k: 'part', p: x.p, m: x.m, neu: x.neu })), ...order.filter(x => x.m < 60).map(x => ({ k: 'rep', p: x.p, m: x.m }))];
   const slots = all.slice(0, learnDays * 3);
   const per = learnDays ? Math.max(1, Math.ceil(slots.length / learnDays)) : 0;
   buildPlan.skipped = Math.max(0, order.length - slots.filter(s => s.k === 'part').length);
@@ -155,7 +155,7 @@ function itemHtml(ex, it, date, t0) {
   const done = !!ex.done[id];
   const tp = it.p && t0.find(t => t.parts.includes(it.p));
   const L = {
-    part: [`📖 ${esc(it.p?.title || '')}`, `Lernen + Aufgaben${tp ? ' · ' + esc(tp.title) : ''}${it.m < 45 ? ' · fällt dir noch schwer' : ''}`, tp ? `#/thema/${tp.id}/lernen/${it.p.id}` : '#/'],
+    part: [`📖 ${esc(it.p?.title || '')}`, `Lernen + Aufgaben${tp ? ' · ' + esc(tp.title) : ''}${it.neu ? ' · noch nicht geübt' : it.m < 45 ? ' · fällt dir noch schwer' : ''}`, tp ? `#/thema/${tp.id}/lernen/${it.p.id}` : '#/'],
     rep: [`🔁 Wiederholen: ${esc(it.p?.title || '')}`, 'Aufgaben nochmal, diesmal ohne Tipps', tp ? `#/thema/${tp.id}/aufgaben/${it.p.id}` : '#/'],
     session: ['⏱️ Lern-Session', `Karteikarten + kurze Aufgaben in ${esc(subject(ex.sid)?.name || '')}`, `#/session/${ex.sid}`],
     probe: [`📝 ${W(ex).probe}`, `${ex.minutes} Minuten, wie echt`, `#/${W(ex).base}/${ex.id}/probe`],
@@ -168,6 +168,17 @@ function itemHtml(ex, it, date, t0) {
     <a href="${L[2]}" data-plgo="${esc(id)}"><b>${L[0]}</b><small>${L[1]} · ${min} Min.</small></a></li>`;
 }
 
+// Ein Satz zum Stand: „schwer“ nur, wenn wirklich geübt wurde. Neues ist neu, nicht schwer.
+function standTxt(parts, good) {
+  const ms = parts.filter(p => !p.exam && (p.tasks.length || p.cards.length || p.merke.length)).map(p => mastery(p.pk));
+  const neu = ms.filter(m => m == null).length, weak = ms.filter(m => m != null && m < 45).length;
+  const A = n => `${n} ${n === 1 ? 'Abschnitt' : 'Abschnitte'}`;
+  if (weak && neu) return `${A(weak)} ${weak === 1 ? 'fällt' : 'fallen'} dir noch schwer, ${neu} hast du noch nicht geübt. Die kommen zuerst.`;
+  if (weak) return `${A(weak)} ${weak === 1 ? 'fällt' : 'fallen'} dir noch schwer. ${weak === 1 ? 'Der kommt' : 'Die kommen'} zuerst.`;
+  if (neu) return `${A(neu)} hast du noch nicht geübt. ${neu === 1 ? 'Der kommt' : 'Die kommen'} zuerst.`;
+  return good;
+}
+
 async function examPage(app, ex) {
   const s = subject(ex.sid), c = course(ex.cid);
   const ts = (await Promise.all(ex.topics.map(id => topic(id).catch(() => null)))).filter(Boolean);
@@ -175,7 +186,6 @@ async function examPage(app, ex) {
   setChatCtx({ subjectId: ex.sid, subject: s?.name, level: c?.level, course: c?.id, courseName: c?.name, label: ex.title });
   const n = daysLeft(ex), plan = buildPlan(ex, parts);
   const pr = progressOf(parts);
-  const weak = parts.filter(p => (mastery(p.pk) ?? 0) < 45).length;
   let h = `<div style="--c:${colorVar(ex.sid)}"><div class="crumbs"><a href="#/">Start</a> › <a href="#/klausur">Klausur vorbereiten</a> › ${esc(ex.title)}</div>
     <div class="banner"><span class="emo big" aria-hidden="true">${ex.type === 'abi' ? '🎓' : subjEmoji(ex.sid)}</span><div class="banner-b"><h1>${esc(ex.title)}</h1>
     <p class="muted" style="margin:4px 0 0">${esc(s?.name || '')} ${c ? '(' + esc(c.level) + ')' : ''} · ${fmt(ex.date + 'T00:00', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · <b>${left(n)}</b></p>
@@ -183,13 +193,13 @@ async function examPage(app, ex) {
   const others = exams().filter(x => x !== ex && !isTest(x) && daysLeft(x) >= 0).length;
   h += `<p class="row exnav"><a class="b sm ghost" href="#/klausur">← Alle Klausuren${others ? ` (${others + 1})` : ''}</a><a class="b sm" href="#/klausur/neu">＋ Weitere Klausur eintragen</a></p>`;
   if (n < 0) {
-    h += `<div class="panel"><h3>Die Klausur ist vorbei.</h3><p class="muted">Viel Erfolg gehabt! Du kannst trotzdem noch Probeklausuren schreiben.</p></div>`;
+    h += `<div class="panel"><h2 class="t3">Die Klausur ist vorbei.</h2><p class="muted">Hoffentlich lief es gut! Du kannst trotzdem noch Probeklausuren schreiben.</p></div>`;
   } else {
     const today = plan[0];
     const skipped = buildPlan.skipped;
-    h += `<section class="panel"><h2 style="margin:0 0 4px">Heute dran${today ? ` <span class="tag">ca. ${dayMin(ex, today)} Min.</span>` : ''}</h2><p class="muted small" style="margin:0 0 10px">${weak ? `${weak} Abschnitt${weak > 1 ? 'e fallen' : ' fällt'} dir noch schwer, die kommen zuerst.` : 'Gut vorbereitet! Jetzt geht es ums Wiederholen.'} Der Plan passt sich jeden Tag an deinen Stand an.${skipped ? ` ${skipped} Abschnitt${skipped > 1 ? 'e passen' : ' passt'} zeitlich nicht mehr rein. Die kommen in den Lern-Sessions dran.` : ''}</p>
+    h += `<section class="panel"><h2 style="margin:0 0 4px">Heute dran${today ? ` <span class="tag">ca. ${dayMin(ex, today)} Min.</span>` : ''}</h2><p class="muted small" style="margin:0 0 10px">${standTxt(parts, 'Gut vorbereitet! Jetzt geht es ums Wiederholen.')} Der Plan passt sich jeden Tag an deinen Stand an.${skipped ? ` ${skipped} Abschnitt${skipped > 1 ? 'e passen' : ' passt'} zeitlich nicht mehr rein. Die kommen in den Lern-Sessions dran.` : ''}</p>
       ${today ? `<ul class="plan">${today.items.map(it => itemHtml(ex, it, today.date, ts)).join('')}</ul>` : `<p>Heute ist die Klausur. Kurz die Merke-Kästen durchgehen, dann: viel Erfolg! 🍀</p>`}</section>`;
-    if (plan.length > 1) h += `<details class="panel plan-all"><summary><b>Ganzer Lernplan</b> (${plan.length} Tage)</summary>${plan.slice(1).map(d => `<h4>${fmt(d.date)} · ca. ${dayMin(ex, d)} Min.</h4><ul class="plan">${d.items.map(it => itemHtml(ex, it, d.date, ts)).join('')}</ul>`).join('')}</details>`;
+    if (plan.length > 1) h += `<details class="panel plan-all"><summary><b>Ganzer Lernplan</b> (${plan.length} Tage)</summary>${plan.slice(1).map(d => `<h3 class="t4">${fmt(d.date)} · ca. ${dayMin(ex, d)} Min.</h3><ul class="plan">${d.items.map(it => itemHtml(ex, it, d.date, ts)).join('')}</ul>`).join('')}</details>`;
   }
   h += `<section class="panel"><h2 style="margin:0 0 6px">📝 Probeklausur</h2><p class="muted" style="margin:0 0 10px">${ex.minutes} Minuten, Aufgaben mit Operatoren und BE wie in der echten Klausur. Keine Tipps, der KI-Chat ist bis zur Abgabe gesperrt. Danach siehst du den Erwartungshorizont und deine Punkte.</p>
     ${ex.probes?.length ? `<ul class="probes">${ex.probes.slice(-5).reverse().map(p => `<li><b>${p.np} Notenpunkte</b> <span class="muted">${p.pts}/${p.max} BE · ${fmt(p.at)}</span></li>`).join('')}</ul>` : ''}
@@ -277,9 +287,9 @@ async function testOverview(app, sidPre, toForm = false) {
 function buildTestPlan(ex, parts) {
   const n = daysLeft(ex);
   if (n <= 0) return [];
-  const order = parts.map(p => ({ p, m: mastery(p.pk) ?? 0 })).sort((a, b) => a.m - b.m);
+  const order = parts.map(p => ({ p, m: mastery(p.pk) ?? 0, neu: mastery(p.pk) == null })).sort((a, b) => a.m - b.m);
   const learnDays = n - 1;
-  const slots = [...order.map(x => ({ k: 'part', p: x.p, m: x.m })), ...order.filter(x => x.m < 60).map(x => ({ k: 'rep', p: x.p, m: x.m }))].slice(0, learnDays * 2);
+  const slots = [...order.map(x => ({ k: 'part', p: x.p, m: x.m, neu: x.neu })), ...order.filter(x => x.m < 60).map(x => ({ k: 'rep', p: x.p, m: x.m }))].slice(0, learnDays * 2);
   const per = learnDays ? Math.max(1, Math.min(2, Math.ceil(slots.length / learnDays))) : 0;
   buildTestPlan.skipped = Math.max(0, order.length - slots.filter(x => x.k === 'part').length);
   const days = [];
@@ -300,7 +310,6 @@ async function testPage(app, ex) {
   setChatCtx({ subjectId: ex.sid, subject: s?.name, level: c?.level, course: c?.id, courseName: c?.name, label: ex.title });
   const n = daysLeft(ex), plan = buildTestPlan(ex, parts);
   const pr = progressOf(parts);
-  const weak = parts.filter(p => (mastery(p.pk) ?? 0) < 45).length;
   const tlink = p => { const t = ts.find(x => x.parts.includes(p)); return t ? `#/thema/${t.id}/lernen/${p.id}` : '#/'; };
   let h = `<div style="--c:${colorVar(ex.sid)}"><div class="crumbs"><a href="#/">Start</a> › <a href="#/test">Test vorbereiten</a> › ${esc(ex.title)}</div>
     <div class="banner"><span class="emo big" aria-hidden="true">📋</span><div class="banner-b"><h1>${esc(ex.title)}</h1>
@@ -309,12 +318,12 @@ async function testPage(app, ex) {
   const others = exams().filter(x => x !== ex && isTest(x) && daysLeft(x) >= 0).length;
   h += `<p class="row exnav"><a class="b sm ghost" href="#/test">← Alle Tests${others ? ` (${others + 1})` : ''}</a><a class="b sm" href="#/test/neu">＋ Weiteren Test eintragen</a></p>`;
   if (!parts.length) h += '<div class="panel"><p class="muted" style="margin:0">Die Abschnitte dieses Tests gibt es nicht mehr. Trag den Test neu ein.</p></div>';
-  else if (n < 0) h += '<div class="panel"><h3>Der Test ist vorbei.</h3><p class="muted">Viel Erfolg gehabt! Du kannst trotzdem noch Übungstests schreiben.</p></div>';
+  else if (n < 0) h += '<div class="panel"><h2 class="t3">Der Test ist vorbei.</h2><p class="muted">Hoffentlich lief es gut! Du kannst trotzdem noch Übungstests schreiben.</p></div>';
   else {
     const today = plan[0], skipped = buildTestPlan.skipped;
-    h += `<section class="panel"><h2 style="margin:0 0 4px">Heute dran${today ? ` <span class="tag">ca. ${dayMin(ex, today)} Min.</span>` : ''}</h2><p class="muted small" style="margin:0 0 10px">${weak ? `${weak} Abschnitt${weak > 1 ? 'e fallen' : ' fällt'} dir noch schwer, die kommen zuerst.` : 'Gut vorbereitet! Jetzt nur noch wiederholen.'}${skipped ? ` ${skipped} Abschnitt${skipped > 1 ? 'e passen' : ' passt'} zeitlich nicht mehr in den Plan. Schau sie dir trotzdem kurz an.` : ''}</p>
+    h += `<section class="panel"><h2 style="margin:0 0 4px">Heute dran${today ? ` <span class="tag">ca. ${dayMin(ex, today)} Min.</span>` : ''}</h2><p class="muted small" style="margin:0 0 10px">${standTxt(parts, 'Gut vorbereitet! Jetzt nur noch wiederholen.')}${skipped ? ` ${skipped} Abschnitt${skipped > 1 ? 'e passen' : ' passt'} zeitlich nicht mehr in den Plan. Schau sie dir trotzdem kurz an.` : ''}</p>
       ${today ? `<ul class="plan">${today.items.map(it => itemHtml(ex, it, today.date, ts)).join('')}</ul>` : '<p>Heute ist der Test. Kurz die Merke-Kästen durchgehen, dann: viel Erfolg! 🍀</p>'}</section>`;
-    if (plan.length > 1) h += `<details class="panel plan-all"><summary><b>Ganzer Plan</b> (${plan.length} Tage)</summary>${plan.slice(1).map(d => `<h4>${fmt(d.date)} · ca. ${dayMin(ex, d)} Min.</h4><ul class="plan">${d.items.map(it => itemHtml(ex, it, d.date, ts)).join('')}</ul>`).join('')}</details>`;
+    if (plan.length > 1) h += `<details class="panel plan-all"><summary><b>Ganzer Plan</b> (${plan.length} Tage)</summary>${plan.slice(1).map(d => `<h3 class="t4">${fmt(d.date)} · ca. ${dayMin(ex, d)} Min.</h3><ul class="plan">${d.items.map(it => itemHtml(ex, it, d.date, ts)).join('')}</ul>`).join('')}</details>`;
   }
   h += `<section class="panel"><h2 style="margin:0 0 6px">📝 Übungstest</h2><p class="muted" style="margin:0 0 10px">${ex.minutes} Minuten, 2–4 Aufgaben mit Operatoren und BE, nur zu deinen Abschnitten. Keine Tipps, der KI-Chat ist bis zur Abgabe gesperrt. Danach siehst du den Erwartungshorizont und deine Punkte.</p>
     ${ex.probes?.length ? `<ul class="probes">${ex.probes.slice(-5).reverse().map(p => `<li><b>${p.np} Notenpunkte</b> <span class="muted">${p.pts}/${p.max} BE · ${fmt(p.at)}</span></li>`).join('')}</ul>` : ''}
@@ -415,11 +424,11 @@ async function probeView(app, ex) {
       } else {
         if (!hasKey() && !(await ensureKey())) return;
         app.querySelectorAll('[data-p]').forEach(b => { b.disabled = true; });
-        msg.innerHTML = `<p class="msg"><span class="spin" aria-hidden="true"></span> Die KI erstellt ${isTest(ex) ? 'deinen Übungstest' : 'deine Probeklausur'}. Das dauert etwa eine Minute …</p>`;
+        const wait = waitBox(msg, `Die KI erstellt ${isTest(ex) ? 'deinen Übungstest' : 'deine Probeklausur'}. Das kann über eine Minute dauern`);
         try {
-          const r = await api('/api/exam', { ctx, partText: examText(ts, isTest(ex) ? ex.parts : null), minutes, test: isTest(ex), abi: !isTest(ex) && (ex.type === 'abi' || abiShare() >= 0.35) }, { timeout: 150000 });
+          const r = await api('/api/exam', { ctx, partText: examText(ts, isTest(ex) ? ex.parts : null), minutes, test: isTest(ex), abi: !isTest(ex) && (ex.type === 'abi' || abiShare() >= 0.35) }, { timeout: 150000, signal: wait.signal });
           k = { title: r.title, sit: r.sit, tasks: r.tasks.map(t => ({ p: t.p, op: t.op || '', afb: t.afb || '', be: t.be || 4, s: t.s || [], kw: t.kw || [], sit: t.sit || '' })), src: 'ai', models: r.models };
-        } catch (er) { msg.innerHTML = `<p class="msg no">${esc(er.message)}</p>`; app.querySelectorAll('[data-p]').forEach(b => { b.disabled = false; }); return; }
+        } catch (er) { wait.done(); msg.innerHTML = er.code === 'cancel' ? '<p class="muted small">Abgebrochen.</p>' : `<p class="msg no">${esc(er.message)}</p>`; app.querySelectorAll('[data-p]').forEach(b => { b.disabled = false; }); return; }
       }
       ex.run = { ...k, minutes: mins, at: Date.now(), answers: {}, key };
       save(); window.dispatchEvent(new Event('lernapp:nav')); probeView(app, ex);
@@ -438,7 +447,7 @@ async function probeView(app, ex) {
     <div class="sessbar"><div class="sb-t"><span id="prt">⏱</span><span>${run.tasks.length} Aufgaben · ${max} BE</span></div><div class="sb-p"><i id="prp" style="width:0%"></i></div>
     <div class="sb-b"><button class="b sm pri" data-p="submit">Abgeben</button></div></div>
     <h1 style="margin:0 0 10px">${esc(run.title || w.probe)}</h1>
-    ${run.sit ? `<section class="sec sitbox"><h3>Material</h3><div>${run.sit}</div></section>` : ''}
+    ${run.sit ? `<section class="sec sitbox"><h2 class="t3">Material</h2><div>${run.sit}</div></section>` : ''}
     ${run.tasks.map((t, i) => {
       const op = t.op ? findOp(run.key, t.op) : null;
       return `<article class="task ptask" data-i="${i}"><div class="th"><b>${letter(i)})</b>${op ? `<button type="button" class="opchip" data-op="${i}" aria-expanded="false">${esc(op.name.charAt(0).toUpperCase() + op.name.slice(1))} <span aria-hidden="true">ⓘ</span></button>` : ''}${t.afb ? `<span class="pf">${esc(t.afb)}</span>` : ''}<span class="pf">${t.be} BE</span></div>
@@ -494,9 +503,9 @@ async function results(app, ex, ts, head, ctx) {
         const kw = (t.kw || []).map(([label, m]) => ({ label, hit: (m || []).some(x => norm(a).includes(norm(x))) }));
         return `<article class="task ptask"><div class="th"><b>${String.fromCharCode(97 + i)})</b>${t.op ? `<span class="pf">${esc(t.op)}</span>` : ''}${t.afb ? `<span class="pf">${esc(t.afb)}</span>` : ''}<span class="pf">${t.be} BE</span></div>
           <div class="prompt">${t.p.replace(/^[a-h]\)\s*/, '')}</div>
-          <div class="pans"><h4>Deine Lösung</h4>${a.trim() ? `<p>${esc(a).replace(/\n/g, '<br>')}</p>` : '<p class="muted">(nichts geschrieben)</p>'}</div>
+          <div class="pans"><h3 class="t4">Deine Lösung</h3>${a.trim() ? `<p>${esc(a).replace(/\n/g, '<br>')}</p>` : '<p class="muted">(nichts geschrieben)</p>'}</div>
           ${kw.length ? `<div class="kw">${kw.map(x => `<span class="${x.hit ? 'hit' : 'miss'}">${x.hit ? '✓' : '✗'} ${esc(x.label)}</span>`).join('')}</div>` : ''}
-          <div class="sol"><h4>Erwartungshorizont</h4><ul class="chk-list">${t.s.map(x => `<li>${x}</li>`).join('')}</ul></div>
+          <div class="sol"><h3 class="t4">Erwartungshorizont</h3><ul class="chk-list">${t.s.map(x => `<li>${x}</li>`).join('')}</ul></div>
           ${run.fb[i] ? `<p class="aifb">🤖 ${esc(run.fb[i])}</p>` : ''}
           <label class="ptsrow">Deine Punkte <input class="in-txt sm" type="number" min="0" max="${t.be}" step="1" data-pt="${i}" value="${run.pts[i] ?? ''}" inputmode="numeric"> / ${t.be} BE</label></article>`;
       }).join('')}
@@ -520,12 +529,12 @@ async function results(app, ex, ts, head, ctx) {
     const a = e.target.closest('[data-r]')?.dataset.r;
     if (a === 'ai') {
       const msg = app.querySelector('.upmsg'), btn = e.target.closest('[data-r]');
-      btn.disabled = true; msg.innerHTML = '<p class="msg"><span class="spin" aria-hidden="true"></span> Die KI liest deine Lösungen …</p>';
+      btn.disabled = true; const wait = waitBox(msg, 'Die KI liest deine Lösungen');
       try {
-        const r = await api('/api/grade', { ctx, sit: plain(run.sit || ''), tasks: run.tasks.map((t, i) => ({ p: plain(t.p), be: t.be, s: t.s.map(plain), a: run.answers[i] || '' })) }, { timeout: 120000 });
+        const r = await api('/api/grade', { ctx, sit: plain(run.sit || ''), tasks: run.tasks.map((t, i) => ({ p: plain(t.p), be: t.be, s: t.s.map(plain), a: run.answers[i] || '' })) }, { timeout: 120000, signal: wait.signal });
         r.results.forEach((x, i) => { run.pts[i] = x.points; run.fb[i] = x.fb; });
         save(); draw();
-      } catch (er) { msg.innerHTML = `<p class="msg no">${esc(er.message)}</p>`; btn.disabled = false; }
+      } catch (er) { wait.done(); msg.innerHTML = er.code === 'cancel' ? '<p class="muted small">Abgebrochen.</p>' : `<p class="msg no">${esc(er.message)}</p>`; btn.disabled = false; }
     } else if (a === 'save') {
       const sum = run.tasks.reduce((x, t, i) => x + (Number(run.pts[i]) || 0), 0);
       (ex.probes ||= []).push({ at: Date.now(), pts: sum, max, np: notenpunkte(max ? sum / max * 100 : 0) });

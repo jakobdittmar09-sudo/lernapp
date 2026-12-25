@@ -39,10 +39,11 @@ export function hello() {
 // KI nutzbar? (Server erreichbar, KI eingerichtet)
 export const aiReady = async () => { const h = await hello(); return !!(h.ok && h.ai); };
 
-export async function api(path, data, { timeout = 90000, method } = {}) {
+export async function api(path, data, { timeout = 90000, method, signal } = {}) {
   if (!API_URL) throw new ApiErr('offline', 'Der Server ist noch nicht eingerichtet.');
   if (!state().key) throw new ApiErr('nokey', 'Dafür brauchst du das Klassen-Passwort.');
   const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), timeout);
+  signal?.addEventListener('abort', () => ctrl.abort(), { once: true }); // „Abbrechen“ gedrückt
   let r;
   try {
     r = await fetch(API_URL + path, {
@@ -52,6 +53,7 @@ export async function api(path, data, { timeout = 90000, method } = {}) {
       signal: ctrl.signal
     });
   } catch (e) {
+    if (signal?.aborted) throw new ApiErr('cancel', 'Abgebrochen.');
     throw new ApiErr('offline', e.name === 'AbortError' ? 'Der Server hat zu lange gebraucht. Versuch es nochmal.' : 'Keine Verbindung zum Server. Bist du online?');
   } finally { clearTimeout(t); }
   let d = {};

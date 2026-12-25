@@ -1,7 +1,7 @@
 // Start der App: Seitenwechsel über die Adresse (#/…), damit es auch auf GitHub Pages läuft.
 import { loadIndex, syncCatalog } from './data.js';
-import { state, streak, todayCount, goal, openSession } from './store.js';
-import { renderMath, runCleanup, toast } from './ui.js';
+import { state, streak, bestStreak, pref, todayCount, goal, openSession } from './store.js';
+import { esc, renderMath, runCleanup, toast } from './ui.js';
 import { hello, hasKey } from './api.js';
 import { initChat, setChatCtx, refreshChat } from './chat.js';
 import { home } from './views/home.js';
@@ -42,7 +42,8 @@ function updateHeader() {
   const st = document.getElementById('hstreak');
   st.innerHTML = `<span aria-hidden="true">🔥</span> ${s}<span class="hl"> ${s === 1 ? 'Tag' : 'Tage'}</span>`;
   st.classList.toggle('cold', s === 0);
-  st.setAttribute('aria-label', `Serie: ${s} ${s === 1 ? 'Tag' : 'Tage'} am Stück`);
+  st.hidden = !pref('streak');
+  st.setAttribute('aria-label', `Serie: ${s} ${s === 1 ? 'Lerntag' : 'Lerntage'}`);
   const gl = document.getElementById('hgoal');
   gl.innerHTML = `<span aria-hidden="true">🎯</span> ${Math.min(n, g)}/${g}`;
   gl.classList.toggle('done', n >= g);
@@ -51,8 +52,9 @@ function updateHeader() {
 window.addEventListener('lernapp:progress', () => { updateHeader(); updateCont(decodeURIComponent(location.hash.replace(/^#/, '')) || '/'); });
 window.addEventListener('lernapp:goal', () => {
   const s = streak();
+  bestStreak(); // Rekord merken
   // Bei einem Serien-Meilenstein kommt statt der normalen Meldung die kurze Feier (nie beides)
-  if (!celebrateStreak(s)) toast(`🎯 Tagesziel geschafft! 🔥 ${s} ${s === 1 ? 'Tag' : 'Tage'} am Stück`);
+  if (!celebrateStreak(s)) toast('🎯 Tagesziel geschafft! Für heute reicht das.');
   const gl = document.getElementById('hgoal');
   gl.classList.remove('pop'); void gl.offsetWidth; gl.classList.add('pop');
 });
@@ -144,7 +146,11 @@ async function route() {
       await view(app, ...m.slice(1));
     } catch (err) {
       console.error(err);
-      app.innerHTML = `<div class="panel"><h3>Das hat nicht geklappt</h3><p class="muted">${String(err.message || err)}</p><a class="b" href="#/">Zur Startseite</a></div>`;
+      const gone = /nicht gefunden/.test(err.message || '');
+      app.innerHTML = gone ? `<div class="panel"><h1 class="t3">Das gibt es hier nicht (mehr)</h1><p>Vielleicht wurde das Thema gelöscht. Dein Fortschritt in den anderen Themen ist gespeichert.</p><div class="row"><a class="b pri" href="#/">Zur Startseite</a></div></div>`
+        : `<div class="panel"><h1 class="t3">Diese Seite konnte nicht geladen werden</h1><p>Dein Fortschritt ist gespeichert. Prüf kurz dein Internet und versuch es nochmal.</p>
+        <div class="row"><button type="button" class="b pri" data-retry>Nochmal versuchen</button><a class="b" href="#/">Zur Startseite</a></div><p class="muted small">Fehler: ${esc(err.message || err)}</p></div>`;
+      if (!gone) app.querySelector('[data-retry]').onclick = () => route();
     }
     renderMath(app);
     updateCont(path); // nach der Seite: die merkt sich z. B. den zuletzt geöffneten Abschnitt
@@ -166,5 +172,7 @@ features();
 // Offline-Ersatz und „App installieren“ (nur online über https, nicht beim lokalen Testen)
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 loadIndex().then(route).then(sync).catch(err => {
-  app.innerHTML = `<div class="panel"><h3>Inhalte konnten nicht geladen werden</h3><p class="muted">${String(err.message || err)}</p></div>`;
+  app.innerHTML = `<div class="panel"><h1 class="t3">Die App konnte nicht geladen werden</h1><p>Dein Fortschritt ist gespeichert. Prüf kurz dein Internet und versuch es nochmal.</p>
+    <div class="row"><button type="button" class="b pri" data-retry>Nochmal versuchen</button></div><p class="muted small">Fehler: ${esc(err.message || err)}</p></div>`;
+  app.querySelector('[data-retry]').onclick = () => location.reload();
 });

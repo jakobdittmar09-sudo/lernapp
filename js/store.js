@@ -4,7 +4,7 @@ const KEY = 'lernapp-v1';
 
 function fresh() {
   // key = Klassen-Passwort, client = zufällige Gerätekennung, gen = von der KI erzeugte Aufgaben
-  return { v: 1, profile: null, hist: {}, tasks: {}, wrong: {}, cards: {}, games: {}, count: { tasks: 0, cards: 0, games: 0 }, customSubjects: [], customCourses: [], days: {}, last: null, key: null, client: null, gen: {} };
+  return { v: 1, profile: null, hist: {}, tasks: {}, wrong: {}, cards: {}, games: {}, count: { tasks: 0, cards: 0, games: 0 }, customSubjects: [], customCourses: [], days: {}, last: null, key: null, client: null, gen: {}, prefs: {}, best: 0 };
 }
 
 let S = (() => {
@@ -52,18 +52,47 @@ function tick() {
   if (before < goal() && before + 1 >= goal()) setTimeout(() => window.dispatchEvent(new CustomEvent('lernapp:goal')), 0);
   setTimeout(() => window.dispatchEvent(new CustomEvent('lernapp:progress')), 0);
 }
-// Serie: Tage am Stück mit erreichtem Tagesziel. Heute zählt mit, sobald das Ziel geschafft ist;
-// solange heute noch nicht geschafft ist, bleibt die Serie von gestern stehen.
-export function streak() {
-  const g = goal(), d = new Date();
-  let n = 0;
-  if ((S.days[dayKey(d)] || 0) >= g) n = 1;
+// Serie: Lerntage mit erreichtem Tagesziel. Bis zu 2 Pausentage pro Woche (Mo–So) unterbrechen sie nicht,
+// damit niemand Angst haben muss, einen Tag frei zu machen. Pausentage zählen nicht mit.
+// Heute zählt mit, sobald das Ziel geschafft ist; vorher ist heute einfach noch offen.
+export const PAUSES = 2;
+const mondayOf = d => { const x = new Date(d); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
+export function streakInfo() {
+  const g = goal(), d = new Date(), miss = {}, first = Object.keys(S.days).sort()[0] || dayKey();
+  let n = 0, start = null;
+  if ((S.days[dayKey(d)] || 0) >= g) { n = 1; start = dayKey(d); }
   for (;;) {
     d.setDate(d.getDate() - 1);
-    if ((S.days[dayKey(d)] || 0) >= g) n++; else break;
+    const k = dayKey(d);
+    if (k < first) break;
+    if ((S.days[k] || 0) >= g) { n++; start = k; continue; }
+    const w = dayKey(mondayOf(d));
+    miss[w] = (miss[w] || 0) + 1;
+    if (miss[w] > PAUSES) break;
   }
-  return n;
+  return { n, start };
 }
+export const streak = () => streakInfo().n;
+// Längste Serie bisher: bleibt stehen, auch wenn eine Serie endet
+export function bestStreak() {
+  const n = streak();
+  if (n > (S.best || 0)) { S.best = n; save(); }
+  return S.best || 0;
+}
+// Diese Woche (Mo bis heute) und die letzte Woche bis zum gleichen Wochentag, damit der Vergleich fair ist
+export function weekStats() {
+  const g = goal(), mon = mondayOf(new Date()), len = (new Date().getDay() + 6) % 7 + 1;
+  const sum = off => {
+    let steps = 0, full = 0;
+    for (let i = 0; i < len; i++) { const d = new Date(mon); d.setDate(d.getDate() + off + i); const v = S.days[dayKey(d)] || 0; steps += v; if (v >= g) full++; }
+    return { steps, full };
+  };
+  return { len, now: sum(0), prev: sum(-7) };
+}
+// Eigene Einstellungen: streak = Serie anzeigen, fx = Animation bei Meilensteinen (beide an, bis man sie abschaltet),
+// board = bei den Bestenlisten der Klasse mitmachen (undefined = noch nicht gefragt)
+export const pref = k => S.prefs[k] ?? (k === 'board' ? undefined : true);
+export function setPref(k, v) { S.prefs[k] = v; save(); }
 // Die letzten 7 Tage für die Wochenübersicht
 export function lastDays(n = 7) {
   const out = [], d = new Date();
@@ -100,6 +129,9 @@ export const isDone = taskKey => !!S.tasks[taskKey];
 // Von der KI erzeugte Aufgaben (bleiben auf diesem Gerät, die neuesten zuerst)
 export const genTasks = partKey => S.gen[partKey] || [];
 export function addGenTasks(partKey, list) { S.gen[partKey] = [...list, ...(S.gen[partKey] || [])].slice(0, 24); save(); }
+// Eine KI-Aufgabe entfernen (z. B. weil sie nicht stimmt) und bei „Rückgängig“ wieder an ihren Platz legen
+export function removeGenTask(partKey, i) { const [task] = (S.gen[partKey] || []).splice(i, 1); save(); return task; }
+export function restoreGenTask(partKey, i, task) { (S.gen[partKey] ||= []).splice(i, 0, task); save(); }
 export function markWrong(taskKey) { S.wrong[taskKey] = Date.now(); save(); }
 export function clearWrong(taskKey) { delete S.wrong[taskKey]; save(); }
 export const wrongKeys = () => Object.keys(S.wrong);

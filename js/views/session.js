@@ -105,9 +105,9 @@ export async function sessionView(app, sid) {
       <p class="muted" style="margin:4px 0 0">15–20 Minuten für zwischendurch. Fällige Karten kommen zuerst, dazu Operatoren und kurze Aufgaben aus Abschnitten, die dir noch schwerfallen.</p></div></div>
       ${open ? `<div class="panel sess-resume"><div><b>Du hast eine Session angefangen</b><small>${S.session.i} von ${S.session.items.length} erledigt · ${mins(S.session.elapsed / 1000)} Min.</small></div><button class="b pri" data-s="resume">Weitermachen</button></div>` : ''}
       <div class="panel">
-        <h3 style="margin-top:0">Welches Fach?</h3>
+        <h2 class="t3" style="margin-top:0">Welches Fach?</h2>
         <div class="chips">${[['', 'Alle meine Fächer'], ...allSubs.map(x => [x, subjEmoji(x) + ' ' + subject(x).name])].map(([id, n]) => `<a class="chip${(sid || '') === id ? ' on' : ''}${id && !subs.includes(id) ? ' off' : ''}" href="#/session${id ? '/' + id : ''}">${esc(n)}</a>`).join('')}</div>
-        <h3>Wie?</h3>
+        <h2 class="t3">Wie?</h2>
         <div class="seg" role="radiogroup"><button type="button" role="radio" aria-pressed="true" data-s="mix">Karten + kurze Aufgaben</button><button type="button" role="radio" aria-pressed="false" data-s="cards">Nur Karteikarten</button></div>
         <p id="sprev" style="margin:14px 0">${preview()}</p>
         <button class="b pri big" data-s="go">Session starten</button>
@@ -162,7 +162,7 @@ export async function sessionView(app, sid) {
           <p class="muted small" style="text-align:center;margin:8px 0 0">Erst selbst überlegen, dann antippen zum Umdrehen.</p>
           <div class="fc-rate" hidden><button class="b no" data-r="0">Wusste ich nicht</button><button class="b mid" data-r="1">Unsicher</button><button class="b yes" data-r="2">Wusste ich</button></div></div>`;
       }
-      app.innerHTML = `<div style="--c:${colorVar(x.sid || '')}">${bar()}${paused ? `<div class="panel emptyst"><span class="emo big" aria-hidden="true">☕</span><h3>Pause</h3><p class="muted">Die Zeit läuft gerade nicht. Du kannst die App auch schließen und später weitermachen.</p><button class="b pri" data-s="pause">Weiter</button></div>` : head + body}</div>`;
+      app.innerHTML = `<div style="--c:${colorVar(x.sid || '')}">${bar()}${paused ? `<div class="panel emptyst"><span class="emo big" aria-hidden="true">☕</span><h2 class="t3">Pause</h2><p class="muted">Die Zeit läuft gerade nicht. Du kannst die App auch schließen und später weitermachen.</p><button class="b pri" data-s="pause">Weiter</button></div>` : head + body}</div>`;
       app.querySelector('article.task')?.classList.remove('done');
       renderMath(app);
     };

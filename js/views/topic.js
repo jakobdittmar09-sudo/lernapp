@@ -1,8 +1,8 @@
 // Themen-Seite: Lernpfad mit allen Abschnitten, dann pro Abschnitt die Lernmodi
 // Lernen, Karteikarten, Aufgaben, Spiele (+ Fehler wiederholen)
 import { topic, topicMeta, course, subject, colorVar, gameContent, subjEmoji, normTask, forgetTopic, refreshTopic } from '../data.js';
-import { state, save, mastery, level, isDone, wrongKeys, cardState, isDue, rateCard, progressOf, setLast, genTasks, addGenTasks } from '../store.js';
-import { esc, icons, shuffle, renderMath, onLeave, ring, plain, toast, cleanDeep, ask } from '../ui.js';
+import { state, save, mastery, level, isDone, wrongKeys, cardState, isDue, rateCard, progressOf, setLast, genTasks, addGenTasks, removeGenTask, restoreGenTask, markWrong, clearWrong } from '../store.js';
+import { esc, icons, shuffle, renderMath, onLeave, ring, plain, toast, cleanDeep, ask, waitBox } from '../ui.js';
 import { renderViz } from '../viz.js';
 import { merkeHtml, beispielHtml, handleBeispiel, videosHtml, vidList, handleVideo, createTaskList } from './blocks.js';
 import { GAMES } from '../games/index.js';
@@ -126,7 +126,7 @@ function pathView(t, s) {
   h += '</ol>';
   // Was die Klasse zu diesem Thema hochgeladen hat (sehen alle im Kurs)
   const mats = t.materials || [];
-  h += `<section class="panel mats needs-srv"><div class="subhead" style="margin:0 0 6px"><h3>📎 Material der Klasse</h3><button type="button" class="b sm pri" data-act="upload">📄 Hochladen</button></div>
+  h += `<section class="panel mats needs-srv"><div class="subhead" style="margin:0 0 6px"><h2 class="t3">📎 Material der Klasse</h2><button type="button" class="b sm pri" data-act="upload">📄 Hochladen</button></div>
     ${mats.length ? `<ul class="matlist">${mats.slice(0, 8).map(m => `<li><span class="mat-t">${esc(m.title)}${isNew(m.created) ? ' <span class="tag new">neu</span>' : ''}</span><small class="muted">von ${esc(m.author || 'jemandem')} · ${new Date(m.created).toLocaleDateString('de-DE')}</small></li>`).join('')}</ul>
       <p class="muted small" style="margin:6px 0 0">Die KI nutzt dieses Material im Chat und bei neuen Aufgaben, für alle im Kurs.</p>`
     : `<p class="muted" style="margin:0">Noch nichts hochgeladen. Habt ihr ein neues Arbeitsblatt bekommen? Lad es hoch: Die KI macht daraus einen neuen Abschnitt mit Aufgaben, Karten und Spielen, und alle im Kurs sehen ihn.</p>`}</section>`;
@@ -192,7 +192,7 @@ function videoTop(t, part) {
   const yt = `<a class="b ghost sm" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">Auf YouTube suchen ↗</a>`;
   const wait = hasKey() ? '<p class="muted small vwait" style="margin:0"><span class="spin" aria-hidden="true"></span> Suche passende Videos …</p>'
     : '<p class="muted small" style="margin:0">Mit dem Klassen-Passwort erscheinen hier Videos von simpleclub, Daniel Jung & Co.</p>';
-  return `<section class="sec vsearch vtop" data-q="${esc(q)}"><h3>🎬 Erst das Video</h3>
+  return `<section class="sec vsearch vtop" data-q="${esc(q)}"><h2 class="t3">🎬 Erst das Video</h2>
     ${has ? vidList(part.videos) : ''}<div class="vres">${has ? '' : wait}</div>
     <div class="row vlinks">${has ? `<button type="button" class="b sm needs-yt" data-act="vsearch" data-q="${esc(q)}">Weitere Videos suchen</button>` : ''}${yt}${hasKey() ? '' : '<button type="button" class="b sm" data-act="vkey">Passwort eingeben</button>'}</div></section>`;
 }
@@ -217,17 +217,17 @@ function learnMode(t, part) {
   // Hört gern zu (Lerntyp „auditiv“): den ganzen Abschnitt vorlesen lassen
   if (lt.includes('auditiv') && canSpeak() && (part.merke.length || part.beispiel)) b += '<div class="row" style="margin:0 0 12px"><button type="button" class="b sm" data-speak="all">🔊 Abschnitt vorlesen</button></div>';
   if (part.html) b += part.html;
-  const merke = merkeHtml(part.merke).replace('<h3>Merke</h3>', `<h3>Merke ${spkBtn('merke', 'Merke vorlesen')}</h3>`);
+  const merke = merkeHtml(part.merke).replace('<h2 class="t3">Merke</h2>', `<h2 class="t3">Merke ${spkBtn('merke', 'Merke vorlesen')}</h2>`);
   const viz = part.visuals.map(v => renderViz(v)).join('');
   b += lt.includes('visuell') ? viz + merke : merke + viz; // visuell: erst die Grafik, dann der Text
   // haptisch: Beispiel Schritt für Schritt selbst aufdecken
-  b += beispielHtml(part.beispiel, eb.easy || lt.includes('haptisch')).replace('<h3>Beispiel</h3>', `<h3>Beispiel ${spkBtn('bsp', 'Beispiel vorlesen')}</h3>`);
+  b += beispielHtml(part.beispiel, eb.easy || lt.includes('haptisch')).replace('<h2 class="t3">Beispiel</h2>', `<h2 class="t3">Beispiel ${spkBtn('bsp', 'Beispiel vorlesen')}</h2>`);
   const acts = [];
   if (part.tasks.length) acts.push(`<a class="b pri" href="#/thema/${t.id}/aufgaben/${part.id}">✏️ ${part.tasks.length} Aufgaben</a>`);
   if (part.cards.length) acts.push(`<a class="b" href="#/thema/${t.id}/karten/${part.id}">🗂️ ${part.cards.length} Karteikarten</a>`);
   if (part.tasks.length || part.cards.length) acts.push(`<a class="b" href="#/thema/${t.id}/spiele/${part.id}">🎮 Spielen</a>`);
-  if (acts.length) b += `<section class="sec practice"><h3>Jetzt üben</h3><div class="row">${acts.join('')}</div></section>`;
-  b += `<section class="sec aibox needs-ai"><h3>🤖 Noch nicht ganz klar?</h3>${aiButtons(lt)}</section>`;
+  if (acts.length) b += `<section class="sec practice"><h2 class="t3">Jetzt üben</h2><div class="row">${acts.join('')}</div></section>`;
+  b += `<section class="sec aibox needs-ai"><h2 class="t3">🤖 Noch nicht ganz klar?</h2>${aiButtons(lt)}</section>`;
   b += pager(t, part, 'lernen');
   return { body: b, handler: e => handleSpeak(e, part) || handleBeispiel(e) || handleVideo(e) || handleAi(e) || videoSearch(e) || videoKey(e), after: loadVideos };
 }
@@ -289,7 +289,7 @@ function taskMode(t, part) {
   if (eb.easy) tasks = [...tasks].sort((a, b) => (a.level || 2) - (b.level || 2));
   const tl = createTaskList(tasks, { easy: eb.easy });
   let b = partHead(part) + eb.html;
-  if (!eb.easy && part.merke.length) b += `<details class="sec merke"><summary><b>Merke</b> (aufklappen)</summary>${merkeHtml(part.merke).replace('<section class="sec merke"><h3>Merke</h3>', '').replace('</section>', '')}</details>`;
+  if (!eb.easy && part.merke.length) b += `<details class="sec merke"><summary><b>Merke</b> (aufklappen)</summary>${merkeHtml(part.merke).replace('<section class="sec merke"><h2 class="t3">Merke</h2>', '').replace('</section>', '')}</details>`;
   if (eb.easy) b += merkeHtml(part.merke);
   if (part.exam && part.minutes) b += timerHtml(part.minutes);
   if (part.context) b += `<section class="sec ctx">${part.context}</section>`;
@@ -302,13 +302,13 @@ function taskMode(t, part) {
 function genList(part, easy) {
   const tasks = genTasks(part.pk).map((x, i) => normTask(x, i, part.pk));
   if (!tasks.length) return { tl: null, html: '' };
-  const tl = createTaskList(tasks, { easy });
-  return { tl, html: `<h2 class="subtitle">🤖 Deine KI-Aufgaben <small class="muted">(${tasks.length}, die neuesten oben)</small></h2>` + tl.html().replace(/<b>Aufgabe (\d+)<\/b>/g, '<b>KI-Aufgabe $1</b>') };
+  const tl = createTaskList(tasks, { easy, extra: '<button class="b ghost" type="button" data-act="gendel">Entfernen</button>' });
+  return { tl, html: `<h2 class="subtitle">🤖 Deine KI-Aufgaben <small class="muted">(die neuesten oben)</small></h2><p class="muted small" style="margin:-6px 0 12px">Die KI kann sich irren. Wenn eine Aufgabe nicht stimmt, entfern sie einfach.</p>` + tl.html().replace(/<b>Aufgabe (\d+)<\/b>/g, '<b>KI-Aufgabe $1</b>') };
 }
 function genSection(part) {
   const m = mastery(part.pk);
   const def = m != null && m < 45 ? 'leicht' : m != null && m >= 75 ? 'schwer' : 'mittel';
-  return `<section class="sec gen needs-ai"><h3>🎲 Neue Aufgaben von der KI</h3>
+  return `<section class="sec gen needs-ai"><h2 class="t3">🎲 Neue Aufgaben von der KI</h2>
     <p class="muted small" style="margin:0 0 4px">Die KI erfindet neue Aufgaben genau zu diesem Abschnitt.${def === 'leicht' ? ' Weil er dir noch schwerfällt, ist „Leichter“ ausgewählt: mit Alltagsbeispielen und mehr Tipps.' : def === 'schwer' ? ' Das sitzt schon gut, darum ist „Schwerer“ ausgewählt.' : ''}${learnTypes().length ? ` Etwa die Hälfte passt zu deinem Lerntyp (${esc(typeNames())}).` : ''}</p>
     <div class="row" style="align-items:center"><div class="seg" role="group" aria-label="Schwierigkeit">${[['leicht', 'Leichter'], ['mittel', 'Normal'], ['schwer', 'Schwerer']].map(([k, l]) => `<button type="button" data-diff="${k}" aria-pressed="${k === def}">${l}</button>`).join('')}</div>
     <button class="b pri" type="button" data-act="gen">4 neue Aufgaben</button></div><div class="genmsg" aria-live="polite"></div></section>`;
@@ -316,26 +316,38 @@ function genSection(part) {
 function handleGen(e, part, gen, easy) {
   const d = e.target.closest('[data-diff]');
   if (d) { d.parentElement.querySelectorAll('[data-diff]').forEach(x => x.setAttribute('aria-pressed', x === d)); return true; }
+  const del = e.target.closest('[data-act="gendel"]');
+  if (del) {
+    const art = del.closest('article'), key = art.dataset.key;
+    const i = genTasks(part.pk).findIndex((x, j) => normTask(x, j, part.pk).key === key);
+    if (i < 0) return true;
+    const task = removeGenTask(part.pk, i), was = !!state().wrong[key], box = art.parentElement, next = art.nextSibling;
+    if (was) clearWrong(key);
+    art.remove(); box.hidden = !box.querySelector('article');
+    toast('KI-Aufgabe entfernt.', { undo: () => { restoreGenTask(part.pk, i, task); if (was) markWrong(key); if (box.isConnected) { box.hidden = false; box.insertBefore(art, next?.parentNode === box ? next : null); } } });
+    return true;
+  }
   const btn = e.target.closest('[data-act="gen"]');
   if (!btn) return false;
   (async () => {
     if (!hasKey() && !(await ensureKey())) return;
     const sec = btn.closest('section'), msg = sec.querySelector('.genmsg');
     const difficulty = sec.querySelector('[data-diff][aria-pressed="true"]')?.dataset.diff || 'mittel';
-    btn.disabled = true; btn.innerHTML = '<span class="spin" aria-hidden="true"></span> Die KI denkt nach …';
-    msg.innerHTML = '';
+    btn.disabled = true;
+    const wait = waitBox(msg, 'Die KI denkt sich 4 Aufgaben aus');
     try {
       const existing = [...part.tasks, ...genTasks(part.pk).map((x, i) => normTask(x, i, part.pk))].map(x => plain(x.prompt) || plain(x.checks?.[0]?.q || '')).filter(Boolean).slice(0, 15);
-      const r = await api('/api/generate', { ctx: apiCtx(), partText: partPlain(part), existing, count: 4, difficulty, abi: abiShare(), learn: learnPayload() });
+      const r = await api('/api/generate', { ctx: apiCtx(), partText: partPlain(part), existing, count: 4, difficulty, abi: abiShare(), learn: learnPayload() }, { signal: wait.signal });
+      wait.done();
       const stamp = Date.now().toString(36);
       addGenTasks(part.pk, r.tasks.map((x, i) => ({ ...cleanDeep(x), id: 'g' + stamp + i })));
       gen.list = genList(part, easy);
       const box = document.getElementById('genlist');
-      box.innerHTML = gen.list.html; renderMath(box);
+      box.innerHTML = gen.list.html; box.hidden = false; renderMath(box);
       toast(`${r.tasks.length} neue Aufgaben sind da!`);
       box.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } catch (er) { msg.innerHTML = errBox(er); }
-    btn.disabled = false; btn.textContent = '4 neue Aufgaben';
+    } catch (er) { wait.done(); msg.innerHTML = er.code === 'cancel' ? '<p class="muted small">Abgebrochen.</p>' : errBox(er); }
+    btn.disabled = false;
   })();
   return true;
 }
@@ -343,7 +355,7 @@ function handleGen(e, part, gen, easy) {
 // ---------- Timer für Probeklausuren ----------
 const mmss = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 function timerHtml(min) {
-  return `<section class="sec"><h3>Timer: ${min} Minuten</h3><div class="row" style="align-items:center;margin-top:0"><span class="clock" data-left="${min * 60}">${mmss(min * 60)}</span><button type="button" class="b pri" data-act="tstart">Start</button><button type="button" class="b" data-act="treset">Zurücksetzen</button></div>
+  return `<section class="sec"><h2 class="t3">Timer: ${min} Minuten</h2><div class="row" style="align-items:center;margin-top:0"><span class="clock" data-left="${min * 60}">${mmss(min * 60)}</span><button type="button" class="b pri" data-act="tstart">Start</button><button type="button" class="b" data-act="treset">Zurücksetzen</button></div>
     <p class="muted small" style="margin:8px 0 0">Erst alles auf Papier rechnen, dann Teil für Teil kontrollieren.</p></section>`;
 }
 let examIv = null;
@@ -368,7 +380,7 @@ function handleTimer(e, min) {
 function errorMode(t) {
   const wk = new Set(wrongKeys());
   const tasks = t.parts.flatMap(withGen).filter(x => wk.has(x.key));
-  if (!tasks.length) return { body: `<div class="panel"><h3>Keine offenen Fehler</h3><p class="muted">Alle Aufgaben, bei denen du dich vertan hattest, hast du inzwischen ohne Fehler gelöst. Stark!</p><a class="b" href="#/thema/${t.id}/aufgaben">Zu den Aufgaben</a></div>`, handler: null };
+  if (!tasks.length) return { body: `<div class="panel"><h2 class="t3">Keine offenen Fehler</h2><p class="muted">Alle Aufgaben, bei denen du dich vertan hattest, hast du inzwischen ohne Fehler gelöst. Stark!</p><a class="b" href="#/thema/${t.id}/aufgaben">Zu den Aufgaben</a></div>`, handler: null };
   const tl = createTaskList(tasks, { easy: true });
   return { body: `<div class="parthead"><span class="src">${esc(t.title)}</span><h1>Fehler wiederholen</h1></div><p class="muted">Diese Aufgaben haben beim ersten Mal nicht geklappt. Löst du sie jetzt ohne Fehler, verschwinden sie aus der Liste.</p>` + tl.html(), handler: e => tl.onClick(e) };
 }
@@ -398,7 +410,7 @@ function cardMode(app, t, scope) {
     cur = queue[0];
     if (!cur) {
       const next = all.map(c => cardState(c.id).due).filter(d => d > Date.now()).sort((a, b) => a - b)[0];
-      root.innerHTML = `<div class="panel" style="text-align:center"><h3>${doneN ? `Geschafft: ${doneN} Karten!` : 'Gerade ist keine Karte dran.'}</h3>
+      root.innerHTML = `<div class="panel" style="text-align:center"><h2 class="t3">${doneN ? `Geschafft: ${doneN} Karten!` : 'Gerade ist keine Karte dran.'}</h2>
         <p class="muted">${next ? 'Die nächste Karte ist am ' + new Date(next).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) + ' wieder dran.' : ''} Karten, die du gewusst hast, kommen in ein höheres Fach und erst nach ein paar Tagen wieder.</p>
         ${boxes()}<div class="row" style="justify-content:center"><button class="b pri" data-act="practice">Trotzdem alle üben</button></div></div>`;
       return;
