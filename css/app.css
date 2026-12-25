@@ -1,4 +1,4 @@
-/* Stil A: hell und bunt (dunkler Modus automatisch wie das Gerät) */
+/* Stil A: hell und bunt. Dunkel automatisch wie das Gerät oder fest im Profil gewählt (js/theme.js) */
 :root{
   color-scheme:light dark;
   --bg:light-dark(#f5f4fb,#14121d);--card:light-dark(#fff,#1e1b2b);--ink:light-dark(#24213a,#ecEAF5);
@@ -807,3 +807,24 @@ textarea.lt-note{max-width:640px;min-height:84px;resize:vertical;font-family:inh
   .crumbs a{display:inline-block;padding:11px 5px;margin:-11px -5px}
   .row>a.small{padding-block:11px}
 }
+
+/* ---------- Widget einrichten: Vorschau und Schritte ---------- */
+.wdev{margin:0 0 14px}.wdev button{min-width:110px;min-height:44px}
+.wgs{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 4px;padding:18px;border-radius:18px;background:var(--soft)}
+.wg{display:flex;flex-direction:column;gap:2px;padding:14px;border-radius:22px;background:var(--card);box-shadow:var(--sh);line-height:1.3;overflow:hidden}
+.wg.s{width:158px;height:158px}.wg.m{flex:0 1 338px;height:158px}
+.wg small{font-size:12px;color:var(--mut)}
+.wg-h{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;color:var(--acc);margin-bottom:4px}
+.wg-h small{font-weight:400;text-align:right}
+.wg-n{font-size:26px;line-height:1.1}.wg-n.soon,.wg-l.soon{color:var(--red)!important}
+.wg-t{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wg-f{margin-top:auto}
+.wg-r{display:flex;align-items:center;gap:8px;font-size:14px}
+.wg-m{flex:1}.wg-m b,.wg-m small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.wg-l{flex:none;font-size:13px;color:var(--acc)}
+.wcode{margin-top:12px}.wcode summary{cursor:pointer;font-weight:700;color:var(--mut)}
+.wcode textarea{width:100%;margin-top:8px;font:12.5px/1.45 ui-monospace,Consolas,monospace;white-space:pre;overflow:auto}
+.devsteps li .row{margin:6px 0 4px}
+@media (max-width:460px){.wgs{padding:14px;justify-content:center}.wg.m{flex-basis:100%}}
+/* Aussehen: Symbol über dem Wort, damit „Automatisch“ auf dem Handy nicht umbricht */
+@media (max-width:640px){.seg button[data-theme]{display:flex;flex-direction:column;align-items:center;gap:2px}}

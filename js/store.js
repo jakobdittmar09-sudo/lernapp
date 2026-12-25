@@ -90,7 +90,8 @@ export function weekStats() {
   return { len, now: sum(0), prev: sum(-7) };
 }
 // Eigene Einstellungen: streak = Serie anzeigen, fx = Animation bei Meilensteinen (beide an, bis man sie abschaltet),
-// board = bei den Bestenlisten der Klasse mitmachen (undefined = noch nicht gefragt)
+// board = bei den Bestenlisten der Klasse mitmachen (undefined = noch nicht gefragt),
+// theme = "light" oder "dark" (fehlt = wie das Gerät, siehe theme.js), widget = was das Widget zeigt (siehe widget.js)
 export const pref = k => S.prefs[k] ?? (k === 'board' ? undefined : true);
 export function setPref(k, v) { S.prefs[k] = v; save(); }
 // Die letzten 7 Tage für die Wochenübersicht

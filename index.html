@@ -17,6 +17,13 @@ if (location.hostname.endsWith('github.io')) location.replace('https://lernapp-a
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1e1b2b" media="(prefers-color-scheme: dark)">
+<script>/* Hell/Dunkel aus dem Profil sofort anwenden, bevor etwas gezeichnet wird (sonst blitzt es kurz auf) */
+window.lernTheme = function (t) {
+  var fix = t === 'light' || t === 'dark';
+  document.documentElement.style.colorScheme = fix ? t : '';
+  document.querySelectorAll('meta[name="theme-color"]').forEach(function (m, i) { var c = (fix ? t === 'dark' : i === 1) ? '#1e1b2b' : '#ffffff'; if (m.content !== c) m.content = c; });
+};
+try { lernTheme(((JSON.parse(localStorage.getItem('lernapp-v1')) || {}).prefs || {}).theme); } catch (e) { /* kein Speicher: wie das Gerät */ }</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">

@@ -15,6 +15,7 @@ import { opsView } from './views/operators.js';
 import { sessionView } from './views/session.js';
 import { examView, testView } from './views/exam.js';
 import { learnTypeView } from './views/learntype.js';
+import { widgetView } from './views/widget.js';
 import { celebrateStreak, flushPendingMilestone } from './milestone.js';
 
 const app = document.getElementById('app');
@@ -30,6 +31,7 @@ const routes = [
   [/^\/test(?:\/([^/]+))?(?:\/([^/]+))?$/, testView, 'home'],
   [/^\/lerntyp(?:\/([^/]+))?$/, learnTypeView, 'profil'],
   [/^\/statistik$/, statsView, 'stats'],
+  [/^\/widget$/, widgetView, 'profil'],
   [/^\/profil$/, profileView, 'profil']
 ];
 
@@ -113,7 +115,7 @@ function parentOf(p) {
   if (s[1] === 'thema' && s[3]) return `/thema/${s[2]}`;
   if (s[1] === 'spiel') return `/thema/${s[2]}`;
   if ((s[1] === 'klausur' || s[1] === 'test') && s[3]) return `/${s[1]}/${s[2]}`;
-  if (s[1] === 'lerntyp' || s[1] === 'start') return '/profil';
+  if (s[1] === 'lerntyp' || s[1] === 'start' || s[1] === 'widget') return '/profil';
   return '/';
 }
 function trackNav(path) {

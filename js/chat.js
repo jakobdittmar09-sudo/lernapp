@@ -75,7 +75,9 @@ export async function refreshChat() {
   const ok = await aiReady();
   fab.hidden = !ok || !state().profile || !!locked;
   document.body.classList.toggle('chat-locked', !!locked);
-  if (!ok) toggle(false);
+  // Nur schließen, wenn das Fenster offen ist: toggle(false) ruft wieder refreshChat() auf.
+  // Ohne diese Prüfung lief das ohne Internet endlos und die ganze App fror ein.
+  if (!ok && !panel.hidden) toggle(false);
 }
 
 function toggle(on) {

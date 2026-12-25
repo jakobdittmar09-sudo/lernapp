@@ -4,7 +4,8 @@ import { state, save, mastery, wrongKeys, cardState, progressOf, streak, bestStr
 import { esc, ring, cleanDeep, toast } from '../ui.js';
 import { api, hasKey } from '../api.js';
 import { openUpload } from '../upload.js';
-import { installHtml } from '../install.js';
+import { isIOS, isAndroid } from '../install.js';
+import { widgetOutdated } from '../widget.js';
 
 export async function loadMyTopics() {
   const p = state().profile;
@@ -96,7 +97,7 @@ export async function home(app) {
     <span><b>${esc(o.x.title)}</b><small>${esc(subject(o.x.sid)?.name || '')} · ${o.x.type === 'test' ? 'Mini-Plan, Übungstest' : 'Lernplan, Probeklausur'}</small></span><span class="exleft${o.n <= 3 ? ' soon' : ''}">${leftTxt(o.n)}</span></a>`;
   if (upAll.length) h += `<h2 class="subtitle">Deine Termine</h2><div class="reps">${upAll.slice(0, 3).map(dateRow).join('')}</div>
     ${upAll.length > 3 ? `<details class="moredates"><summary>${upAll.length === 4 ? '1 weiteren Termin' : `${upAll.length - 3} weitere Termine`} anzeigen</summary><div class="reps">${upAll.slice(3).map(dateRow).join('')}</div></details>` : ''}
-    <div class="row adddates">${upTs.length ? '<a class="b sm" href="#/test/neu">＋ Test eintragen</a>' : ''}${upEx.length ? '<a class="b sm" href="#/klausur/neu">＋ Klausur eintragen</a>' : ''}</div>`;
+    <div class="row adddates">${upTs.length ? '<a class="b sm" href="#/test/neu">＋ Test eintragen</a>' : ''}${upEx.length ? '<a class="b sm" href="#/klausur/neu">＋ Klausur eintragen</a>' : ''}${isIOS || isAndroid ? `<a class="b sm${widgetOutdated() ? '' : ' ghost'}" href="#/widget">📱 ${widgetOutdated() ? 'Widget aktualisieren' : 'Als Widget'}</a>` : ''}</div>`;
   if (mine.length) h += `<div class="ways">
     <a class="way" href="#/session${open ? '/weiter' : ''}"><span class="way-i" aria-hidden="true">⏱️</span><span><b>${open ? 'Session fortsetzen' : 'Lern-Session'}</b><small>${open ? `${ss.i} von ${ss.items.length} erledigt` : '15–20 Min. für zwischendurch: Karten + kurze Aufgaben'}</small></span><span class="go" aria-hidden="true">›</span></a>
     ${upTs.length ? '' : '<a class="way" href="#/test"><span class="way-i" aria-hidden="true">📋</span><span><b>Test vorbereiten</b><small>Einzelne Abschnitte, Mini-Plan, Übungstest</small></span><span class="go" aria-hidden="true">›</span></a>'}

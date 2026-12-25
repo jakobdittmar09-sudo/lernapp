@@ -6,6 +6,7 @@ import { ensureKey, hasKey, hello } from '../api.js';
 import { abiLine, abiInfoUrl } from '../abi.js';
 import { learnProfile, typeOf } from '../learn.js';
 import { installHtml } from '../install.js';
+import { THEMES, theme, setTheme, applyTheme } from '../theme.js';
 
 function learnPanel() {
   const l = learnProfile(), ts = (l?.types || []).map(typeOf).filter(Boolean);
@@ -24,6 +25,12 @@ export async function profileView(app) {
   app.innerHTML = `<div class="pagehead"><h1>Profil</h1><p>Spitzname: <b>${esc(p.nick)}</b></p></div>${installHtml()}
   <section class="panel"><h2 class="t3">🔑 Klasse</h2><p class="muted">${srvLine}</p>
     ${h.ok ? `<div class="row"><button class="b${hasKey() ? '' : ' pri'}" data-act="key">${hasKey() ? 'Anderes Passwort eingeben' : 'Klassen-Passwort eingeben'}</button></div>` : ''}</section>
+  <section class="panel"><h2 class="t3">🌙 Aussehen</h2>
+    <p class="muted">„Automatisch“ richtet sich nach deinem Gerät.</p>
+    <div class="seg" role="group" aria-label="Aussehen">${THEMES.map(([id, emo, name]) => `<button type="button" data-theme="${id}" aria-pressed="${theme() === id}"><span aria-hidden="true">${emo}</span> ${name}</button>`).join('')}</div></section>
+  <section class="panel"><h2 class="t3">📱 Widget</h2>
+    <p class="muted">Deine nächsten Tests und Klausuren und die Zeit bis zum Abi direkt auf dem Home-Bildschirm.</p>
+    <div class="row"><a class="b" href="#/widget">Widget einrichten</a></div></section>
   ${learnPanel()}
   <section class="panel"><h2 class="t3">🎯 Ziel und Motivation</h2>
     <p class="muted">Wie viele Lernschritte willst du pro Tag schaffen? Jede gelöste Aufgabe, jede Karteikarte und jedes Spiel zählt.</p>
@@ -60,6 +67,12 @@ export async function profileView(app) {
       toast(`Tagesziel: ${gb.dataset.goal} Lernschritte am Tag`);
       return;
     }
+    const tb = e.target.closest('[data-theme]');
+    if (tb) {
+      setTheme(tb.dataset.theme);
+      app.querySelectorAll('[data-theme]').forEach(b => b.setAttribute('aria-pressed', b === tb));
+      return;
+    }
     if (e.target.closest('[data-act="export"]')) {
       const blob = new Blob([exportData()], { type: 'application/json' });
       const a = document.createElement('a');
@@ -69,7 +82,7 @@ export async function profileView(app) {
     const r = e.target.closest('[data-act="reset"]');
     if (r) {
       ask('Profil, Fortschritt, Statistik und Spielergebnisse auf diesem Gerät werden gelöscht. Das lässt sich nicht rückgängig machen.', { title: 'Wirklich alles löschen?', ok: 'Alles löschen', danger: true, emoji: '⚠️' })
-        .then(yes => { if (yes) { resetAll(); location.hash = '#/start'; } });
+        .then(yes => { if (yes) { resetAll(); applyTheme(); location.hash = '#/start'; } });
     }
   };
   app.onchange = async e => {
@@ -77,7 +90,7 @@ export async function profileView(app) {
     if (pr) { setPref(pr, e.target.checked); window.dispatchEvent(new CustomEvent('lernapp:progress')); return; }
     if (e.target.id === 'abiy') { setProfile({ ...state().profile, abi: +e.target.value || null }); toast(e.target.value ? `Abi ${e.target.value} gespeichert.` : 'Abi-Jahr entfernt.'); profileView(app); return; }
     if (e.target.id !== 'imp' || !e.target.files[0]) return;
-    try { importData(await e.target.files[0].text()); toast('Sicherung geladen.'); location.hash = '#/'; }
+    try { importData(await e.target.files[0].text()); applyTheme(); toast('Sicherung geladen.'); location.hash = '#/'; }
     catch (err) { toast('Diese Datei passt nicht.'); }
   };
 }
